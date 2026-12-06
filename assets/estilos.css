@@ -192,26 +192,42 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; }
   .indice {
     position: static; max-height: none; display: flex; gap: 6px; overflow-x: auto; min-width: 0;
-    padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--linea-suave);
+    padding: 4px 0 16px; margin-bottom: 26px; border-bottom: 1px solid var(--linea-suave);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
   }
-  .indice a { flex: none; border: 1px solid var(--linea-suave); }
+  .indice a { flex: none; border: 1px solid var(--linea-suave); border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+  .indice a:last-child { margin-right: 40px; }
   .indice .n { display: none; }
-  html { scroll-padding-top: 150px; }
+  html { scroll-padding-top: 120px; }
 
-  /* La barra fija ocupa poco: buscador y dos filas de filtros que se desplazan de lado. */
+  /* La barra fija ocupa poco: el buscador y UNA fila de filtros que se desplaza de lado. */
   .barra-interior { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
   #busca { flex-basis: 100%; font-size: 16px; padding: 8px 12px; } /* 16px evita el zoom de iOS */
-  .filtros { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
-  .filtros::-webkit-scrollbar, .indice::-webkit-scrollbar { display: none; }
-  .filtros button { flex: none; padding: 5px 12px; }
+  .fila-filtros {
+    display: flex; align-items: center; gap: 6px; width: 100%;
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+  .fila-filtros .filtros { flex: none; flex-wrap: nowrap; max-width: none; }
+  .fila-filtros .filtros + .filtros { padding-left: 10px; margin-left: 4px; border-left: 1px solid var(--linea); }
+  .fila-filtros .filtros:last-child { padding-right: 40px; }
+  .fila-filtros::-webkit-scrollbar, .indice::-webkit-scrollbar { display: none; }
+  .filtros button { flex: none; padding: 4px 11px; font-size: 12px; }
+}
+@media (min-width: 861px) {
+  .fila-filtros { display: contents; }
 }
 
 @media (max-width: 520px) {
   .envoltura { padding: 0 16px; }
-  .cabecera { padding: 36px 0 40px; }
-  .prompt { font-size: 12px; }
+  .cabecera { padding: 30px 0 32px; }
+  .prompt { font-size: 12px; margin-bottom: 12px; }
+  h1 { font-size: clamp(20px, 7vw, 26px); margin-bottom: 16px; }
   .intro { font-size: 13px; }
-  .ojo-fondo { width: 220px; right: -60px; opacity: .06; }
+  .ojo-fondo { width: 170px; right: -55px; top: 22px; transform: none; opacity: .05; }
   .rejilla { gap: 14px; }
   .seccion { margin-bottom: 40px; }
   .seccion-cabeza { flex-wrap: wrap; row-gap: 2px; }
