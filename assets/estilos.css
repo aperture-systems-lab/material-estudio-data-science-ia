@@ -218,7 +218,13 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   .filtros button { flex: none; padding: 4px 11px; font-size: 12px; }
 }
 @media (min-width: 861px) {
-  .fila-filtros { display: contents; }
+  .fila-filtros { display: flex; align-items: center; flex: none; }
+  .fila-filtros .filtros { flex-wrap: nowrap; }
+  .fila-filtros .filtros + .filtros { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--linea); }
+}
+/* Si no cabe todo en una línea, el buscador va arriba y los filtros debajo. */
+@media (min-width: 861px) and (max-width: 1180px) {
+  #busca { flex-basis: 100%; }
 }
 
 @media (max-width: 520px) {
