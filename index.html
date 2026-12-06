@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Material de estudio · Aperture</title>
+<meta name="description" content="Material de estudio sobre ciencia de datos e IA del semillero Aperture.">
+<link rel="icon" type="image/png" href="assets/aperture-eye-cyan.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <div class="hero">
+      <div>
+        <p class="prompt"><span class="tenue">~/aperture $</span> cat material-de-estudio<span class="cursor"></span></p>
+        <h1>MATERIAL DE<br><span class="cian">ESTUDIO</span></h1>
+        <p class="intro">Cursos, libros y videos elegidos por el semillero para aprender ciencia de datos e IA.</p>
+      </div>    </div>
+  </div>
+  <img class="ojo-fondo" src="assets/aperture-eye-cyan.png" alt="">
+</header>
+
+<div class="barra">
+  <div class="envoltura barra-interior">
+    <input id="busca" type="search" placeholder="Buscar curso, autor o tema…" aria-label="Buscar material" autocomplete="off">
+    <div class="filtros" id="filtrosTipo" role="group" aria-label="Filtrar por tipo"></div>
+    <div class="filtros" id="filtrosIdioma" role="group" aria-label="Filtrar por idioma"></div>
+  </div>
+</div>
+
+<div class="envoltura cuerpo">
+  <nav class="indice" id="indice" aria-label="Secciones"></nav>
+  <main id="contenido">
+    <p class="cargando">Cargando material<span class="cursor"></span></p>
+  </main>
+</div>
+
+<footer class="pie">
+  <div class="envoltura" id="contribuir"></div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

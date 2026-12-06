@@ -4,6 +4,8 @@
 
 ### Semillero Aperture
 
+**[Ver la web del material](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/)**
+
 </div>
 
 ---
@@ -26,6 +28,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 - [Machine Learning](#machine-learning)
 - [Deep Learning](#deep-learning)
 - [LLMs](#llms)
+- [Papers](#papers)
 - [Datos](#datos)
 - [Competencias](#competencias)
 - [Cómo contribuir](#cómo-contribuir)
@@ -33,9 +36,9 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 ---
 ## Git y GitHub
 
-- [Charla: Una introducción a Git y GitHub](https://github.com/aperture-systems-lab/charla-git) `Repo` - `Español`
+- [Charla: Introducción a Git y GitHub](https://www.youtube.com/watch?v=Ovxdwatt9bo) `Video` - `Español`
 
-  Charla del semillero hecha en manim, con presentación y una parte práctica para aprender los conceptos básicos de Git y GitHub.
+  Charla del semillero hecha en manim, con presentación y una parte práctica para aprender los conceptos básicos de Git y GitHub. La presentación y el código están en el [repositorio de la charla](https://github.com/aperture-systems-lab/charla-git). *Del canal de Aperture.*
 
 - [GIT & GITHUB](https://pildorasdeprogramacion.com/cursos/git-github) `Curso` - `Español`
 
@@ -271,9 +274,9 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 ## Deep Learning
 
-- [Charla: Cómo funcionan las redes neuronales](https://github.com/aperture-systems-lab/charla-redes-neuronales) `Repo` - `Español`
+- [Charla: Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
 
-  Charla del semillero hecha en manim que explica cómo funcionan las redes neuronales, con una parte práctica y un playground para experimentar.
+  Charla del semillero hecha en manim que explica cómo funcionan las redes neuronales, con una parte práctica y un playground para experimentar. La presentación y el código están en el [repositorio de la charla](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
 
 - [Neural Networks from Scratch](https://nnfs.io) `Libro` - `Inglés`
   
@@ -282,6 +285,10 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 - [Luis Serrano Academy](https://www.youtube.com/@SerranoAcademy) `Video` - `Inglés`
 
   Este es un canala de youtube increible donde ves conceptos con unas analogías muy chéveres y claras sobre los conceptos complicados del deep learning y machine learning. Es un canal súper recomendado para todos los niveles y ante un concepto que no entiendas bien, revisa si tiene un vídeo porque te ayudará a captar la intuición.
+
+- [CS312 · Deep Learning Alchemy (Stanford)](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
+
+  Curso de Tatsunori Hashimoto y Suhas Kotha que trata el deep learning como una **ciencia experimental**: entender un modelo es poder predecir el resultado de un experimento antes de correrlo.
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
 
@@ -292,6 +299,62 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 - [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) `Repo` - `Inglés`
   
   Implementación minimalista de **GPT** hecha por Andrej Karpathy, pensada para entender cómo funciona un LLM por dentro.
+
+- [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
+
+  Serie en la que se construye todo desde cero: **micrograd**, makemore, un GPT y el tokenizador. Es la base del seminario HPC en LLMs del semillero.
+
+- [LLMs Done Right](https://ml-eafit.github.io/llms-done-right/) `Curso` - `Español`
+
+  Curso de seis clases sobre modelos de lenguaje: arquitecturas, entrenamiento, post-training y RL, sistemas y evaluación. Cada dato viene de un paper y trae diapositivas, scripts de NumPy y un laboratorio para armar tu propio Transformer. *Hecho por Jerónimo Hoyos.*
+
+- [CME 295 · Transformers & Large Language Models (Stanford)](https://cme295.stanford.edu/syllabus/) `Curso` - `Inglés`
+
+  Curso de Afshine y Shervine Amidi con diapositivas y video. Recorre arquitecturas, entrenamiento, RL, sistemas y evaluación de LLMs.
+
+- [CS336 · Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
+
+  Curso de Tatsunori Hashimoto y Percy Liang para construir un modelo de lenguaje desde cero: GPUs, kernels, paralelismo, **leyes de escala** y datos.
+
+- [LLM Architecture Gallery — Sebastian Raschka](https://sebastianraschka.com/llm-architecture-gallery/) `Sitio` - `Inglés`
+
+  Más de cien fichas con diagramas de las arquitecturas de modelos abiertos, para comparar cómo está hecho cada LLM.
+
+- [LLM Math](https://avidlive.ai/llm-math) `Sitio` - `Inglés`
+
+  Las fórmulas detrás de los LLMs, cada una con su paper y un fragmento de NumPy que se puede ejecutar.
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+
+---
+
+## Papers
+
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) `Paper` - `Inglés`
+
+  Vaswani et al., 2017. El paper del **Transformer**: quita la recurrencia y se queda solo con atención.
+
+- [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) `Paper` - `Inglés`
+
+  Rumelhart, Hinton y Williams, 1986. La **retropropagación**, la regla de la cadena que entrena todas las redes.
+
+- [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) `Paper` - `Inglés`
+
+  Hoffmann et al., 2022. **Chinchilla**: unos 20 tokens por parámetro, y un modelo de 70 B supera a uno de 280 B.
+
+- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
+
+  Ouyang et al., 2022. **InstructGPT** y RLHF: un modelo de 1,3 B alineado se prefiere sobre GPT-3 de 175 B.
+
+- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
+
+  Dao et al., 2022. Atención exacta calculada por bloques en la memoria rápida de la GPU. El cuello de botella era la memoria, no los FLOPs.
+
+- [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `Paper` - `Inglés`
+
+  DeepSeek-AI, 2025. RL con recompensas verificables (GRPO) sobre el modelo base, y el razonamiento emerge.
+
+[Ver más material](material-adicional/papers.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
 
@@ -337,6 +400,8 @@ Para añadir un recurso, copia esta plantilla en la sección que corresponda:
 ```
 
 Las etiquetas pueden ser: `Libro` · `Curso` · `Video` · `Repo` · `Paper` · `Sitio`
+
+La web se arma sola desde este README. Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción.
 
 Luego abre un **Pull Request**.
 
