@@ -3,6 +3,9 @@
 Escribe imagenes.json con {url: imagen}. La web lo usa para poner una foto a cada recurso.
 Los videos de YouTube y los repos de GitHub no hace falta buscarlos: la web arma su imagen sola.
 Los canales y playlists de YouTube reciben la miniatura de un video (ver miniatura_youtube).
+Como desde GitHub Actions YouTube suele no responder, sus miniaturas se guardan fijas en
+assets/miniaturas-youtube.json: aquí solo se buscan las que todavía no están en ese archivo.
+Al agregar un canal o playlist nuevo, corre este script en local para que quede guardada.
 
 Uso:  python scripts/imagenes.py
 Solo usa la biblioteca estándar, así corre igual en local y en GitHub Actions.
@@ -21,6 +24,7 @@ from urllib.request import Request, urlopen
 
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "imagenes.json"
+MINIATURAS = RAIZ / "assets" / "miniaturas-youtube.json"
 
 RE_ITEM = re.compile(r"^\s*- \[(.+?)\]\((https?://\S+?)\)", re.M)
 RE_META = re.compile(r"<meta\b[^>]*>", re.I)
@@ -107,13 +111,20 @@ def og_image(url):
 
 def main():
     todos = enlaces()
-    buscar = [u for u in todos if not SALTAR.match(u)]
+    fijas = json.loads(MINIATURAS.read_text(encoding="utf-8")) if MINIATURAS.exists() else {}
+    buscar = [u for u in todos if not SALTAR.match(u) and u not in fijas]
     print(f"{len(todos)} enlaces, {len(buscar)} por revisar")
     with ThreadPoolExecutor(max_workers=4) as ex:
         resultados = dict(zip(buscar, ex.map(imagen, buscar, [todos[u] for u in buscar])))
     imagenes = {u: img for u, img in resultados.items() if img}
     SALIDA.write_text(json.dumps(imagenes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK · {len(imagenes)} imágenes en {SALIDA.name}")
+
+    # Guarda las miniaturas de YouTube nuevas para no depender de YouTube en la próxima publicación.
+    nuevas = {u: img for u, img in imagenes.items() if RE_YT_LISTA.match(u)}
+    if nuevas:
+        MINIATURAS.write_text(json.dumps({**fijas, **nuevas}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"  + {len(nuevas)} miniaturas de YouTube en {MINIATURAS.name}")
 
 
 if __name__ == "__main__":

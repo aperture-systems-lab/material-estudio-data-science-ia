@@ -345,11 +345,13 @@ async function texto(url) {
 async function iniciar() {
   const main = document.getElementById('contenido');
   try {
-    const [md, imgs] = await Promise.all([
+    const [md, imgs, miniaturas] = await Promise.all([
       texto('README.md'),
       fetch('imagenes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      // Miniaturas fijas de canales y playlists de YouTube: desde GitHub Actions YouTube no responde.
+      fetch('assets/miniaturas-youtube.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
     ]);
-    IMAGENES = imgs;
+    IMAGENES = { ...imgs, ...miniaturas };
     const { secciones } = leerReadme(md);
 
     const contenido = secciones.filter((s) => !OMITIR.includes(s.titulo.toLowerCase()));
