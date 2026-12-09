@@ -1,8 +1,12 @@
-# Python — Material adicional
+# Programación — Material adicional
 
-- [Píldoras Informáticas — Curso de Python](https://www.youtube.com/@pildorasinformaticas) `Video` - `Español`
+- [MoureDev — Curso de Python desde cero](https://www.youtube.com/@mouredev) `Video` - `Español`
 
-  Curso muy estructurado y didáctico en más de 70 videos cortos. Ideal para aprender paso a paso. *Recomendado por Datogami.*
+  Más de 100 clases y 44 horas de video, gratis en YouTube. Uno de los cursos más completos en español. Código de apoyo en el repositorio [mouredev/Hello-Python](https://github.com/mouredev/Hello-Python). *Recomendado por Datogami.*
+
+- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) `Libro` - `Inglés`
+
+  100% gratuito online. El libro más práctico para aprender Python aplicado a tareas del día a día. *Recomendado por Datogami.*
 
 - [Código Facilito](https://codigofacilito.com/) `Curso` - `Español`
 
@@ -20,20 +24,8 @@
 
   Libro muy bien traducido al español. Cubre fundamentos y proyectos prácticos, ampliamente recomendado como primer libro. *Recomendado por Datogami.*
 
-- [Python NumPy Tutorial for Beginners](https://youtu.be/QUT1VHiLmmI) `Video` - `Inglés`
-
-  Tutorial introductorio a NumPy, una de las principales librerías de Python para computación numérica y análisis de datos.
-
 - [Google Colab](https://colab.research.google.com/) `Sitio`
 
   Entorno de notebooks en la nube: no necesitas instalar nada y puedes ejecutar código Python desde el navegador. *Recomendado por Datogami.*
 
-- [PyPI](https://pypi.org/) `Sitio` - `Inglés`
-
-  El repositorio oficial de paquetes de Python, la fuente de todo lo que instalas con `pip`. *Recomendado por Datogami.*
-
-- [Scikit-Learn User Guide](https://scikit-learn.org/stable/user_guide.html) `Sitio` - `Inglés`
-
-  Guía de usuario de la librería de Machine Learning más usada en Python. Sirve tanto de manual como de repaso teórico. *Recomendado por Datogami.*
-
-[Volver al README](../README.md#python)
+[Volver al README](../README.md#programación)

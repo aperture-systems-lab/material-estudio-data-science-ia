@@ -127,7 +127,11 @@ function leerRoadmap(md, id) {
     if (!tema) etapa.nota = etapa.nota ? `${etapa.nota} ${t}` : t;
   }
 
+  // «## A postularse» no es una etapa: lo abre el nodo final de la ruta.
+  const iFinal = rm.etapas.findIndex((e) => slug(e.titulo) === 'a-postularse');
+  rm.postular = iFinal >= 0 ? rm.etapas.splice(iFinal, 1)[0] : null;
   rm.temas = rm.etapas.flatMap((e) => e.temas);
+  if (rm.postular) rm.temas.push(...rm.postular.temas);
   for (const t of rm.temas) t.sub = t.desc.join(' ');
   return rm;
 }
@@ -190,6 +194,109 @@ const robotDe = (rm, giro = 0.35, marco = false) => (typeof Robots !== 'undefine
 
 const enlaceRuta = (rm, t) => `#ruta/${rm.id}${t ? `/${t.id}` : ''}`;
 
+// ---------- Avance: qué temas de cada ruta ya están hechos (en localStorage) ----------
+
+const claveAvance = (rm) => `aperture:avance:${rm.id}`;
+const pasosDe = (rm) => rm.etapas.flatMap((e) => e.temas); // «A postularse» no cuenta
+
+function leerAvance(rm) {
+  try { return new Set(JSON.parse(localStorage.getItem(claveAvance(rm)) || '[]')); } catch { return new Set(); }
+}
+
+function guardarAvance(rm, hechos) {
+  try {
+    if (hechos.size) localStorage.setItem(claveAvance(rm), JSON.stringify([...hechos]));
+    else localStorage.removeItem(claveAvance(rm));
+  } catch { /* modo privado o sin espacio: el avance vive solo en esta visita */ }
+}
+
+function cuentaAvance(rm) {
+  const hechos = leerAvance(rm);
+  const pasos = pasosDe(rm);
+  return { hechos: pasos.filter((t) => hechos.has(t.id)).length, total: pasos.length };
+}
+
+function alternarHecho(rm, t) {
+  const hechos = leerAvance(rm);
+  if (hechos.has(t.id)) hechos.delete(t.id); else hechos.add(t.id);
+  guardarAvance(rm, hechos);
+  actualizarAvance(rm);
+}
+
+function htmlAvanceTarjeta(rm) {
+  const { hechos, total } = cuentaAvance(rm);
+  if (!hechos || !total) return 'ver ruta';
+  return `<span class="mini-barra" aria-hidden="true"><i style="width:${Math.round((hechos / total) * 100)}%"></i></span>` +
+    (hechos === total ? 'completa' : `${hechos} de ${total}`);
+}
+
+// Pinta el avance en todo lo que esté a la vista: temas, etapas, cabecera, panel y tarjeta.
+function actualizarAvance(rm) {
+  const hechos = leerAvance(rm);
+  const { hechos: n, total } = cuentaAvance(rm);
+
+  const tarjeta = document.querySelector(`.tarjeta-ruta[data-ruta="${rm.id}"]`);
+  if (tarjeta) {
+    tarjeta.classList.toggle('con-avance', n > 0);
+    tarjeta.querySelector('.pct').innerHTML = htmlAvanceTarjeta(rm);
+  }
+  if (actual !== rm) return;
+
+  for (const t of pasosDe(rm)) {
+    const si = hechos.has(t.id);
+    t.caja?.classList.toggle('hecho', si);
+    t.check?.setAttribute('aria-checked', String(si));
+  }
+  for (const e of rm.etapas) e.el?.classList.toggle('completa', e.temas.length > 0 && e.temas.every((t) => hechos.has(t.id)));
+
+  const caja = document.querySelector('#vistaRuta .avance');
+  if (caja) {
+    const pct = total ? Math.round((n / total) * 100) : 0;
+    caja.classList.toggle('lleno', total > 0 && n === total);
+    const barra = caja.querySelector('.avance-barra');
+    barra.setAttribute('aria-valuenow', String(n));
+    barra.setAttribute('aria-valuetext', `${n} de ${total}`);
+    barra.querySelector('i').style.width = `${pct}%`;
+    caja.querySelector('.avance-num').innerHTML = `<b>${n}</b> de ${total}`;
+    caja.querySelector('.avance-reiniciar').hidden = n === 0;
+  }
+
+  const marcar = document.querySelector('#cajonContenido .marcar-hecho');
+  if (marcar && temaAbierto) {
+    const si = hechos.has(temaAbierto.id);
+    marcar.setAttribute('aria-pressed', String(si));
+    marcar.querySelector('.marcar-texto').textContent = si ? 'hecho' : 'marcar hecho';
+  }
+}
+
+function htmlAvanceCabeza(rm) {
+  const { total } = cuentaAvance(rm);
+  return '<div class="avance">' +
+    `<div class="avance-barra" role="progressbar" tabindex="-1" aria-label="tu avance" aria-valuemin="0" aria-valuemax="${total}"><i></i></div>` +
+    '<span class="avance-num"></span>' +
+    '<button type="button" class="avance-reiniciar" hidden>reiniciar</button>' +
+  '</div>';
+}
+
+// Reiniciar pide un segundo clic para no borrar el avance sin querer.
+function prepararReinicio(rm, boton) {
+  let espera = null;
+  const volver = () => { clearTimeout(espera); espera = null; boton.classList.remove('confirmar'); boton.textContent = 'reiniciar'; };
+  boton.addEventListener('click', () => {
+    if (!espera) {
+      boton.classList.add('confirmar');
+      boton.textContent = '¿borrar avance?';
+      espera = setTimeout(volver, 3500);
+      return;
+    }
+    volver();
+    guardarAvance(rm, new Set());
+    actualizarAvance(rm);
+    document.querySelector('#vistaRuta .avance-barra')?.focus?.();
+  });
+  boton.addEventListener('blur', () => { if (espera) volver(); });
+}
+
 // ---------- Las rutas arriba del material ----------
 
 function pintarCarrusel() {
@@ -199,13 +306,15 @@ function pintarCarrusel() {
     const a = document.createElement('a');
     a.className = 'tarjeta-ruta';
     a.href = enlaceRuta(rm);
+    a.dataset.ruta = rm.id;
     a.style.setProperty('--acento', rm.color);
     a.style.animationDelay = `${i * 40}ms`;
     if (rm === actual) { a.classList.add('actual'); a.setAttribute('aria-current', 'page'); }
     a.innerHTML =
       `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
       `<h3>${escapar(rm.titulo)}</h3>` +
-      '<span class="pct">ver ruta</span>';
+      `<span class="pct">${htmlAvanceTarjeta(rm)}</span>`;
+    a.classList.toggle('con-avance', cuentaAvance(rm).hechos > 0);
     cont.appendChild(a);
   });
 }
@@ -252,9 +361,11 @@ function pintarRoadmap(rm) {
       `<h2>${escapar(rm.titulo)}</h2>` +
       rm.intro.map((p) => `<p class="desc-roadmap">${enLinea(p)}</p>`).join('') +
       rm.referencia.map((p) => `<p class="referencia">${enLinea(p)}</p>`).join('') +
+      htmlAvanceCabeza(rm) +
     '</div>' +
     `<div class="cabeza-robot">${robotDe(rm, 0.5)}</div>`;
   app.appendChild(cabeza);
+  prepararReinicio(rm, cabeza.querySelector('.avance-reiniciar'));
 
 
   const ruta = document.createElement('div');
@@ -267,6 +378,7 @@ function pintarRoadmap(rm) {
     const nodo = document.createElement('div');
     nodo.className = 'nodo-etapa';
     nodo.innerHTML = `<span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${escapar(etapa.titulo)}</h3>`;
+    etapa.el = nodo;
     fila.appendChild(nodo);
 
     const izq = document.createElement('div');
@@ -274,7 +386,7 @@ function pintarRoadmap(rm) {
     const der = document.createElement('div');
     der.className = 'lado der';
     etapa.temas.forEach((t, j) => {
-      const b = botonTema(t);
+      const b = botonTema(rm, t);
       b.style.order = j; // en celular los temas van en su orden original
       (j % 2 === 0 ? izq : der).appendChild(b);
     });
@@ -284,13 +396,24 @@ function pintarRoadmap(rm) {
 
   const fin = document.createElement('div');
   fin.className = 'fin-ruta';
-  fin.innerHTML = '<span>¡A POSTULARSE!</span>';
+  if (rm.postular?.temas.length) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fin-boton';
+    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span><span class="fin-sub">prepara la entrevista</span>';
+    b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
+    rm.postular.temas.forEach((t) => { t.el = b; });
+    fin.appendChild(b);
+  } else {
+    fin.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>';
+  }
   ruta.appendChild(fin);
 
   // Todo va en un lienzo como los diagramas de la charla.
   const lienzo = document.createElement('div');
   lienzo.className = 'lienzo';
   lienzo.appendChild(ruta);
+  lienzo.insertAdjacentHTML('beforeend', leyenda(rm));
   app.appendChild(lienzo);
 
   const pie = document.createElement('p');
@@ -298,12 +421,24 @@ function pintarRoadmap(rm) {
   pie.innerHTML = `¿falta algo en esta ruta? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">edítala en GitHub</a>`;
   app.appendChild(pie);
   pintarCarrusel();
+  actualizarAvance(rm);
 
   // El tronco de cada lado va justo del centro del primer tema al del último; se vuelve a medir
   // cuando cambia el tamaño (otra fuente, otro ancho de pantalla).
   troncos?.disconnect();
   troncos = new ResizeObserver((cambios) => cambios.forEach(({ target }) => medirTronco(target)));
   ruta.querySelectorAll('.lado').forEach((lado) => troncos.observe(lado));
+}
+
+function leyenda(rm) {
+  const hay = (m) => rm.temas.some((t) => t.marca === m);
+  const items = [
+    ['clave', 'clave'],
+    ['', 'recomendado'],
+    hay('opcional') && ['opcional', 'opcional'],
+    hay('alternativa') && ['alternativa', 'alternativa'],
+  ].filter(Boolean);
+  return '<div class="leyenda">' + items.map(([c, t]) => `<span><i class="muestra ${c}"></i>${t}</span>`).join('') + '</div>';
 }
 
 let troncos = null;
@@ -315,17 +450,34 @@ function medirTronco(lado) {
   lado.style.setProperty('--tronco-abajo', `${lado.clientHeight - (ultimo.offsetTop + ultimo.offsetHeight / 2) - 1}px`);
 }
 
-function botonTema(t) {
+// Cada tema es una caja con dos botones: abrir el tema (toda la caja) y la casilla de hecho (la esquina).
+function botonTema(rm, t) {
+  const caja = document.createElement('div');
+  caja.className = `tema ${t.marca}`;
+  caja.dataset.tema = t.id;
+
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = `tema ${t.marca}`;
-  b.dataset.tema = t.id;
+  b.className = 'tema-abrir';
   b.setAttribute('aria-label', `${t.titulo}${t.marca ? ` (${t.marca})` : ''}`);
   b.innerHTML = `<span class="nombre">${escapar(t.titulo)}</span>` +
     (t.sub ? `<span class="sub">${escapar(t.sub)}</span>` : '');
   b.addEventListener('click', () => abrirTema(t));
+
+  const c = document.createElement('button');
+  c.type = 'button';
+  c.className = 'tema-check';
+  c.setAttribute('role', 'checkbox');
+  c.setAttribute('aria-checked', 'false');
+  c.setAttribute('aria-label', `${t.titulo} hecho`);
+  c.title = 'marcar hecho';
+  c.addEventListener('click', () => alternarHecho(rm, t));
+
+  caja.append(b, c);
   t.el = b;
-  return b;
+  t.caja = caja;
+  t.check = c;
+  return caja;
 }
 
 // ---------- Panel lateral del tema ----------
@@ -371,6 +523,15 @@ function abrirTema(t) {
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
     (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
 
+  if (pasosDe(rm).includes(t)) {
+    const marcar = document.createElement('button');
+    marcar.type = 'button';
+    marcar.className = 'marcar-hecho';
+    marcar.innerHTML = '<span class="marcar-caja" aria-hidden="true"></span><span class="marcar-texto"></span>';
+    marcar.addEventListener('click', () => alternarHecho(rm, t));
+    cont.appendChild(marcar);
+  }
+
   if (t.recursos.length) bloqueRecursos(cont, 'Para este tema', t.recursos);
 
   // El material de la web para este tema, aquí mismo.
@@ -400,8 +561,10 @@ function abrirTema(t) {
   cajon.setAttribute('aria-hidden', 'false');
   document.body.classList.add('sin-scroll');
   const panel = cajon.querySelector('.cajon-panel');
+  panel.setAttribute('aria-labelledby', 'cajonTitulo'); // el role="dialog" está en el panel, no en el aside
   panel.scrollTop = 0;
   panel.focus();
+  actualizarAvance(rm);
   history.replaceState(null, '', enlaceRuta(rm, t));
 }
 
@@ -473,38 +636,40 @@ const PREGUNTAS = [
     ['Tablas y bases de datos', { 'data-engineer': 2, 'analytics-engineer': 2, 'data-scientist': 1 }],
     ['Gustos de las personas: qué ver, qué comprar', { 'ml-engineer-recsys': 3, 'data-scientist': 1 }],
     ['Chatbots y agentes de IA', { 'ai-engineer': 3, 'full-stack': 1 }],
+    ['Fotos, cámaras y video', { 'ml-engineer-vision': 3, 'ai-researcher': 1 }],
   ] },
   { p: '¿Y las matemáticas?', o: [
     ['Me encantan', { 'ai-researcher': 3, 'data-scientist': 1, 'ml-engineer-nlp': 1 }],
-    ['Lo justo para entender los modelos', { 'ml-engineer-recsys': 1, 'ml-engineer-nlp': 1, 'ai-engineer': 1 }],
+    ['Lo justo para entender los modelos', { 'ml-engineer-recsys': 1, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1, 'ai-engineer': 1 }],
     ['Prefiero programar', { 'full-stack': 2, 'data-engineer': 1, mlops: 1 }],
   ] },
   { p: 'Tu día ideal es…', o: [
     ['Leer papers y probar ideas nuevas', { 'ai-researcher': 3 }],
     ['Hacer un dashboard que todos usen', { 'analytics-engineer': 3 }],
     ['Mover y limpiar millones de datos', { 'data-engineer': 3 }],
-    ['Poner un modelo en producción', { mlops: 2, 'ml-engineer-nlp': 1, 'ml-engineer-recsys': 1 }],
+    ['Poner un modelo en producción', { mlops: 2, 'ml-engineer-nlp': 1, 'ml-engineer-recsys': 1, 'ml-engineer-vision': 1 }],
   ] },
   { p: '¿Qué te emociona más?', o: [
     ['Descubrir algo escondido en los datos', { 'data-scientist': 3, 'analytics-engineer': 1 }],
     ['Que mucha gente use lo que hice', { 'full-stack': 2, 'ml-engineer-recsys': 2 }],
-    ['Entrenar un modelo desde cero', { 'ai-researcher': 2, 'ml-engineer-nlp': 2 }],
+    ['Entrenar un modelo desde cero', { 'ai-researcher': 2, 'ml-engineer-nlp': 2, 'ml-engineer-vision': 2 }],
     ['Automatizar algo aburrido', { mlops: 2, 'ai-engineer': 2, 'data-engineer': 1 }],
   ] },
   { p: '¿Hablar con gente del negocio?', o: [
     ['Me encanta', { 'analytics-engineer': 2, 'data-scientist': 2 }],
     ['A veces, está bien', { 'ai-engineer': 1, 'full-stack': 1, 'ml-engineer-recsys': 1 }],
-    ['Prefiero estar con el código', { 'data-engineer': 1, mlops: 1, 'ai-researcher': 1, 'ml-engineer-nlp': 1 }],
+    ['Prefiero estar con el código', { 'data-engineer': 1, mlops: 1, 'ai-researcher': 1, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1 }],
   ] },
   { p: '¿Qué herramienta te llama más?', o: [
     ['SQL y Excel', { 'analytics-engineer': 3, 'data-engineer': 1 }],
-    ['Python y notebooks', { 'data-scientist': 2, 'ml-engineer-nlp': 1, 'ai-researcher': 1 }],
+    ['Python y notebooks', { 'data-scientist': 2, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1, 'ai-researcher': 1 }],
     ['Docker y la nube', { mlops: 3, 'data-engineer': 1 }],
     ['React y APIs', { 'full-stack': 3, 'ai-engineer': 1 }],
   ] },
   { p: '¿Qué proyecto harías primero?', o: [
     ['Un detector de sentimiento en reseñas', { 'ml-engineer-nlp': 3 }],
     ['Un recomendador de películas', { 'ml-engineer-recsys': 3 }],
+    ['Un detector de objetos en una cámara', { 'ml-engineer-vision': 3 }],
     ['Un asistente que responde con tus documentos', { 'ai-engineer': 3 }],
     ['Un pipeline que junta datos de muchas fuentes', { 'data-engineer': 3 }],
   ] },
@@ -588,7 +753,8 @@ function pintarPregunta() {
   if (i === PREGUNTAS.length) return pintarResultado();
   const q = PREGUNTAS[i];
   cuerpo.innerHTML =
-    `<div class="test-pasos" aria-label="Pregunta ${i + 1} de ${PREGUNTAS.length}">${PREGUNTAS.map((_, k) =>
+    `<div class="test-pasos" role="progressbar" aria-label="pregunta" aria-valuemin="1" aria-valuemax="${PREGUNTAS.length}" ` +
+    `aria-valuenow="${i + 1}" aria-valuetext="pregunta ${i + 1} de ${PREGUNTAS.length}">${PREGUNTAS.map((_, k) =>
       `<i class="${k < i ? 'hecho' : k === i ? 'ahora' : ''}"></i>`).join('')}</div>` +
     (typeof Robots !== 'undefined' && ESCENAS[i] ? `<div class="test-escena">${Robots.escena(ESCENAS[i], { titulo: 'Robots' })}</div>` : '') +
     `<h2 id="testTitulo">${escapar(q.p)}</h2>` +
@@ -614,7 +780,7 @@ function pintarResultado() {
     .slice(0, 3);
   const cuerpo = document.getElementById('testCuerpo');
   cuerpo.innerHTML =
-    '<h2 id="testTitulo">Tu top 3</h2>' +
+    '<h2 id="testTitulo" tabindex="-1">Tu top 3</h2>' +
     `<div class="test-top">${top.map(({ rm, pct }, k) =>
       `<a class="test-cargo${k === 0 ? ' primero' : ''}" href="${enlaceRuta(rm)}" style="--acento:${rm.color}">` +
         `<span class="puesto">${k + 1}</span>` +
@@ -624,9 +790,58 @@ function pintarResultado() {
         `<div class="afinidad"><i style="width:${pct}%"></i></div><span class="pct-test">${pct}% afín</span></div>` +
         '<span class="ver">Ver la ruta</span>' +
       '</a>').join('')}</div>` +
-    '<button type="button" class="test-otra">Hacerlo otra vez</button>';
+    '<div class="test-acciones">' +
+      (top[0] ? `<button type="button" class="test-compartir" style="--acento:${top[0].rm.color}" ` +
+        `aria-label="Copiar enlace a la ruta ${escapar(top[0].rm.titulo)}">` +
+        `<span class="icono" aria-hidden="true">${ICONO_ENLACE}</span><span class="compartir-texto">Copiar enlace</span></button>` : '') +
+      '<button type="button" class="test-otra">Hacerlo otra vez</button>' +
+    '</div>' +
+    '<p class="solo-lector" aria-live="polite"></p>';
   cuerpo.querySelectorAll('.test-cargo').forEach((a) => a.addEventListener('click', () => document.getElementById('test').close()));
   cuerpo.querySelector('.test-otra').addEventListener('click', () => { respuestas = []; pintarPregunta(); });
+  const compartir = cuerpo.querySelector('.test-compartir');
+  if (compartir) compartir.addEventListener('click', () => copiarEnlace(compartir, top[0].rm));
+  // El botón que se pulsó ya no existe: el foco va al título para no perderse.
+  cuerpo.querySelector('#testTitulo').focus();
+}
+
+const ICONO_ENLACE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>';
+const ICONO_LISTO = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+async function copiarTexto(txt, dentro) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch { /* sin permiso o sin https: plan b */ }
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+  dentro.appendChild(ta); // dentro del <dialog> abierto, lo de fuera es inerte
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+let esperaCopiado = null;
+async function copiarEnlace(boton, rm) {
+  const url = `${location.origin}${location.pathname}${location.search}${enlaceRuta(rm)}`;
+  const ok = await copiarTexto(url, boton.closest('dialog') || document.body);
+  boton.focus();
+  const texto = boton.querySelector('.compartir-texto');
+  const aviso = document.querySelector('#testCuerpo .solo-lector');
+  boton.classList.toggle('copiado', ok);
+  boton.querySelector('.icono').innerHTML = ok ? ICONO_LISTO : ICONO_ENLACE;
+  texto.textContent = ok ? 'Copiado' : 'No se pudo copiar';
+  if (aviso) aviso.textContent = ok ? 'enlace copiado' : 'no se pudo copiar el enlace';
+  clearTimeout(esperaCopiado);
+  esperaCopiado = setTimeout(() => {
+    if (!boton.isConnected) return;
+    boton.classList.remove('copiado');
+    boton.querySelector('.icono').innerHTML = ICONO_ENLACE;
+    texto.textContent = 'Copiar enlace';
+    if (aviso) aviso.textContent = '';
+  }, 2200);
 }
 
 function abrirTest() {
@@ -675,7 +890,27 @@ document.addEventListener('material:listo', () => {
 });
 window.addEventListener('hashchange', navegar);
 document.addEventListener('click', (e) => { if (e.target.closest('[data-cerrar]')) cerrarTema(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarTema(); });
+document.addEventListener('keydown', (e) => {
+  const cajon = document.getElementById('cajon');
+  if (!cajon?.classList.contains('abierto')) return;
+  if (e.key === 'Escape') { cerrarTema(); return; }
+  // El panel es modal: el tabulador da la vuelta dentro de él en vez de irse a la página de atrás.
+  if (e.key !== 'Tab') return;
+  const panel = cajon.querySelector('.cajon-panel');
+  const focos = [...panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter((el) => el.offsetParent !== null);
+  if (!focos.length) return;
+  const primero = focos[0], ultimo = focos[focos.length - 1];
+  if (e.shiftKey && (document.activeElement === primero || document.activeElement === panel)) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  else if (!panel.contains(document.activeElement)) { e.preventDefault(); primero.focus(); }
+});
+// Si el avance cambia en otra pestaña, se ve aquí también.
+window.addEventListener('storage', (e) => {
+  if (!e.key?.startsWith('aperture:avance:')) return;
+  const rm = ROADMAPS.find((r) => claveAvance(r) === e.key);
+  if (rm) actualizarAvance(rm);
+});
 
 iniciar();
 })();

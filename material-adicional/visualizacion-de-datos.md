@@ -1,8 +1,8 @@
 # Visualización de datos — Material adicional
 
-- [Udemy — Visualización de Datos en Python](https://www.udemy.com/course/visualizacion-de-datos-en-python/) `Curso` - `Español`
+- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
 
-  Curso completo en español sobre Matplotlib, Seaborn, Plotly y Dash con datasets reales. *Recomendado por Datogami.*
+  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
 
 - [Analytics Lane — Matplotlib y Seaborn](https://www.youtube.com/@analyticslane) `Video` - `Español`
 
@@ -20,32 +20,8 @@
 
   El libro más completo sobre gráficos engañosos y cómo detectarlos. *Recomendado por Datogami.*
 
-- [FlowingData](https://flowingdata.com/) `Sitio` - `Inglés`
-
-  Blog de referencia sobre visualización de datos y ejemplos del mundo real. *Recomendado por Datogami.*
-
-- [Matplotlib — Tutoriales oficiales](https://matplotlib.org/stable/tutorials/) `Sitio` - `Inglés`
-
-  La documentación de la librería base de visualización en Python. *Recomendado por Datogami.*
-
-- [Seaborn — Tutorial oficial](https://seaborn.pydata.org/tutorial.html) `Sitio` - `Inglés`
-
-  Guía oficial de la librería para gráficos estadísticos elegantes. *Recomendado por Datogami.*
-
 - [Plotly Express](https://plotly.com/python/plotly-express/) `Sitio` - `Inglés`
 
   Documentación de gráficos interactivos. Guías por tipo de gráfico: [líneas](https://plotly.com/python/line-charts/) y [treemaps](https://plotly.com/python/treemaps/). *Recomendado por Datogami.*
-
-- [Dash](https://plotly.com/dash/) `Sitio` - `Inglés`
-
-  Framework para construir dashboards web completos en Python, alternativa ligera a Tableau o Power BI. *Recomendado por Datogami.*
-
-- [Datawrapper Blog](https://www.datawrapper.de/blog) `Sitio` - `Inglés`
-
-  Ejemplos de integridad visual y buen diseño de gráficos. *Recomendado por Datogami.*
-
-- [datdata — Blog](https://www.datdata.com/blog) `Sitio` - `Español`
-
-  Artículos en español sobre visualización y análisis de datos. *Recomendado por Datogami.*
 
 [Volver al README](../README.md#visualización-de-datos)

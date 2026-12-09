@@ -37,6 +37,10 @@ jobs:
           mkdir _site
           cp -r index.html roadmaps.html README.md imagenes.json assets material-adicional roadmaps _site/
 
+      # Copia del material en HTML para buscadores y vistas sin JavaScript.
+      - name: Material sin JavaScript
+        run: python scripts/estatico.py _site/index.html README.md
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

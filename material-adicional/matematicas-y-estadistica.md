@@ -1,24 +1,18 @@
 # Matemáticas y estadística — Material adicional
 
-- [Linear Algebra — Notas de clase de Terence Tao](https://terrytao.wordpress.com/wp-content/uploads/2016/12/linear-algebra-notes.pdf) `Libro` - `Inglés`
+- [Mathematics for Machine Learning and Data Science](https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science) `Curso` - `Inglés`
 
-  Notas del curso de **álgebra lineal** de Terence Tao en UCLA (Math 115A), gratis en PDF. Van desde espacios vectoriales y transformaciones lineales hasta valores propios, diagonalización, ortogonalidad (Gram-Schmidt) y operadores adjuntos. Es un enfoque riguroso, con demostraciones, para quien quiera entender la teoría a fondo.
+- [Khan Academy — Estadística y probabilidad](https://www.khanacademy.org/math/statistics-probability) `Curso` - `Inglés`
+
+  Ideal para complementar con ejercicios prácticos y afianzar conceptos. *Recomendado por Datogami.*
 
 - [Harvard STAT110 — Videos](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo) `Video` - `Inglés`
 
   El mejor curso universitario gratuito de probabilidad (Joe Blitzstein). 34 clases completas en YouTube. *Recomendado por Datogami.*
 
-- [STAT110 — Notas y ejercicios](https://stat110.net/) `Sitio` - `Inglés`
-
-  Notas, ejercicios y animaciones que acompañan al curso de Blitzstein. Gratis. *Recomendado por Datogami.*
-
 - [Introduction to Probability — Blitzstein & Hwang](https://probabilitybook.net/) `Libro` - `Inglés`
 
   El libro del curso STAT110 de Harvard, disponible gratis en PDF. *Recomendado por Datogami.*
-
-- [Khan Academy — Estadística y probabilidad](https://www.khanacademy.org/math/statistics-probability) `Curso` - `Inglés`
-
-  Ideal para complementar con ejercicios prácticos y afianzar conceptos. *Recomendado por Datogami.*
 
 - [Think Stats](https://greenteapress.com/thinkstats2/) `Libro` - `Inglés`
 
@@ -36,20 +30,16 @@
 
   Visualizaciones interactivas de los conceptos clave de probabilidad y estadística. *Recomendado por Datogami.*
 
-- [Statology](https://www.statology.org/) `Sitio` - `Inglés`
-
-  Referencia rápida para consultar cualquier concepto o prueba estadística. *Recomendado por Datogami.*
-
 - [CrashCourse Statistics](https://www.youtube.com/playlist?list=PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr) `Video` - `Inglés`
 
   Serie divulgativa de videos cortos sobre estadística aplicada a la vida real. *Recomendado por Datogami.*
 
-- [Evan's A/B Test Calculator](https://abtestguide.com/calc/) `Sitio` - `Inglés`
+- [Linear Algebra — Notas de clase de Terence Tao](https://terrytao.wordpress.com/wp-content/uploads/2016/12/linear-algebra-notes.pdf) `Libro` - `Inglés`
 
-  Calculadora para analizar la significancia estadística de un test A/B. *Recomendado por Datogami.*
+  Notas del curso de **álgebra lineal** de Terence Tao en UCLA (Math 115A), gratis en PDF. Van desde espacios vectoriales y transformaciones lineales hasta valores propios, diagonalización, ortogonalidad (Gram-Schmidt) y operadores adjuntos. Es un enfoque riguroso, con demostraciones, para quien quiera entender la teoría a fondo.
 
-- [Spurious Correlations](https://tylervigen.com/spurious-correlations) `Sitio` - `Inglés`
+- [Abakcus — Free Math Textbooks](https://abakcus.com/book-lists/free-math-textbooks) `Libro` - `Inglés`
 
-  Ejemplos divertidos de por qué **correlación ≠ causalidad**. *Recomendado por Datogami.*
+  Lista de libros de texto de matemáticas gratuitos escritos por matemáticos universitarios: álgebra lineal, cálculo, probabilidad, análisis y mucho más.
 
 [Volver al README](../README.md#matemáticas-y-estadística)

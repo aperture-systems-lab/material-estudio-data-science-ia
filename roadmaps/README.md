@@ -10,6 +10,7 @@ Rutas de aprendizaje armadas con lo que piden vacantes reales, **[míralas en la
 - [Data Engineer](data-engineer.md)
 - [ML Engineer (NLP)](ml-engineer-nlp.md)
 - [ML Engineer (Recomendación)](ml-engineer-recsys.md)
+- [ML Engineer (Visión)](ml-engineer-vision.md)
 - [MLOps Engineer](mlops.md)
 - [Analytics Engineer](analytics-engineer.md)
 - [Full-Stack (Python + React)](full-stack.md)
@@ -27,15 +28,32 @@ Qué hace este cargo en una frase
 
 > basado en vacantes de ...
 
-## Etapa
+## Programación
 
-- Tema `clave` `#python`
+- Python `clave` `#programación`
   frase corta que va dentro de la caja
   - [Nombre del recurso](https://enlace) `Curso` - `Español`
+
+## Proyecto
+
+- Algo que mostrar `clave`
+  frase corta
+
+## A postularse
+
+- Entrevistas
+  frase corta
+  - [Nombre del recurso](https://enlace) `Sitio` - `Inglés`
 ```
+
+Cada ruta es práctica: unas seis etapas, dos o tres temas por etapa y el mejor recurso para cada tema, no una lista
+
+Las etapas se nombran por disciplina (`Programación`, `Estadística`, `Limpieza`, `Despliegue`…), nunca por tecnología; las tecnologías van como temas
+
+`A postularse` no es una etapa: es lo que se abre al tocar el final de la ruta
 
 Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enlaza a una sección de la web del material
 
-El robot lleva oficios (`casco`, `gafas`, `grafica`, `corbatin`, `lapiz`, `audifonos`, `lupa`, `llave`, `birrete`) y un objeto al lado (`barras`, `campana`, `tuberia`, `computador`, `contenedores`, `papers`, `estante`, `robotito`)
+El robot lleva oficios (`casco`, `gafas`, `grafica`, `corbatin`, `lapiz`, `audifonos`, `lupa`, `llave`, `birrete`) y un objeto al lado (`barras`, `campana`, `tuberia`, `computador`, `contenedores`, `papers`, `estante`, `camara`, `robotito`)
 
 Si agregas un canal o una playlist de YouTube, corre `python scripts/imagenes.py` para guardar su miniatura

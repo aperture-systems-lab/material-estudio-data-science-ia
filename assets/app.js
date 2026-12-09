@@ -152,19 +152,65 @@ const dominio = (url) => {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
 };
 
-function fotoGenerica(it) {
-  const d = dominio(it.url);
+// Logos que se repiten en muchos recursos y hacen que las tarjetas se vean iguales.
+const RE_LOGO_GENERICO = /arxiv-logo|kaggle-wordmark|kaggle[^/]*logo/i;
+let REPETIDAS = new Set(); // imágenes que usan 3 o más recursos distintos
+
+function marcarRepetidas(items) {
+  const usos = {};
+  for (const it of items) {
+    const src = it.imagen || IMAGENES[it.url];
+    if (src) (usos[src] ||= new Set()).add(it.url);
+  }
+  REPETIDAS = new Set(Object.keys(usos).filter((src) => usos[src].size >= 3));
+}
+
+const esGenerica = (src) => RE_LOGO_GENERICO.test(src) || REPETIDAS.has(src);
+
+const idArxiv = (url) => (url.match(/arxiv\.org\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5}|[a-z-]+\/\d{7})/i) || [])[1] || '';
+
+// Título sin markdown, recortado en un límite de palabra.
+function tituloCorto(t, max = 80) {
+  const s = t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[`*_]/g, '').trim();
+  if (s.length <= max) return s;
+  return s.slice(0, max).replace(/[\s,.;:(–—-]+\S*$/, '') + '…';
+}
+
+const OFICIO_TIPO = { Curso: 'birrete', Video: 'audifonos', Libro: 'gafas', Repo: 'llave', Sitio: 'lupa', Paper: 'lupa' };
+const robotsPorTipo = {};
+function robotDe(tipo) {
+  if (typeof Robots === 'undefined') return '';
+  if (!(tipo in robotsPorTipo)) {
+    try {
+      robotsPorTipo[tipo] = Robots.svg({
+        color: TIPOS[tipo] || TIPOS.Curso,
+        oficios: OFICIO_TIPO[tipo] ? [OFICIO_TIPO[tipo]] : [],
+        giro: -0.45,
+      });
+    } catch { robotsPorTipo[tipo] = ''; }
+  }
+  return robotsPorTipo[tipo];
+}
+
+// Portada hecha aquí cuando no hay imagen propia: fondo oscuro, color del tipo, título y un robot.
+function portada(it) {
   const div = document.createElement('div');
-  div.className = 'foto generica';
+  div.className = 'foto portada';
+  div.style.setProperty('--c', TIPOS[it.tipo] || TIPOS.Curso);
+  const arxiv = idArxiv(it.url);
+  const sello = arxiv ? `arxiv ${arxiv}` : dominio(it.url);
   div.innerHTML =
-    `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" loading="lazy">` +
-    `<span class="dominio">${escapar(d)}</span>`;
+    '<div class="portada-texto">' +
+    (sello ? `<span class="portada-sello">${escapar(sello)}</span>` : '') +
+    `<span class="portada-titulo">${escapar(tituloCorto(it.titulo))}</span>` +
+    '</div>' +
+    `<div class="portada-robot" aria-hidden="true">${robotDe(it.tipo)}</div>`;
   return div;
 }
 
 function foto(it) {
   const src = imagenDe(it);
-  if (!src) return fotoGenerica(it);
+  if (!src || esGenerica(src)) return portada(it);
   const div = document.createElement('div');
   div.className = 'foto';
   const img = document.createElement('img');
@@ -173,10 +219,10 @@ function foto(it) {
   img.loading = 'lazy';
   img.referrerPolicy = 'no-referrer';
   // YouTube no siempre tiene la miniatura en alta (devuelve una de 120x90): se prueba la normal
-  // y, si tampoco carga, queda la genérica con el ícono del sitio.
+  // y, si tampoco carga, queda la portada hecha aquí.
   const fallo = () => {
     if (img.src.includes('/maxresdefault.')) img.src = img.src.replace('/maxresdefault.', '/hqdefault.');
-    else div.replaceWith(fotoGenerica(it));
+    else div.replaceWith(portada(it));
   };
   img.onerror = fallo;
   img.onload = () => { if (img.naturalWidth <= 120) fallo(); };
@@ -371,6 +417,7 @@ async function iniciar() {
       };
     }));
 
+    marcarRepetidas(SECCIONES.flatMap((s) => [...s.items, ...s.extra]));
     main.innerHTML = '';
     SECCIONES.forEach((s, i) => main.appendChild(pintarSeccion(s, i)));
     const vacio = document.createElement('p');
@@ -403,7 +450,10 @@ async function iniciar() {
     window.MATERIAL = { secciones: SECCIONES };
     document.dispatchEvent(new Event('material:listo'));
 
-    if (location.hash && !location.hash.startsWith('#ruta/')) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    // Un hash mal formado no debe tumbar la página entera (iría al catch de abajo).
+    if (location.hash && !location.hash.startsWith('#ruta/')) {
+      try { document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView(); } catch { /* hash inválido */ }
+    }
   } catch (e) {
     console.error(e);
     main.innerHTML =

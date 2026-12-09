@@ -206,6 +206,16 @@ const Robots = (() => {
       [[0.2, 0.8, 0], [0.13, 0.15, 0.13], GRIS_LINEA, null],
       [[0, 0.3, 0.135], [0.05, 0.05, 0.004], BLANCO, null, 1],
     ],
+    // Cámara en su trípode, con la luz roja de grabación.
+    camara: () => [
+      tarima(0.3, 0.25),
+      [[0, 0.42, 0], [0.035, 0.38, 0.035], GRIS_MEDIO, null],
+      [[0, 0.95, 0], [0.32, 0.2, 0.22], GRIS_LINEA, null],
+      [[-0.12, 1.2, 0], [0.09, 0.05, 0.12], GRIS_MEDIO, null],
+      [[0, 0.95, 0.3], [0.13, 0.13, 0.08], PANTALLA, null],
+      [[0, 0.95, 0.385], [0.085, 0.085, 0.004], VIDRIO, null, 1],
+      [[0.22, 1.08, 0.225], [0.03, 0.03, 0.004], ROJO, null, 1],
+    ],
     // Un robot pequeño, el modelo que construye el AI Engineer.
     robotito: () => partesRobot(VERDE),
   };

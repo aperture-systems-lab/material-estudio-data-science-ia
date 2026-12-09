@@ -10,127 +10,102 @@
 
 ---
 
-Este repositorio es un recopilación de  material auxiliar para aprender sobre las temáticas del semillero. El aprendizaje autonomo es fundamental para los tiempos actuales, entonces se invita a revisar los recursos.
+Material elegido por el semillero para aprender ciencia de datos e IA: los tres mejores recursos de cada tema y el resto en «Ver más».
 
 ---
 
 ## Tabla de contenidos
 
-- [Git y GitHub](#git-y-github)
-- [Python](#python)
-- [NumPy y pandas](#numpy-y-pandas)
-- [Matemáticas y estadística](#matemáticas-y-estadística)
+- [Programación](#programación)
+- [Control de versiones](#control-de-versiones)
+- [Programación científica](#programación-científica)
+- [Bases de datos](#bases-de-datos)
 - [Limpieza de datos](#limpieza-de-datos)
 - [Visualización de datos](#visualización-de-datos)
-- [R](#r)
-- [SQL](#sql)
-- [NoSQL](#nosql)
-- [Machine Learning](#machine-learning)
-- [Deep Learning](#deep-learning)
-- [LLMs](#llms)
-- [Papers](#papers)
-- [Datos](#datos)
+- [Matemáticas y estadística](#matemáticas-y-estadística)
+- [Aprendizaje automático](#aprendizaje-automático)
+- [Redes neuronales](#redes-neuronales)
+- [Modelos de lenguaje](#modelos-de-lenguaje)
+- [Investigación](#investigación)
+- [Conjuntos de datos](#conjuntos-de-datos)
 - [Competencias](#competencias)
 - [Cómo contribuir](#cómo-contribuir)
 
 ---
-## Git y GitHub
 
-- [Charla: Introducción a Git y GitHub](https://www.youtube.com/watch?v=Ovxdwatt9bo) `Video` - `Español`
-
-  Charla del semillero hecha en manim, con presentación y una parte práctica para aprender los conceptos básicos de Git y GitHub. La presentación y el código están en el [repositorio de la charla](https://github.com/aperture-systems-lab/charla-git). *Del canal de Aperture.*
-
-- [GIT & GITHUB](https://pildorasdeprogramacion.com/cursos/git-github) `Curso` - `Español`
-
-  Curso de Píldoras de Programación para aprender a usar Git y GitHub desde cero, cubriendo el control de versiones, el trabajo con repositorios y la colaboración en proyectos.  
-
-- [Git & GitHub Crash Course for Beginners](https://youtu.be/mAFoROnOfHs) `Video` - `Inglés`
-
-  Curso introductorio para aprender Git y GitHub desde cero, incluyendo los conceptos básicos de control de versiones y colaboración en proyectos.
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Python
+## Programación
 
 - [Curso de PYTHON desde CERO (Completo)](https://www.youtube.com/watch?v=nKPbfIU442g&t=1s) `Video` - `Español`
-  
-  Curso del canal **Soy Dalto** sobre los fundamentos del lenguaje de python, sirve cómo introducción a la programación, no pide conocimientos previos y es una excelente forma de iniciar a aprender temas sobre programación.
 
-- [MoureDev — Curso de Python desde cero](https://www.youtube.com/@mouredev) `Video` - `Español`
-
-  Más de 100 clases y 44 horas de video, gratis en YouTube. Uno de los cursos más completos en español. Código de apoyo en el repositorio [mouredev/Hello-Python](https://github.com/mouredev/Hello-Python). *Recomendado por Datogami.*
+  Python desde cero en un solo video, sin conocimientos previos. Del canal **Soy Dalto**.
 
 - [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
 
-  Curso clásico y completamente gratuito de la Universidad de Michigan. Las clases también están en [YouTube](https://www.youtube.com/@drchuck). *Recomendado por Datogami.*
+  El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 
-- [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) `Libro` - `Inglés`
+- [Harvard CS50’s Introduction to R Programming](https://youtube.com/playlist?list=PLhQjrBD2T382yfNp_-xzX244d-O9W6YmD&si=-NNfjqi9UrvoEjFE) `Curso` - `Inglés`
 
-  100% gratuito online. El libro más práctico para aprender Python aplicado a tareas del día a día. *Recomendado por Datogami.*
+  R desde cero con Harvard, enfocado en datos y estadística.
 
-- [Documentación oficial de Python (español)](https://docs.python.org/es/3/) `Sitio` - `Español`
-
-  La documentación oficial tiene traducción al español. Imprescindible como referencia. *Recomendado por Datogami.*
-
-[Ver más material](material-adicional/python.md)
+[Ver más material](material-adicional/programacion.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## NumPy y pandas
+## Control de versiones
+
+- [Charla: Introducción a Git y GitHub](https://www.youtube.com/watch?v=Ovxdwatt9bo) `Video` - `Español`
+
+  Charla del semillero con práctica guiada; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-git). *Del canal de Aperture.*
+
+- [GIT & GITHUB](https://pildorasdeprogramacion.com/cursos/git-github) `Curso` - `Español`
+
+  Curso desde cero: repositorios, ramas y trabajo en equipo.
+
+- [Git & GitHub Crash Course for Beginners](https://youtu.be/mAFoROnOfHs) `Video` - `Inglés`
+
+  Lo esencial de Git y GitHub en una sola sesión.
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Programación científica
 
 - [Python for Data Analysis — Wes McKinney](https://wesmckinney.com/book/) `Libro` - `Inglés`
 
-  Escrito por el creador de pandas. La 3.ª edición es gratuita online. *Recomendado por Datogami.*
-
-- [Python Data Science Handbook](https://jakevdp.github.io/PythonDataScienceHandbook/) `Libro` - `Inglés`
-
-  Libro gratuito online de Jake VanderPlas. Cubre NumPy, pandas, Matplotlib y Scikit-Learn. *Recomendado por Datogami.*
+  Escrito por el creador de pandas, gratis online. *Recomendado por Datogami.*
 
 - [Corey Schafer — Pandas Tutorials](https://www.youtube.com/@coreyms) `Video` - `Inglés`
 
-  La serie de referencia sobre pandas en inglés. Busca la playlist *Pandas Tutorials*. *Recomendado por Datogami.*
-
-- [Keith Galli — Complete Python Pandas Tutorial](https://www.youtube.com/@keithgalli) `Video` - `Inglés`
-
-  Tutorial completo de pandas con datasets reales, muy orientado a la práctica. *Recomendado por Datogami.*
+  La serie de referencia sobre pandas: busca la playlist *Pandas Tutorials*. *Recomendado por Datogami.*
 
 - [EDteam — Análisis de datos con Python](https://ed.team/cursos/analisis-python) `Curso` - `Español`
 
-  Curso en español sobre análisis de datos con NumPy y pandas. También tienen [canal de YouTube](https://www.youtube.com/@edteamlat). *Recomendado por Datogami.*
+  Análisis de datos con NumPy y pandas, en español. *Recomendado por Datogami.*
 
-[Ver más material](material-adicional/numpy-y-pandas.md)
+[Ver más material](material-adicional/programacion-cientifica.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## Matemáticas y estadística
+## Bases de datos
 
-- [Charla: Usando la Estadística para Predicción Económica](https://github.com/vmunozu3/Charla_Usando-la-Estadistica-para-prediccion-Economica) `Repo` - `Español`
+- [Harvard CS50's Introduction to Databases with SQL](https://youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0&si=xdtmewU70rzz4b-9) `Curso` - `Inglés`
 
-  Charla sobre **econometría y modelos de regresión**: diapositivas, notas extendidas y ejemplos prácticos en R y Python de regresión lineal simple, múltiple y logística.
+  SQL desde cero con Harvard: diseño, consultas y optimización.
 
-- [Mathematics for Machine Learning and Data Science](https://www.deeplearning.ai/courses/mathematics-for-machine-learning-and-data-science-specialization/) `Curso` - `Inglés`
-  
-  Curso que cubre las matemáticas fundamentales para el ciencia de datos e IA, tales cómo **álgebra lineal, cálculo, probabilidad y estadística**. Curso gratis en grabaciones, pero cobra certificado y material extra como códigos.
+- [Píldoras Informáticas — Curso SQL](https://www.youtube.com/@pildorasinformaticas) `Video` - `Español`
 
-- [Mathematics for Machine Learning (libro)](https://mml-book.github.io/) `Libro` - `Inglés`
+  Curso de SQL muy ordenado: busca la playlist *Curso SQL*. *Recomendado por Datogami.*
 
-  Libro gratuito online sobre el álgebra lineal, cálculo y probabilidad necesarios para Machine Learning. *Recomendado por Datogami.*
+- [MongoDB University](https://learn.mongodb.com/) `Curso` - `Inglés`
 
-- [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
+  Cursos oficiales y gratuitos de bases de datos de documentos. *Recomendado por Datogami.*
 
-  El mejor canal para la **intuición visual** de la estadística y el Machine Learning. En [statquest.org](https://statquest.org/) está el índice completo de videos. *Recomendado por Datogami.*
-
-- [Abakcus — Free Math Textbooks](https://abakcus.com/book-lists/free-math-textbooks) `Libro` - `Inglés`
-
-  Lista de libros de texto de matemáticas gratuitos escritos por matemáticos universitarios: álgebra lineal, cálculo, probabilidad, análisis y mucho más.
-
-[Ver más material](material-adicional/matematicas-y-estadistica.md)
+[Ver más material](material-adicional/bases-de-datos.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -140,23 +115,15 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 - [Codificando Bits — Limpieza de datos con Python y pandas](https://www.youtube.com/watch?v=bGnD1Ki7j-g) `Video` - `Español`
 
-  Tutorial práctico que recorre los pasos principales de limpieza con pandas sobre datos reales. *Recomendado por Datogami.*
+  Los pasos principales de limpieza con pandas sobre datos reales. *Recomendado por Datogami.*
 
 - [Python for Data Analysis — Data Cleaning](https://wesmckinney.com/book/data-cleaning) `Libro` - `Inglés`
 
-  Los capítulos de limpieza y transformación del libro del creador de pandas, gratis online. *Recomendado por Datogami.*
-
-- [Keith Galli — Pandas Data Cleaning Tutorial](https://www.youtube.com/watch?v=oad9tVEsfI0) `Video` - `Inglés`
-
-  Limpieza con pandas usando un dataset real de Netflix. *Recomendado por Datogami.*
+  Los capítulos de limpieza del libro de pandas, gratis online. *Recomendado por Datogami.*
 
 - [Krish Naik — Feature Engineering](https://www.youtube.com/playlist?list=PLZoTAELRMXVPwYGE2PXD3x0bfKnR0cJjN) `Video` - `Inglés`
 
-  Serie completa sobre preprocesamiento, encoding, scaling y valores faltantes, en el [canal de Krish Naik](https://www.youtube.com/@krishnaik06). *Recomendado por Datogami.*
-
-- [Scikit-learn — Preprocessing](https://scikit-learn.org/stable/modules/preprocessing.html) `Sitio` - `Inglés`
-
-  Documentación oficial sobre escalado, normalización y codificación de variables. *Recomendado por Datogami.*
+  Valores faltantes, encoding y escalado, paso a paso. *Recomendado por Datogami.*
 
 [Ver más material](material-adicional/limpieza-de-datos.md)
 
@@ -168,23 +135,15 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 - [Storytelling con datos — Cole Nussbaumer Knaflic](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321) `Libro` - `Español`
 
-  El libro de referencia del sector para la parte de **comunicación**. También está su [blog](https://www.storytellingwithdata.com/blog) con rediseños de gráficos reales. *Recomendado por Datogami.*
-
-- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
-
-  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
+  El libro de referencia para comunicar con gráficas. *Recomendado por Datogami.*
 
 - [From Data to Viz](https://www.data-to-viz.com/) `Sitio` - `Inglés`
 
-  Árbol de decisión interactivo para elegir el tipo de gráfico correcto según tus datos. *Recomendado por Datogami.*
-
-- [Corey Schafer — Matplotlib Tutorial Series](https://www.youtube.com/@coreyms) `Video` - `Inglés`
-
-  La serie de referencia para Matplotlib: 9 videos detallados y muy claros. *Recomendado por Datogami.*
+  Elige la gráfica correcta según tus datos. *Recomendado por Datogami.*
 
 - [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn/data-visualization) `Curso` - `Inglés`
 
-  Micro-curso gratuito con ejercicios interactivos en Seaborn. *Recomendado por Datogami.*
+  Micro-curso gratuito con ejercicios en Seaborn. *Recomendado por Datogami.*
 
 [Ver más material](material-adicional/visualizacion-de-datos.md)
 
@@ -192,183 +151,115 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 ---
 
-## R
+## Matemáticas y estadística
 
-- [Harvard CS50’s Introduction to R Programming](https://youtube.com/playlist?list=PLhQjrBD2T382yfNp_-xzX244d-O9W6YmD&si=-NNfjqi9UrvoEjFE) `Curso` - `Inglés`
+- [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
 
-  Curso completo y gratuito de Harvard CS50 para aprender R desde cero, enfocado en ciencia de datos, estadística y desarrollo de programas reales.
+  La mejor intuición visual de estadística y machine learning. *Recomendado por Datogami.*
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+- [Mathematics for Machine Learning (libro)](https://mml-book.github.io/) `Libro` - `Inglés`
 
----
+  Álgebra lineal, cálculo y probabilidad para machine learning, gratis. *Recomendado por Datogami.*
 
-## SQL
+- [Charla: Usando la Estadística para Predicción Económica](https://github.com/vmunozu3/Charla_Usando-la-Estadistica-para-prediccion-Economica) `Repo` - `Español`
 
-- [Harvard CS50's Introduction to Databases with SQL](https://youtube.com/playlist?list=PLhQjrBD2T382v1MBjNOhPu9SiJ1fsD4C0&si=xdtmewU70rzz4b-9) `Curso` - `Inglés`
+  Charla de regresión lineal y logística con ejemplos en R y Python.
 
-  Curso completo y gratuito de Harvard CS50 para aprender SQL desde cero, enfocado en diseño de bases de datos, optimización de consultas y gestión de datos reales con SQLite, PostgreSQL y MySQL.
-
-- [Píldoras Informáticas — Curso SQL](https://www.youtube.com/@pildorasinformaticas) `Video` - `Español`
-
-  Curso de SQL desde cero, muy estructurado. Busca la playlist *Curso SQL*. *Recomendado por Datogami.*
-
-- [Alex The Analyst — SQL](https://www.youtube.com/@AlexTheAnalyst) `Video` - `Inglés`
-
-  Playlists *SQL Tutorial* y *Advanced SQL*, orientadas a análisis de datos. *Recomendado por Datogami.*
-
-- [SQLZoo](https://sqlzoo.net/) `Sitio` - `Inglés`
-
-  Ejercicios interactivos para practicar SQL directamente en el navegador. *Recomendado por Datogami.*
-
-- [Mode Analytics — SQL Tutorial](https://mode.com/sql-tutorial/) `Sitio` - `Inglés`
-
-  Tutorial progresivo de SQL desde lo básico hasta consultas analíticas avanzadas. *Recomendado por Datogami.*
-
-[Ver más material](material-adicional/sql.md)
+[Ver más material](material-adicional/matematicas-y-estadistica.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## NoSQL
-
-- [MongoDB University](https://learn.mongodb.com/) `Curso` - `Inglés`
-
-  Cursos oficiales y gratuitos: M001 (fundamentos) y M121 (aggregation framework). *Recomendado por Datogami.*
-
-- [Víctor Robles — Curso de MongoDB](https://www.youtube.com/@VictorManuelRoblesWeb) `Video` - `Español`
-
-  Curso completo de MongoDB en español. *Recomendado por Datogami.*
-
-- [Aprende BIG DATA — MongoDB y NoSQL](https://aprenderbigdata.com/mongodb/) `Sitio` - `Español`
-
-  Artículos en español sobre NoSQL, MongoDB, el teorema CAP y los tipos de bases de datos. *Recomendado por Datogami.*
-
-- [NoSQL Distilled — Sadalage & Fowler](https://www.amazon.es/dp/B0DG6THJ7C) `Libro` - `Inglés`
-
-  Libro corto y de referencia sobre los distintos modelos NoSQL. *Recomendado por Datogami.*
-
-- [Documentación oficial de MongoDB](https://www.mongodb.com/docs/manual/) `Sitio` - `Inglés`
-
-  Referencia oficial: [aggregation](https://www.mongodb.com/docs/manual/aggregation/), [operadores de consulta](https://www.mongodb.com/docs/manual/reference/operator/query/) y [sharding](https://www.mongodb.com/docs/manual/sharding/). *Recomendado por Datogami.*
-
-[Ver más material](material-adicional/nosql.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Machine Learning
+## Aprendizaje automático
 
 - [An Introduction to Statistical Learning](https://www.statlearning.com) `Libro` - `Inglés`
-  
-  Aborda el Machine Learning desde una **perspectiva estadística**, con versiones en R y en Python. Gratis en su sitio oficial.
-  
-- [Kaggle Data Science Competition Course – Solve Three Challenges Step-by-Step](https://youtu.be/BV03sQ0srcU) `Video` - `Inglés`
 
-  Curso práctico que muestra cómo abordar competencias de Kaggle paso a paso, desde el análisis de los datos hasta la construcción y evaluación de modelos.
+  Machine learning desde la estadística, con código en R y Python. Gratis.
+
+- [Machine Learning Specialization — Andrew Ng](https://www.deeplearning.ai/specializations/machine-learning) `Curso` - `Inglés`
+
+  El curso de entrada a machine learning más usado, con código en Python.
+
+- [CS229 Cheatsheets — Shervine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
+
+  Resúmenes de una página de CS229, ideales para repasar.
+
+[Ver más material](material-adicional/aprendizaje-automatico.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## Deep Learning
+## Redes neuronales
 
 - [Charla: Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
 
-  Charla del semillero hecha en manim que explica cómo funcionan las redes neuronales, con una parte práctica y un playground para experimentar. La presentación y el código están en el [repositorio de la charla](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
+  Charla del semillero con un playground; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
 
-- [Neural Networks from Scratch](https://nnfs.io) `Libro` - `Inglés`
-  
-  Este libro te enseñará cómo realizar una **red neuronal** con python sin librerías, explica de forma clara los fundamentos del deep learning y cómo cada parte funciona. Solo pide como conocimiento previo saber python.
+- [Deep Learning Specialization — Andrew Ng](https://www.deeplearning.ai/specializations/deep-learning) `Curso` - `Inglés`
+
+  Redes neuronales, CNN, RNN y transformers en cinco cursos.
 
 - [Luis Serrano Academy](https://www.youtube.com/@SerranoAcademy) `Video` - `Inglés`
 
-  Este es un canala de youtube increible donde ves conceptos con unas analogías muy chéveres y claras sobre los conceptos complicados del deep learning y machine learning. Es un canal súper recomendado para todos los niveles y ante un concepto que no entiendas bien, revisa si tiene un vídeo porque te ayudará a captar la intuición.
+  Analogías claras para los conceptos difíciles de deep learning.
 
-- [CS312: Deep Learning Alchemy (Stanford)](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
-
-  Curso de Tatsunori Hashimoto y Suhas Kotha que trata el deep learning como una **ciencia experimental**: entender un modelo es poder predecir el resultado de un experimento antes de correrlo.
+[Ver más material](material-adicional/redes-neuronales.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## LLMs
-
-- [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) `Repo` - `Inglés`
-  
-  Implementación minimalista de **GPT** hecha por Andrej Karpathy, pensada para entender cómo funciona un LLM por dentro.
+## Modelos de lenguaje
 
 - [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
 
-  Serie en la que se construye todo desde cero: **micrograd**, makemore, un GPT y el tokenizador. Es la base del seminario HPC en LLMs del semillero.
+  Karpathy construye desde cero micrograd, un GPT y el tokenizador.
 
 - [LLMs Done Right](https://ml-eafit.github.io/llms-done-right/) `Curso` - `Español`
 
-  Curso de seis clases sobre modelos de lenguaje: arquitecturas, entrenamiento, post-training y RL, sistemas y evaluación. Cada dato viene de un paper y trae diapositivas, scripts de NumPy y un laboratorio para armar tu propio Transformer. *Hecho por Jerónimo Hoyos.*
-
-- [CME 295: Transformers & Large Language Models (Stanford)](https://cme295.stanford.edu/syllabus/) `Curso` - `Inglés`
-
-  Curso de Afshine y Shervine Amidi con diapositivas y video. Recorre arquitecturas, entrenamiento, RL, sistemas y evaluación de LLMs.
+  Seis clases en español, cada dato con su paper. *Hecho por Jerónimo Hoyos.*
 
 - [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
 
-  Curso de Tatsunori Hashimoto y Percy Liang para construir un modelo de lenguaje desde cero: GPUs, kernels, paralelismo, **leyes de escala** y datos.
+  Un modelo de lenguaje desde cero, de las GPUs a los datos.
 
-- [LLM Architecture Gallery — Sebastian Raschka](https://sebastianraschka.com/llm-architecture-gallery/) `Sitio` - `Inglés`
-
-  Más de cien fichas con diagramas de las arquitecturas de modelos abiertos, para comparar cómo está hecho cada LLM.
-
-- [LLM Math](https://avidlive.ai/llm-math) `Sitio` - `Inglés`
-
-  Las fórmulas detrás de los LLMs, cada una con su paper y un fragmento de NumPy que se puede ejecutar.
+[Ver más material](material-adicional/modelos-de-lenguaje.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## Papers
+## Investigación
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) `Paper` - `Inglés`
 
-  Vaswani et al., 2017. El paper del **Transformer**: quita la recurrencia y se queda solo con atención.
+  Vaswani et al., 2017. El paper del **Transformer**.
 
 - [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) `Paper` - `Inglés`
 
-  Rumelhart, Hinton y Williams, 1986. La **retropropagación**, la regla de la cadena que entrena todas las redes.
+  Rumelhart, Hinton y Williams, 1986. La regla que entrena todas las redes.
 
 - [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) `Paper` - `Inglés`
 
-  Hoffmann et al., 2022. **Chinchilla**: unos 20 tokens por parámetro, y un modelo de 70 B supera a uno de 280 B.
+  Hoffmann et al., 2022. Cuántos datos y parámetros usar.
 
-- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
-
-  Ouyang et al., 2022. **InstructGPT** y RLHF: un modelo de 1,3 B alineado se prefiere sobre GPT-3 de 175 B.
-
-- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
-
-  Dao et al., 2022. Atención exacta calculada por bloques en la memoria rápida de la GPU. El cuello de botella era la memoria, no los FLOPs.
-
-- [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `Paper` - `Inglés`
-
-  DeepSeek-AI, 2025. RL con recompensas verificables (GRPO) sobre el modelo base, y el razonamiento emerge.
-
-[Ver más material](material-adicional/papers.md)
+[Ver más material](material-adicional/investigacion.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
-## Datos
+## Conjuntos de datos
 
-- [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio`  - `Español`
-  
-  Portal oficial del Estado colombiano con miles de conjuntos de datos publicados por entidades públicas.
+- [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español`
 
-- [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio`  - `Inglés`
-  
-  La colección de datasets de la comunidad de ciencia de datos. Cada conjunto suele venir acompañado de **notebooks públicos** creados por la comunidad, siendo útiles para aprender de la gente más experimentada. También es la mejor fuente de datos "sucios" para practicar limpieza. *Recomendado por Datogami.*
+  Miles de conjuntos de datos públicos del Estado colombiano.
+
+- [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés`
+
+  Datasets con notebooks públicos de la comunidad para aprender. *Recomendado por Datogami.*
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -376,30 +267,35 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 ## Competencias
 
-- [DataCamp Competitions](https://app.datacamp.com/learn/competitions/?filter=all) `Sitio`  - `Español`
-- [DrivenData Competitions](https://www.drivendata.org/competitions/) `Sitio`  - `Inglés`
-- [Zindi Competitions](https://zindi.world/competitions) `Sitio`  - `Inglés`
-- [Kaggle Competitions](https://www.kaggle.com/competitions) `Sitio`  - `Inglés`
+- [Kaggle Competitions](https://www.kaggle.com/competitions) `Sitio` - `Inglés`
 
-En estos sitios podrás compartir para ganar premios mediante el uso de data science e IA, es buena opción hacerlo si quieres retos desafiantes.
-  
+  La más grande: retos con datos reales y notebooks públicos.
+
+- [Zindi Competitions](https://zindi.world/competitions) `Sitio` - `Inglés`
+
+  Retos con datos de África y premios en dinero.
+
+- [DrivenData Competitions](https://www.drivendata.org/competitions/) `Sitio` - `Inglés`
+
+  Retos de ciencia de datos con impacto social.
+
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
 ## Cómo contribuir
 
-Este repositorio intenta recopilar buen material para aprender Data Science e IA, pero seguramente hay muchas fuentes que todavía no están acá. Cualquier contribución es bienvenida: agregar recursos, mejorar descripciones o corregir enlaces.
-
-Para añadir un recurso, copia esta plantilla en la sección que corresponda:
+¿Conoces un recurso mejor que alguno de los tres de una sección? Propón el cambio. Copia esta plantilla en la sección que corresponda:
 
 ```markdown
 - [Nombre del recurso](https://enlace) `Etiqueta` - `Idioma`
 
-  Una o dos líneas explicando qué es y por qué vale la pena. *Nombre de quién recomienda el material.*
+  Una línea que diga qué es y por qué vale la pena. *Nombre de quién lo recomienda.*
 ```
 
 Las etiquetas pueden ser: `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio`
+
+Cada sección muestra tres recursos; el resto va en su archivo de `material-adicional/`. Las secciones se nombran por tema (Programación, Bases de datos…), nunca por tecnología.
 
 La web se arma sola desde este README. Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción.
 

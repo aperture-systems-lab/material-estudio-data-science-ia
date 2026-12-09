@@ -1,6 +1,16 @@
-# Papers — Material adicional
+# Investigación — Material adicional
 
-Papers clave citados en el curso [LLMs Done Right](https://ml-eafit.github.io/llms-done-right/bibliografia/).
+- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
+
+  Ouyang et al., 2022. **InstructGPT** y RLHF: un modelo de 1,3 B alineado se prefiere sobre GPT-3 de 175 B.
+
+- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
+
+  Dao et al., 2022. Atención exacta calculada por bloques en la memoria rápida de la GPU. El cuello de botella era la memoria, no los FLOPs.
+
+- [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `Paper` - `Inglés`
+
+  DeepSeek-AI, 2025. RL con recompensas verificables (GRPO) sobre el modelo base, y el razonamiento emerge.
 
 - [Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530) `Paper` - `Inglés`
 
@@ -37,3 +47,5 @@ Papers clave citados en el curso [LLMs Done Right](https://ml-eafit.github.io/ll
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) `Paper` - `Inglés`
 
   Zheng et al., 2023. Un LLM como juez coincide con humanos más del 80 % de las veces, y tiene sesgos medibles.
+
+[Volver al README](../README.md#investigación)
