@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 130px; }
 body {
   margin: 0;
@@ -110,12 +111,13 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 
 /* Secciones */
 .seccion { margin-bottom: 52px; animation: entra .35s ease both; }
-.seccion[hidden] { display: none; }
 .seccion-cabeza { display: flex; align-items: baseline; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--linea-suave); }
-.seccion h2 {
+/* Títulos con letra de pixeles. */
+.seccion h2, .pie h2, .rutas-cabeza h2, .roadmap-cabeza h2 {
   margin: 0; font-family: 'Press Start 2P', monospace; font-weight: 400;
-  font-size: 13px; line-height: 1.6; color: var(--acento);
+  font-size: 13px; line-height: 1.6; color: var(--cian);
 }
+.seccion h2 { color: var(--acento); }
 .seccion-cabeza .cuenta { font-size: 12px; color: #4f7e88; }
 .nota { color: var(--tenue); margin: -6px 0 18px; max-width: 760px; }
 
@@ -129,7 +131,6 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .tarjeta:hover { transform: translateY(-3px); border-color: var(--acento); box-shadow: 4px 7px 0 rgba(0,0,0,0.5), 0 0 18px -6px var(--acento); }
-.tarjeta[hidden] { display: none; }
 
 .foto { position: relative; aspect-ratio: 16 / 9; background: var(--panel-2); overflow: hidden; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
@@ -197,14 +198,13 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 
 /* Pie */
 .pie { border-top: 1px solid var(--linea-suave); padding: 40px 0 56px; background: rgba(8,18,26,0.6); }
-.pie h2 { font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 13px; color: var(--cian); margin: 0 0 16px; }
-.pie p { color: var(--tenue); max-width: 760px; }
+.pie h2 { margin-bottom: 16px; }
+.pie p { color: var(--tenue); max-width: 760px; margin: 0 0 14px; }
 .pie pre {
   background: var(--panel); border: 1px solid var(--linea-suave); border-radius: 6px;
   padding: 14px 16px; overflow-x: auto; font-size: 12.5px; color: var(--texto);
 }
 .pie code { font-family: inherit; font-variant-ligatures: none; white-space: pre-wrap; }
-.pie p { margin: 0 0 14px; }
 .pie .boton {
   display: inline-block; margin-top: 8px; padding: 9px 16px; border-radius: 4px; text-decoration: none;
   background: var(--cian); color: var(--fondo); font-weight: 700; font-size: 12.5px;

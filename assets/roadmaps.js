@@ -5,49 +5,17 @@
 
 (() => {
 
-const REPO = 'https://github.com/aperture-systems-lab/material-estudio-data-science-ia';
+const { REPO, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, imagenDe } = Comun;
 const COLOR_DEFECTO = '#33c9d6';
-const TIPOS = {
-  Curso: '#33c9d6',
-  Video: '#ff5a61',
-  Libro: '#f5b94d',
-  Repo: '#c79bff',
-  Sitio: '#5fb0ff',
-  Paper: '#4fd6a0',
-};
 const MARCAS = ['clave', 'opcional', 'alternativa'];
 
 let ROADMAPS = [];
-let IMAGENES = {};
 let actual = null; // roadmap abierto
 let temaAbierto = null;
 let ultimoFoco = null;
 
-// ---------- Utilidades ----------
-
-const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-function enLinea(md) {
-  let s = escapar(md);
-  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  return s;
-}
-
-const slug = (t) => t.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-  .replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-');
-
-const dominio = (url) => {
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
-};
-
-async function texto(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.text();
-}
+// Id de cada tema, sin tildes. Va en los enlaces #ruta/cargo/tema y en el avance guardado: no cambiarlo.
+const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-');
 
 // ---------- Lectura del Markdown ----------
 
@@ -90,7 +58,7 @@ function leerRoadmap(md, id) {
 
     const mt = linea.match(RE_TEMA);
     if (mt) {
-      const tags = [...mt[1].matchAll(/`([^`]+)`/g)].map((x) => x[1].trim());
+      const marcas = tags(mt[1]);
       const titulo = mt[1].replace(/`[^`]+`/g, '').trim();
       let base = slug(titulo) || 'tema';
       let clave = base;
@@ -99,8 +67,8 @@ function leerRoadmap(md, id) {
       tema = {
         id: clave,
         titulo,
-        marca: tags.find((x) => MARCAS.includes(x.toLowerCase()))?.toLowerCase() || '',
-        seccion: tags.find((x) => x.startsWith('#')) || '',
+        marca: marcas.find((x) => MARCAS.includes(x.toLowerCase()))?.toLowerCase() || '',
+        seccion: marcas.find((x) => x.startsWith('#')) || '',
         desc: [],
         recursos: [],
         etapa,
@@ -111,17 +79,8 @@ function leerRoadmap(md, id) {
 
     if (tema && /^\s{2,}/.test(linea)) {
       const mr = linea.match(RE_RECURSO);
-      if (mr) {
-        const etiquetas = [...mr[3].matchAll(/`([^`]+)`/g)].map((x) => x[1].trim());
-        tema.recursos.push({
-          titulo: mr[1],
-          url: mr[2],
-          tipo: etiquetas.find((x) => x in TIPOS) || '',
-          idiomas: etiquetas.filter((x) => !(x in TIPOS)),
-        });
-      } else {
-        tema.desc.push(t);
-      }
+      if (mr) tema.recursos.push({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) });
+      else tema.desc.push(t);
       continue;
     }
     if (!tema) etapa.nota = etapa.nota ? `${etapa.nota} ${t}` : t;
@@ -143,46 +102,17 @@ function leerIndice(md) {
 
 // ---------- Imágenes de recursos ----------
 
-function idYoutube(url) {
-  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
-  return m ? m[1] : '';
-}
-
-function imagenDe(r) {
-  if (IMAGENES[r.url]) return IMAGENES[r.url];
-  const yt = idYoutube(r.url);
-  if (yt) return `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`;
-  const gh = r.url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/?#]+)/);
-  if (gh) return `https://opengraph.githubassets.com/1/${gh[1]}/${gh[2]}`;
-  return '';
-}
-
+// Sin imagen propia: el ícono del sitio sobre un fondo del color del cargo.
 function miniaturaGenerica(r) {
-  const d = dominio(r.url);
   const div = document.createElement('div');
   div.className = 'mini generica';
-  div.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64" alt="" loading="lazy">`;
+  div.innerHTML = `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominio(r.url))}&sz=64" alt="" loading="lazy">`;
   return div;
 }
 
 function miniatura(r) {
   const src = imagenDe(r);
-  if (!src) return miniaturaGenerica(r);
-  const div = document.createElement('div');
-  div.className = 'mini';
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = '';
-  img.loading = 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  const fallo = () => {
-    if (img.src.includes('/maxresdefault.')) img.src = img.src.replace('/maxresdefault.', '/hqdefault.');
-    else div.replaceWith(miniaturaGenerica(r));
-  };
-  img.onerror = fallo;
-  img.onload = () => { if (img.naturalWidth <= 120) fallo(); };
-  div.appendChild(img);
-  return div;
+  return src ? Comun.foto(src, 'mini', () => miniaturaGenerica(r)) : miniaturaGenerica(r);
 }
 
 
@@ -493,10 +423,7 @@ function filaRecurso(r) {
   info.className = 'recurso-info';
   info.innerHTML =
     `<span class="recurso-titulo">${escapar(r.titulo)}</span>` +
-    '<span class="etiquetas">' +
-    (r.tipo ? `<span class="etiqueta" style="--c:${TIPOS[r.tipo]}">${escapar(r.tipo)}</span>` : '') +
-    r.idiomas.map((i) => `<span class="etiqueta idioma">${escapar(i)}</span>`).join('') +
-    '</span>';
+    `<span class="etiquetas">${etiquetas(r)}</span>`;
   a.appendChild(info);
   return a;
 }
@@ -568,30 +495,24 @@ function abrirTema(t) {
   history.replaceState(null, '', enlaceRuta(rm, t));
 }
 
-function cerrarTema() {
+// Al cerrar a mano, el enlace vuelve a la ruta y el foco al tema; al navegar, solo se esconde.
+function cerrarTema(aMano = true) {
   const cajon = document.getElementById('cajon');
-  if (!cajon.classList.contains('abierto')) return;
+  if (aMano && !cajon.classList.contains('abierto')) return;
   cajon.classList.remove('abierto');
   cajon.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('sin-scroll');
-  if (actual) history.replaceState(null, '', enlaceRuta(actual));
-  if (temaAbierto?.el) temaAbierto.el.focus({ preventScroll: true });
-  else ultimoFoco?.focus?.({ preventScroll: true });
+  if (aMano) {
+    if (actual) history.replaceState(null, '', enlaceRuta(actual));
+    (temaAbierto?.el || ultimoFoco)?.focus?.({ preventScroll: true });
+  }
   temaAbierto = null;
-}
-
-function cerrarTemaSinFoco() {
-  temaAbierto = null;
-  const cajon = document.getElementById('cajon');
-  cajon.classList.remove('abierto');
-  cajon.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('sin-scroll');
 }
 
 // ---------- Navegación: #ruta/cargo/tema muestra una ruta; cualquier otro, el material ----------
 
 function navegar() {
-  cerrarTemaSinFoco();
+  cerrarTema(false);
   const hash = decodeURIComponent(location.hash.slice(1));
   const vista = document.getElementById('vistaRuta');
 
@@ -863,14 +784,8 @@ function abrirTest() {
 
 async function iniciar() {
   try {
-    const [indice, imgs, miniaturas] = await Promise.all([
-      texto('roadmaps/README.md'),
-      fetch('imagenes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      fetch('assets/miniaturas-youtube.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-    ]);
-    IMAGENES = { ...imgs, ...miniaturas };
-    const lista = leerIndice(indice);
-    const leidos = await Promise.all(lista.map(async ({ archivo }) => {
+    const [indice] = await Promise.all([texto('roadmaps/README.md'), Comun.imagenes]);
+    const leidos = await Promise.all(leerIndice(indice).map(async ({ archivo }) => {
       try { return leerRoadmap(await texto(`roadmaps/${archivo}`), archivo.replace(/\.md$/, '')); } catch { return null; }
     }));
     ROADMAPS = leidos.filter(Boolean);

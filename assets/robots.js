@@ -285,12 +285,14 @@ const Robots = (() => {
         x0 = mc.centro - medio; x1 = mc.centro + medio;
       }
     }
-    const m = 0.04;
-    const f = (n) => (Math.round(n * 1000) / 1000).toString();
-    const poligonos = lista.map(([, cara, tono]) =>
-      `<polygon points="${cara.map((p) => `${f(p[0])},${f(-p[1])}`).join(' ')}" fill="${tono}" stroke="${tono}" stroke-width="0.006" stroke-linejoin="round"/>`).join('');
-    return `<svg class="robot" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${poligonos}</svg>`;
+    return dibujar('robot', [x0, y0, x1, y1], 0.04, titulo, poligonos(lista));
   }
+
+  const f = (n) => (Math.round(n * 1000) / 1000).toString();
+  const poligonos = (lista) => lista.map(([, cara, tono]) =>
+    `<polygon points="${cara.map((p) => `${f(p[0])},${f(-p[1])}`).join(' ')}" fill="${tono}" stroke="${tono}" stroke-width="0.006" stroke-linejoin="round"/>`).join('');
+  const dibujar = (clase, [x0, y0, x1, y1], m, titulo, dentro) =>
+    `<svg class="${clase}" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${dentro}</svg>`;
 
   // ---------- Escenas: varios robots y objetos juntos ----------
 
@@ -325,13 +327,9 @@ const Robots = (() => {
       const base = a.objeto ? OBJETOS[a.objeto]() : robotActor({ color: a.robot, oficios: a.oficios, saluda: a.saluda });
       return caras(colocar(base, a), mundo);
     });
-    const [x0, y0, x1, y1] = limites(grupos.flat());
-    const m = 0.06;
-    const f = (n) => (Math.round(n * 1000) / 1000).toString();
-    const g = grupos.map((lista, i) => `<g class="actor" style="--i:${i}">${lista.map(([, cara, tono]) =>
-      `<polygon points="${cara.map((p) => `${f(p[0])},${f(-p[1])}`).join(' ')}" fill="${tono}" stroke="${tono}" stroke-width="0.006" stroke-linejoin="round"/>`).join('')}</g>`).join('');
-    return `<svg class="escena-robots" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${g}</svg>`;
+    return dibujar('escena-robots', limites(grupos.flat()), 0.06, titulo,
+      grupos.map((lista, i) => `<g class="actor" style="--i:${i}">${poligonos(lista)}</g>`).join(''));
   }
 
-  return { svg, escena, OFICIOS: Object.keys(OFICIOS), OBJETOS: Object.keys(OBJETOS) };
+  return { svg, escena };
 })();

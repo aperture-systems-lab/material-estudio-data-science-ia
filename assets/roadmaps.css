@@ -19,16 +19,10 @@
 .solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .tenue-texto { color: var(--tenue); }
 
-.roadmap-cabeza h2 {
-  font-family: 'Press Start 2P', monospace; font-weight: 400; color: var(--cian);
-  font-size: 13px; line-height: 1.6; margin: 0 0 22px;
-}
-
 /* ---------- Las rutas, arriba del material ---------- */
 
 .rutas { padding-top: 34px; padding-bottom: 8px; }
 .rutas-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
-.rutas-cabeza h2 { margin: 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 13px; color: var(--cian); }
 .rutas-cabeza p { margin: 0; font-family: 'Lexend', sans-serif; font-size: 13.5px; color: var(--gris); }
 
 .carrusel {
@@ -66,7 +60,6 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
 /* En el material: en qué rutas aparece cada sección. */
 .en-rutas { margin: -6px 0 16px; }
-.en-rutas[hidden] { display: none; }
 .cargos-skill summary {
   list-style: none; cursor: pointer; user-select: none;
   display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 999px;
@@ -102,7 +95,6 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
 /* ---------- Cabecera de una ruta ---------- */
 
-
 .roadmap-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
 .cabeza-texto { min-width: 0; flex: 1; }
 .cabeza-robot { flex: none; display: flex; align-items: center; }
@@ -117,7 +109,7 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   color: var(--acento); border-color: var(--acento); outline: none; transform: translateY(-1px);
   background: color-mix(in srgb, var(--acento) 12%, var(--caja));
 }
-.roadmap-cabeza h2 { font-size: clamp(15px, 2.6vw, 22px); color: var(--acento); margin-bottom: 16px; text-shadow: 0 0 18px color-mix(in srgb, var(--acento) 40%, transparent); }
+.roadmap-cabeza h2 { font-size: clamp(15px, 2.6vw, 22px); color: var(--acento); margin: 0 0 16px; text-shadow: 0 0 18px color-mix(in srgb, var(--acento) 40%, transparent); }
 .desc-roadmap { font-family: 'Lexend', sans-serif; font-size: 16px; color: var(--tinta); max-width: 52ch; margin: 0 0 8px; }
 .referencia { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--gris); margin: 0 0 18px; }
 
@@ -415,7 +407,6 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   30% { transform: translateY(-5%) rotate(-2deg); }
   60% { transform: translateY(0) rotate(1.5deg); }
 }
-@media (prefers-reduced-motion: reduce) { .escena-robots .actor { animation: none; } }
 
 .test-opciones { display: grid; gap: 10px; }
 .test-opciones button {
@@ -491,11 +482,4 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   .test-cargo { grid-template-columns: 80px minmax(0, 1fr); }
   .test-cargo .escenario { height: 76px; }
   .test-cargo .robot { height: 66px; }
-}
-
-/* Sin animaciones para quien las desactiva en su sistema. */
-@media (prefers-reduced-motion: reduce) {
-  .tarjeta-ruta, .etapa, .test[open], .cs-lista { animation: none; }
-  .cajon-panel, .cajon-fondo, .tema, .tema-check, .tema-check::after, .avance-barra i, .marcar-caja::after { transition: none; }
-  .test-compartir.copiado .icono { animation: none; }
 }

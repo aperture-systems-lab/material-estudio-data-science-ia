@@ -3,38 +3,13 @@
 // Las rutas por cargo las pinta roadmaps.js en esta misma página.
 // Para agregar material basta con editar el README. Esta página no se toca.
 
-const REPO = 'https://github.com/aperture-systems-lab/material-estudio-data-science-ia';
-
+const { REPO, TIPOS, escapar, enLinea, plano, dominio, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenDe } = Comun;
 const PALETA = ['#33c9d6', '#4fd6a0', '#f5b94d', '#c79bff', '#5fb0ff', '#ff5a61'];
-const TIPOS = {
-  Curso: '#33c9d6',
-  Video: '#ff5a61',
-  Libro: '#f5b94d',
-  Repo: '#c79bff',
-  Sitio: '#5fb0ff',
-  Paper: '#4fd6a0',
-};
 const OMITIR = ['tabla de contenidos', 'cómo contribuir'];
 const PRINCIPALES = 3; // recursos visibles por sección antes de «Ver más»
 
 const estado = { q: '', tipo: '', idioma: '' };
 let SECCIONES = [];
-let IMAGENES = {};
-
-// ---------- Markdown mínimo ----------
-
-const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-function enLinea(md) {
-  let s = escapar(md);
-  s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
-  s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  return s;
-}
-
-const plano = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 // Mismo id que GitHub pone a los títulos, para que los enlaces #seccion sigan funcionando.
 const slug = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-');
@@ -55,16 +30,7 @@ function leerItems(lineas) {
   for (const linea of lineas) {
     const m = linea.match(RE_ITEM);
     if (m) {
-      const resto = m[3];
-      const tags = [...resto.matchAll(/`([^`]+)`/g)].map((x) => x[1].trim());
-      actual = {
-        titulo: m[1],
-        url: m[2],
-        tipo: tags.find((t) => t in TIPOS) || '',
-        idiomas: tags.filter((t) => !(t in TIPOS)),
-        imagen: (resto.match(RE_IMAGEN) || [])[1] || '',
-        desc: [],
-      };
+      actual = { titulo: m[1], url: m[2], ...tipoEIdiomas(m[3]), imagen: (m[3].match(RE_IMAGEN) || [])[1] || '', desc: [] };
       items.push(actual);
       continue;
     }
@@ -97,60 +63,21 @@ function leerItems(lineas) {
   return { items, notas, mas };
 }
 
+// Parte el README en secciones «## Título» (sin contar las que estén dentro de un bloque de código).
 function leerReadme(md) {
-  const lineas = md.replace(/\r/g, '').split('\n');
   const secciones = [];
-  const intro = [];
   let actual = null;
   let enCodigo = false;
-
-  for (const linea of lineas) {
+  for (const linea of md.replace(/\r/g, '').split('\n')) {
     if (linea.startsWith('```')) enCodigo = !enCodigo;
     const h = !enCodigo && linea.match(/^## (.+)$/);
-    if (h) {
-      actual = { titulo: h[1].trim(), lineas: [] };
-      secciones.push(actual);
-    } else if (actual) {
-      actual.lineas.push(linea);
-    } else {
-      intro.push(linea);
-    }
+    if (h) secciones.push((actual = { titulo: h[1].trim(), lineas: [] }));
+    else actual?.lineas.push(linea);
   }
-
-  // La introducción es el texto entre los dos primeros "---" del README.
-  const inicio = intro.findIndex((l) => l.trim() === '---');
-  const textoIntro = intro
-    .slice(inicio + 1)
-    .map((l) => l.trim())
-    .join('\n')
-    .split(/\n---\n/)[0]
-    .split('\n')
-    .filter((l) => l && !l.startsWith('<') && !l.startsWith('#') && l !== '---')
-    .join(' ');
-
-  return { intro: textoIntro, secciones };
+  return secciones;
 }
 
 // ---------- Imágenes ----------
-
-function idYoutube(url) {
-  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
-  return m ? m[1] : '';
-}
-
-function imagenDe(it) {
-  if (it.imagen) return it.imagen;
-  if (IMAGENES[it.url]) return IMAGENES[it.url];
-  const yt = idYoutube(it.url);
-  if (yt) return `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`;
-  const gh = it.url.match(/^https?:\/\/github\.com\/([^/]+)\/([^/?#]+)/);
-  if (gh) return `https://opengraph.githubassets.com/1/${gh[1]}/${gh[2]}`;
-  return '';
-}
-
-const dominio = (url) => {
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
-};
 
 // Logos que se repiten en muchos recursos y hacen que las tarjetas se vean iguales.
 const RE_LOGO_GENERICO = /arxiv-logo|kaggle-wordmark|kaggle[^/]*logo/i;
@@ -182,11 +109,7 @@ function robotDe(tipo) {
   if (typeof Robots === 'undefined') return '';
   if (!(tipo in robotsPorTipo)) {
     try {
-      robotsPorTipo[tipo] = Robots.svg({
-        color: TIPOS[tipo] || TIPOS.Curso,
-        oficios: OFICIO_TIPO[tipo] ? [OFICIO_TIPO[tipo]] : [],
-        giro: -0.45,
-      });
+      robotsPorTipo[tipo] = Robots.svg({ color: TIPOS[tipo] || TIPOS.Curso, oficios: OFICIO_TIPO[tipo] ? [OFICIO_TIPO[tipo]] : [], giro: -0.45 });
     } catch { robotsPorTipo[tipo] = ''; }
   }
   return robotsPorTipo[tipo];
@@ -210,24 +133,7 @@ function portada(it) {
 
 function foto(it) {
   const src = imagenDe(it);
-  if (!src || esGenerica(src)) return portada(it);
-  const div = document.createElement('div');
-  div.className = 'foto';
-  const img = document.createElement('img');
-  img.src = src;
-  img.alt = '';
-  img.loading = 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  // YouTube no siempre tiene la miniatura en alta (devuelve una de 120x90): se prueba la normal
-  // y, si tampoco carga, queda la portada hecha aquí.
-  const fallo = () => {
-    if (img.src.includes('/maxresdefault.')) img.src = img.src.replace('/maxresdefault.', '/hqdefault.');
-    else div.replaceWith(portada(it));
-  };
-  img.onerror = fallo;
-  img.onload = () => { if (img.naturalWidth <= 120) fallo(); };
-  div.appendChild(img);
-  return div;
+  return !src || esGenerica(src) ? portada(it) : Comun.foto(src, 'foto', () => portada(it));
 }
 
 // ---------- Pintar ----------
@@ -236,22 +142,14 @@ function tarjeta(it) {
   const art = document.createElement('article');
   art.className = 'tarjeta';
   art.appendChild(foto(it));
-
-  const etiquetas = [
-    it.tipo ? `<span class="etiqueta" style="--c:${TIPOS[it.tipo]}">${escapar(it.tipo)}</span>` : '',
-    ...it.idiomas.map((i) => `<span class="etiqueta idioma">${escapar(i)}</span>`),
-  ].join('');
-
-  const texto = document.createElement('div');
-  texto.className = 'texto';
-  texto.innerHTML =
-    (etiquetas ? `<div class="etiquetas">${etiquetas}</div>` : '') +
+  const tags = etiquetas(it);
+  art.insertAdjacentHTML('beforeend', '<div class="texto">' +
+    (tags ? `<div class="etiquetas">${tags}</div>` : '') +
     `<h3><a href="${escapar(it.url)}" target="_blank" rel="noopener">${enLinea(it.titulo)}</a></h3>` +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
-    (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '');
-  art.appendChild(texto);
-  it.el = art;
-  return art;
+    (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
+    '</div>');
+  return (it.el = art);
 }
 
 function pintarSeccion(s, i) {
@@ -269,24 +167,16 @@ function pintarSeccion(s, i) {
   const rejilla = document.createElement('div');
   rejilla.className = 'rejilla';
   for (const it of s.items) rejilla.appendChild(tarjeta(it));
-  for (const it of s.extra) {
-    const t = tarjeta(it);
-    t.dataset.extra = '1';
-    rejilla.appendChild(t);
-  }
+  for (const it of s.extra) rejilla.appendChild(tarjeta(it)).dataset.extra = '1';
   sec.appendChild(rejilla);
 
   if (s.extra.length) {
-    const b = document.createElement('button');
-    b.className = 'ver-mas';
-    b.type = 'button';
-    b.addEventListener('click', () => {
+    s.boton = sec.appendChild(Object.assign(document.createElement('button'), { className: 'ver-mas', type: 'button' }));
+    s.boton.addEventListener('click', () => {
       s.abierta = !s.abierta;
       filtrar();
       if (!s.abierta) sec.scrollIntoView({ block: 'start' });
     });
-    sec.appendChild(b);
-    s.boton = b;
   }
   s.el = sec;
   s.cuentaEl = sec.querySelector('.cuenta');
@@ -297,12 +187,11 @@ function pintarIndice() {
   const nav = document.getElementById('indice');
   nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas por cargo</a>';
   for (const s of SECCIONES) {
-    const a = document.createElement('a');
+    const a = nav.appendChild(document.createElement('a'));
     a.href = `#${s.id}`;
     a.style.setProperty('--acento', s.color);
     a.innerHTML = `<span class="punto"></span>${escapar(s.titulo)}<span class="n"></span>`;
     s.indiceEl = a;
-    nav.appendChild(a);
   }
 }
 
@@ -311,7 +200,7 @@ function botonesFiltro(id, valores, clave, colores = {}) {
   const todos = ['', ...valores];
   cont.innerHTML = '';
   for (const v of todos) {
-    const b = document.createElement('button');
+    const b = cont.appendChild(document.createElement('button'));
     b.type = 'button';
     b.textContent = v || (clave === 'tipo' ? 'Todo' : 'Cualquier idioma');
     if (colores[v]) b.style.setProperty('--c', colores[v]);
@@ -321,38 +210,31 @@ function botonesFiltro(id, valores, clave, colores = {}) {
       cont.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(estado[clave] === todos[i])));
       filtrar();
     });
-    cont.appendChild(b);
   }
 }
 
 function coincide(it) {
   if (estado.tipo && it.tipo !== estado.tipo) return false;
   if (estado.idioma && !it.idiomas.includes(estado.idioma)) return false;
-  if (estado.q && !plano(estado.q).split(/\s+/).every((p) => it.busqueda.includes(p))) return false;
-  return true;
+  return !estado.q || plano(estado.q).split(/\s+/).every((p) => it.busqueda.includes(p));
 }
 
 function filtrar() {
   const activo = Boolean(estado.q || estado.tipo || estado.idioma);
   let total = 0;
   for (const s of SECCIONES) {
-    const visibles = s.items.filter(coincide);
-    const extraVis = s.extra.filter(coincide);
-    const mostrarExtra = activo || s.abierta;
-
     for (const it of s.items) it.el.hidden = !coincide(it);
-    for (const it of s.extra) it.el.hidden = !(mostrarExtra && coincide(it));
-
-    const n = visibles.length + extraVis.length;
+    for (const it of s.extra) it.el.hidden = !((activo || s.abierta) && coincide(it));
+    const extraVis = s.extra.filter(coincide).length;
+    const n = s.items.filter(coincide).length + extraVis;
     total += n;
     s.el.hidden = n === 0;
     s.cuentaEl.textContent = `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
     s.indiceEl.querySelector('.n').textContent = n;
     s.indiceEl.classList.toggle('vacia', n === 0);
-
     if (s.boton) {
-      s.boton.hidden = activo || extraVis.length === 0;
-      s.boton.textContent = s.abierta ? '− Ver menos' : `+ Ver ${extraVis.length} más`;
+      s.boton.hidden = activo || extraVis === 0;
+      s.boton.textContent = s.abierta ? '− Ver menos' : `+ Ver ${extraVis} más`;
     }
   }
   document.getElementById('sinResultados').hidden = total > 0;
@@ -375,8 +257,7 @@ function seguirIndice() {
   if (!('IntersectionObserver' in window)) return;
   const obs = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
-      if (!e.isIntersecting) continue;
-      for (const s of SECCIONES) s.indiceEl.classList.toggle('actual', s.el === e.target);
+      if (e.isIntersecting) for (const s of SECCIONES) s.indiceEl.classList.toggle('actual', s.el === e.target);
     }
   }, { rootMargin: '-30% 0px -60% 0px' });
   for (const s of SECCIONES) obs.observe(s.el);
@@ -384,23 +265,11 @@ function seguirIndice() {
 
 // ---------- Arranque ----------
 
-async function texto(url) {
-  const r = await fetch(url, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return r.text();
-}
-
 async function iniciar() {
   const main = document.getElementById('contenido');
   try {
-    const [md, imgs, miniaturas] = await Promise.all([
-      texto('README.md'),
-      fetch('imagenes.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      // Miniaturas fijas de canales y playlists de YouTube: desde GitHub Actions YouTube no responde.
-      fetch('assets/miniaturas-youtube.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-    ]);
-    IMAGENES = { ...imgs, ...miniaturas };
-    const { secciones } = leerReadme(md);
+    const [md] = await Promise.all([texto('README.md'), Comun.imagenes]);
+    const secciones = leerReadme(md);
 
     const contenido = secciones.filter((s) => !OMITIR.includes(s.titulo.toLowerCase()));
     SECCIONES = await Promise.all(contenido.map(async (s, i) => {
@@ -417,33 +286,23 @@ async function iniciar() {
       };
     }));
 
-    marcarRepetidas(SECCIONES.flatMap((s) => [...s.items, ...s.extra]));
+    const todos = SECCIONES.flatMap((s) => [...s.items, ...s.extra]);
+    marcarRepetidas(todos);
     main.innerHTML = '';
     SECCIONES.forEach((s, i) => main.appendChild(pintarSeccion(s, i)));
-    const vacio = document.createElement('p');
-    vacio.className = 'sin-resultados';
-    vacio.id = 'sinResultados';
-    vacio.hidden = true;
-    vacio.textContent = 'No hay material con esos filtros. Prueba con otra búsqueda.';
-    main.appendChild(vacio);
+    main.insertAdjacentHTML('beforeend', '<p class="sin-resultados" id="sinResultados" hidden>No hay material con esos filtros. Prueba con otra búsqueda.</p>');
 
-    const todos = SECCIONES.flatMap((s) => [...s.items, ...s.extra]);
-    const tipos = Object.keys(TIPOS).filter((t) => todos.some((it) => it.tipo === t));
-    const idiomas = [...new Set(todos.flatMap((it) => it.idiomas))].sort();
-    botonesFiltro('filtrosTipo', tipos, 'tipo', TIPOS);
-    botonesFiltro('filtrosIdioma', idiomas, 'idioma');
-
-
+    botonesFiltro('filtrosTipo', Object.keys(TIPOS).filter((t) => todos.some((it) => it.tipo === t)), 'tipo', TIPOS);
+    botonesFiltro('filtrosIdioma', [...new Set(todos.flatMap((it) => it.idiomas))].sort(), 'idioma');
     pintarIndice();
     pintarContribuir(secciones.find((s) => s.titulo.toLowerCase() === 'cómo contribuir'));
-    filtrar();
-    seguirIndice();
 
     // ?q=texto en la URL deja la búsqueda hecha, para compartir un enlace filtrado.
     const busca = document.getElementById('busca');
     busca.value = new URLSearchParams(location.search).get('q') || '';
     estado.q = busca.value.trim();
     filtrar();
+    seguirIndice();
     busca.addEventListener('input', () => { estado.q = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
