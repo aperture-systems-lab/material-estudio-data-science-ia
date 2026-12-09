@@ -16,11 +16,6 @@ const TIPOS = {
   Paper: '#4fd6a0',
 };
 const MARCAS = ['clave', 'opcional', 'alternativa'];
-const ESTADOS = [
-  { id: '', texto: 'pendiente' },
-  { id: 'curso', texto: 'estudiando' },
-  { id: 'hecho', texto: 'hecho' },
-];
 
 let ROADMAPS = [];
 let IMAGENES = {};
@@ -141,27 +136,6 @@ function leerIndice(md) {
   return [...md.matchAll(/^- \[(.+?)\]\(([\w.-]+\.md)\)/gm)].map((m) => ({ titulo: m[1], archivo: m[2] }));
 }
 
-// ---------- Progreso (se guarda en este navegador) ----------
-
-const claveProgreso = (rm) => `aperture-roadmap:${rm.id}`;
-
-function progreso(rm) {
-  try { return JSON.parse(localStorage.getItem(claveProgreso(rm))) || {}; } catch { return {}; }
-}
-
-function guardarEstado(rm, temaId, estado) {
-  const p = progreso(rm);
-  if (estado) p[temaId] = estado; else delete p[temaId];
-  try { localStorage.setItem(claveProgreso(rm), JSON.stringify(p)); } catch { /* modo privado */ }
-}
-
-// Cuentan los temas que no son opcionales ni alternativas.
-function resumen(rm) {
-  const p = progreso(rm);
-  const base = rm.temas.filter((t) => t.marca !== 'opcional' && t.marca !== 'alternativa');
-  const hechos = base.filter((t) => p[t.id] === 'hecho').length;
-  return { hechos, total: base.length, pct: base.length ? Math.round((hechos / base.length) * 100) : 0 };
-}
 
 // ---------- Imágenes de recursos ----------
 
@@ -210,8 +184,8 @@ function miniatura(r) {
 
 // ---------- Robots ----------
 
-const robotDe = (rm, giro = 0.35) => (typeof Robots !== 'undefined'
-  ? Robots.svg({ color: rm.color, oficios: rm.robot.oficios, objeto: rm.robot.objeto, giro, titulo: `Robot de ${rm.titulo}` })
+const robotDe = (rm, giro = 0.35, marco = false) => (typeof Robots !== 'undefined'
+  ? Robots.svg({ color: rm.color, oficios: rm.robot.oficios, objeto: rm.robot.objeto, giro, marco, titulo: `Robot de ${rm.titulo}` })
   : '');
 
 const enlaceRuta = (rm, t) => `#ruta/${rm.id}${t ? `/${t.id}` : ''}`;
@@ -222,7 +196,6 @@ function pintarCarrusel() {
   const cont = document.getElementById('carrusel');
   cont.innerHTML = '';
   ROADMAPS.forEach((rm, i) => {
-    const { hechos, pct } = resumen(rm);
     const a = document.createElement('a');
     a.className = 'tarjeta-ruta';
     a.href = enlaceRuta(rm);
@@ -230,10 +203,9 @@ function pintarCarrusel() {
     a.style.animationDelay = `${i * 40}ms`;
     if (rm === actual) { a.classList.add('actual'); a.setAttribute('aria-current', 'page'); }
     a.innerHTML =
-      `<div class="escenario">${robotDe(rm)}</div>` +
+      `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
       `<h3>${escapar(rm.titulo)}</h3>` +
-      `<span class="pct">${hechos ? `${pct}% hecho` : 'ver ruta →'}</span>` +
-      `<div class="barra-progreso"><i style="width:${pct}%"></i></div>`;
+      '<span class="pct">ver ruta</span>';
     cont.appendChild(a);
   });
 }
@@ -252,9 +224,13 @@ function anotarMaterial() {
     }
     caja.hidden = !usos.length;
     caja.innerHTML = usos.length
-      ? '<span class="en-rutas-rotulo">en las rutas</span>' + usos.map(([rm, t]) =>
-        `<a href="${enlaceRuta(rm, t)}" style="--acento:${rm.color}" title="${escapar(t.titulo)} en ${escapar(rm.titulo)}">` +
-        `<i></i>${escapar(rm.titulo)}</a>`).join('')
+      ? '<details class="cargos-skill"><summary>' +
+        '<span class="cs-puntos">' + usos.map(([rm]) => `<i style="--c:${rm.color}"></i>`).join('') + '</span>' +
+        `Mira qué cargos piden esta skill <span class="cs-num">${usos.length}</span>` +
+        '<span class="cs-chevron" aria-hidden="true"></span></summary>' +
+        '<div class="cs-lista">' + usos.map(([rm, t]) =>
+          `<a href="${enlaceRuta(rm, t)}" style="--acento:${rm.color}" title="${escapar(t.titulo)} en ${escapar(rm.titulo)}">` +
+          `<i></i>${escapar(rm.titulo)}</a>`).join('') + '</div></details>'
       : '';
   }
 }
@@ -263,7 +239,7 @@ function anotarMaterial() {
 
 function pintarRoadmap(rm) {
   actual = rm;
-  document.title = `${rm.titulo} · Material de estudio · Aperture`;
+  document.title = `${rm.titulo} | Material de estudio | Aperture`;
   const app = document.getElementById('vistaRuta');
   app.innerHTML = '';
   app.style.setProperty('--acento', rm.color);
@@ -272,21 +248,14 @@ function pintarRoadmap(rm) {
   cabeza.className = 'roadmap-cabeza';
   cabeza.innerHTML =
     '<div class="cabeza-texto">' +
-      '<a class="volver" href="#rutas">← volver al material</a>' +
+      '<a class="volver" href="#rutas">Volver al material</a>' +
       `<h2>${escapar(rm.titulo)}</h2>` +
       rm.intro.map((p) => `<p class="desc-roadmap">${enLinea(p)}</p>`).join('') +
       rm.referencia.map((p) => `<p class="referencia">${enLinea(p)}</p>`).join('') +
-      '<div class="progreso-roadmap"><div class="barra-progreso"><i></i></div><span class="texto-progreso"></span>' +
-      '<button type="button" class="reiniciar">reiniciar</button></div>' +
     '</div>' +
     `<div class="cabeza-robot">${robotDe(rm, 0.5)}</div>`;
   app.appendChild(cabeza);
 
-  cabeza.querySelector('.reiniciar').addEventListener('click', () => {
-    if (!Object.keys(progreso(rm)).length) return;
-    try { localStorage.removeItem(claveProgreso(rm)); } catch { /* nada */ }
-    refrescarEstados();
-  });
 
   const ruta = document.createElement('div');
   ruta.className = 'ruta';
@@ -318,55 +287,45 @@ function pintarRoadmap(rm) {
   fin.innerHTML = '<span>¡A POSTULARSE!</span>';
   ruta.appendChild(fin);
 
-  // Todo va en un lienzo como los diagramas de la charla, con la leyenda al pie.
+  // Todo va en un lienzo como los diagramas de la charla.
   const lienzo = document.createElement('div');
   lienzo.className = 'lienzo';
   lienzo.appendChild(ruta);
-  const leyenda = document.createElement('div');
-  leyenda.className = 'leyenda';
-  leyenda.innerHTML =
-    '<span><i class="l-etapa"></i>etapa</span><span><i class="l-clave"></i>clave</span>' +
-    '<span><i class="l-normal"></i>recomendado</span><span><i class="l-opcional"></i>opcional</span>' +
-    '<span><i class="l-alternativa"></i>alternativa</span><span><i class="l-hecho"></i>hecho</span>' +
-    '<span class="con-material"><b>▣</b>tiene material en la web</span>';
-  lienzo.appendChild(leyenda);
   app.appendChild(lienzo);
 
   const pie = document.createElement('p');
   pie.className = 'editar-ruta';
   pie.innerHTML = `¿falta algo en esta ruta? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">edítala en GitHub</a>`;
   app.appendChild(pie);
-  refrescarEstados();
+  pintarCarrusel();
+
+  // El tronco de cada lado va justo del centro del primer tema al del último; se vuelve a medir
+  // cuando cambia el tamaño (otra fuente, otro ancho de pantalla).
+  troncos?.disconnect();
+  troncos = new ResizeObserver((cambios) => cambios.forEach(({ target }) => medirTronco(target)));
+  ruta.querySelectorAll('.lado').forEach((lado) => troncos.observe(lado));
+}
+
+let troncos = null;
+function medirTronco(lado) {
+  const temas = lado.querySelectorAll(':scope > .tema');
+  if (temas.length < 2) return;
+  const primero = temas[0], ultimo = temas[temas.length - 1];
+  lado.style.setProperty('--tronco-arriba', `${primero.offsetTop + primero.offsetHeight / 2 - 1}px`);
+  lado.style.setProperty('--tronco-abajo', `${lado.clientHeight - (ultimo.offsetTop + ultimo.offsetHeight / 2) - 1}px`);
 }
 
 function botonTema(t) {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = `tema ${t.marca}${t.seccion ? ' con-material' : ''}`;
+  b.className = `tema ${t.marca}`;
   b.dataset.tema = t.id;
-  b.innerHTML = `<span class="estado-icono" aria-hidden="true"></span>` +
-    `<span class="nombre">${escapar(t.titulo)}</span>` +
+  b.setAttribute('aria-label', `${t.titulo}${t.marca ? ` (${t.marca})` : ''}`);
+  b.innerHTML = `<span class="nombre">${escapar(t.titulo)}</span>` +
     (t.sub ? `<span class="sub">${escapar(t.sub)}</span>` : '');
   b.addEventListener('click', () => abrirTema(t));
   t.el = b;
   return b;
-}
-
-function refrescarEstados() {
-  pintarCarrusel();
-  if (!actual) return;
-  const p = progreso(actual);
-  for (const t of actual.temas) {
-    const e = p[t.id] || '';
-    t.el.dataset.estado = e;
-    const marca = t.marca ? ` (${t.marca})` : '';
-    const est = e === 'hecho' ? ', hecho' : e === 'curso' ? ', estudiando' : '';
-    t.el.setAttribute('aria-label', `${t.titulo}${marca}${est}`);
-  }
-  const { hechos, total, pct } = resumen(actual);
-  const app = document.getElementById('vistaRuta');
-  app.querySelector('.progreso-roadmap .barra-progreso i').style.width = `${pct}%`;
-  app.querySelector('.texto-progreso').textContent = `${hechos} de ${total} temas`;
 }
 
 // ---------- Panel lateral del tema ----------
@@ -405,15 +364,12 @@ function abrirTema(t) {
   ultimoFoco = document.activeElement;
   const rm = actual;
   const cont = document.getElementById('cajonContenido');
-  const estado = progreso(rm)[t.id] || '';
   const etiquetaMarca = t.marca ? `<span class="marca-texto ${t.marca}">${t.marca}</span>` : '';
 
   cont.innerHTML =
     `<p class="cajon-etapa">${escapar(t.etapa.titulo)}${etiquetaMarca}</p>` +
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
-    (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '') +
-    `<div class="estados" role="group" aria-label="Tu progreso">${ESTADOS.map((e) =>
-      `<button type="button" data-estado="${e.id}" aria-pressed="${e.id === estado}">${e.texto}</button>`).join('')}</div>`;
+    (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
 
   if (t.recursos.length) bloqueRecursos(cont, 'Para este tema', t.recursos);
 
@@ -422,11 +378,12 @@ function abrirTema(t) {
   if (seccion) {
     const vistos = new Set(t.recursos.map((r) => r.url));
     const todos = [...seccion.items, ...seccion.extra].filter((r) => !vistos.has(r.url));
-    if (todos.length) bloqueRecursos(cont, `Del material · ${seccion.titulo}`, todos.slice(0, 4));
+    if (todos.length) bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos.slice(0, 4));
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;
-    a.textContent = `ver los ${seccion.items.length + seccion.extra.length} recursos de ${seccion.titulo} →`;
+    a.innerHTML = `<span>Todo el material de ${escapar(seccion.titulo)}</span>` +
+      `<span class="cuenta">${seccion.items.length + seccion.extra.length} recursos</span>`;
     cont.appendChild(a);
   }
 
@@ -436,12 +393,6 @@ function abrirTema(t) {
     p.innerHTML = `¿conoces un buen recurso? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">agrégalo aquí</a>`;
     cont.appendChild(p);
   }
-
-  cont.querySelectorAll('.estados button').forEach((b) => b.addEventListener('click', () => {
-    guardarEstado(rm, t.id, b.dataset.estado);
-    cont.querySelectorAll('.estados button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    refrescarEstados();
-  }));
 
   const cajon = document.getElementById('cajon');
   cajon.style.setProperty('--acento', rm.color);
@@ -500,11 +451,197 @@ function navegar() {
   document.body.classList.remove('modo-ruta');
   vista.hidden = true;
   actual = null;
-  document.title = 'Material de estudio · Aperture';
+  document.title = 'Material de estudio | Aperture';
   if (veniaDeRuta || hash) {
     const destino = hash && document.getElementById(hash);
     requestAnimationFrame(() => destino?.scrollIntoView({ block: 'start' }));
   }
+}
+
+// ---------- Test: ¿qué cargo es para ti? ----------
+
+// Cada respuesta suma puntos a las rutas que más se le parecen.
+const PREGUNTAS = [
+  { p: '¿Qué te gusta más?', o: [
+    ['La estadística y los números', { 'data-scientist': 3, 'ai-researcher': 2, 'analytics-engineer': 1 }],
+    ['Entender el negocio y ayudar a decidir', { 'analytics-engineer': 3, 'data-scientist': 2 }],
+    ['Construir apps y productos', { 'full-stack': 3, 'ai-engineer': 2 }],
+    ['Que todo funcione solo y no se caiga', { mlops: 3, 'data-engineer': 2 }],
+  ] },
+  { p: '¿Con qué te gustaría trabajar?', o: [
+    ['Texto e idiomas', { 'ml-engineer-nlp': 3, 'ai-engineer': 1 }],
+    ['Tablas y bases de datos', { 'data-engineer': 2, 'analytics-engineer': 2, 'data-scientist': 1 }],
+    ['Gustos de las personas: qué ver, qué comprar', { 'ml-engineer-recsys': 3, 'data-scientist': 1 }],
+    ['Chatbots y agentes de IA', { 'ai-engineer': 3, 'full-stack': 1 }],
+  ] },
+  { p: '¿Y las matemáticas?', o: [
+    ['Me encantan', { 'ai-researcher': 3, 'data-scientist': 1, 'ml-engineer-nlp': 1 }],
+    ['Lo justo para entender los modelos', { 'ml-engineer-recsys': 1, 'ml-engineer-nlp': 1, 'ai-engineer': 1 }],
+    ['Prefiero programar', { 'full-stack': 2, 'data-engineer': 1, mlops: 1 }],
+  ] },
+  { p: 'Tu día ideal es…', o: [
+    ['Leer papers y probar ideas nuevas', { 'ai-researcher': 3 }],
+    ['Hacer un dashboard que todos usen', { 'analytics-engineer': 3 }],
+    ['Mover y limpiar millones de datos', { 'data-engineer': 3 }],
+    ['Poner un modelo en producción', { mlops: 2, 'ml-engineer-nlp': 1, 'ml-engineer-recsys': 1 }],
+  ] },
+  { p: '¿Qué te emociona más?', o: [
+    ['Descubrir algo escondido en los datos', { 'data-scientist': 3, 'analytics-engineer': 1 }],
+    ['Que mucha gente use lo que hice', { 'full-stack': 2, 'ml-engineer-recsys': 2 }],
+    ['Entrenar un modelo desde cero', { 'ai-researcher': 2, 'ml-engineer-nlp': 2 }],
+    ['Automatizar algo aburrido', { mlops: 2, 'ai-engineer': 2, 'data-engineer': 1 }],
+  ] },
+  { p: '¿Hablar con gente del negocio?', o: [
+    ['Me encanta', { 'analytics-engineer': 2, 'data-scientist': 2 }],
+    ['A veces, está bien', { 'ai-engineer': 1, 'full-stack': 1, 'ml-engineer-recsys': 1 }],
+    ['Prefiero estar con el código', { 'data-engineer': 1, mlops: 1, 'ai-researcher': 1, 'ml-engineer-nlp': 1 }],
+  ] },
+  { p: '¿Qué herramienta te llama más?', o: [
+    ['SQL y Excel', { 'analytics-engineer': 3, 'data-engineer': 1 }],
+    ['Python y notebooks', { 'data-scientist': 2, 'ml-engineer-nlp': 1, 'ai-researcher': 1 }],
+    ['Docker y la nube', { mlops: 3, 'data-engineer': 1 }],
+    ['React y APIs', { 'full-stack': 3, 'ai-engineer': 1 }],
+  ] },
+  { p: '¿Qué proyecto harías primero?', o: [
+    ['Un detector de sentimiento en reseñas', { 'ml-engineer-nlp': 3 }],
+    ['Un recomendador de películas', { 'ml-engineer-recsys': 3 }],
+    ['Un asistente que responde con tus documentos', { 'ai-engineer': 3 }],
+    ['Un pipeline que junta datos de muchas fuentes', { 'data-engineer': 3 }],
+  ] },
+];
+
+const COLOR_ESCENA = { cian: '#33c9d6', lila: '#c79bff', amarillo: '#ffd166', naranja: '#f5b94d', verde: '#4fd6a0', rosa: '#ff8fab', rojo: '#ff5a61', azul: '#5fb0ff', lima: '#7dd87a' };
+// Una escena distinta arriba de cada pregunta (misma posición que en PREGUNTAS).
+const ESCENAS = [
+  // 1. ¿Qué te gusta más? Cada robot presume lo suyo.
+  [
+    { objeto: 'campana', x: -1.45, escala: 0.85 },
+    { robot: COLOR_ESCENA.lila, oficios: ['gafas'], saluda: 2.7 },
+    { robot: COLOR_ESCENA.amarillo, oficios: ['corbatin'], x: 1.55, giro: -0.35 },
+    { objeto: 'barras', x: 2.85, escala: 0.85 },
+  ],
+  // 2. ¿Con qué trabajar? Un robotito leyendo sobre los papers.
+  [
+    { robot: COLOR_ESCENA.rojo, oficios: ['lapiz'] },
+    { objeto: 'papers', x: 1.25 },
+    { robot: COLOR_ESCENA.verde, x: 1.25, y: 0.45, escala: 0.42, saluda: 2.6 },
+    { robot: COLOR_ESCENA.azul, oficios: ['audifonos'], x: 2.6, giro: -0.3 },
+    { objeto: 'estante', x: 4.0, escala: 0.8 },
+  ],
+  // 3. ¿Y las matemáticas? Un robot diminuto celebra en lo alto de la barra.
+  [
+    { robot: COLOR_ESCENA.lila, oficios: ['birrete'], escala: 1.15 },
+    { objeto: 'barras', x: 1.55 },
+    { robot: COLOR_ESCENA.amarillo, x: 1.85, y: 1.21, escala: 0.34, saluda: 2.8 },
+    { robot: COLOR_ESCENA.cian, oficios: ['gafas'], x: 3.0, escala: 0.6, giro: -0.5 },
+  ],
+  // 4. Tu día ideal: uno investiga con lupa, otro arregla la tubería.
+  [
+    { objeto: 'papers', x: -1.15, escala: 0.9 },
+    { robot: COLOR_ESCENA.amarillo, oficios: ['lupa'], saluda: 1.9 },
+    { robot: COLOR_ESCENA.cian, oficios: ['casco', 'llave'], x: 1.6 },
+    { objeto: 'tuberia', x: 2.6 },
+  ],
+  // 5. ¿Qué te emociona? Un robot y su robotito, saludando igual.
+  [
+    { robot: COLOR_ESCENA.verde, oficios: ['audifonos'], saluda: 2.7 },
+    { robot: COLOR_ESCENA.verde, x: 1.15, escala: 0.5, saluda: 2.7 },
+    { objeto: 'contenedores', x: 2.35 },
+    { robot: COLOR_ESCENA.cian, x: 2.35, y: 0.84, escala: 0.38 },
+  ],
+  // 6. ¿Hablar con el negocio? Dos robots conversando frente a una gráfica.
+  [
+    { objeto: 'barras', x: 1.0, z: -1.0, escala: 0.95 },
+    { robot: COLOR_ESCENA.amarillo, oficios: ['corbatin'], x: -0.3, giro: 0.45, saluda: 2.2 },
+    { robot: COLOR_ESCENA.azul, oficios: ['gafas'], x: 2.2, giro: -0.7 },
+  ],
+  // 7. ¿Qué herramienta? Un robotito sentado en el teclado.
+  [
+    { objeto: 'computador', escala: 0.9 },
+    { robot: COLOR_ESCENA.rosa, x: 0.25, y: 0.08, z: 0.55, escala: 0.36, saluda: 2.6 },
+    { objeto: 'contenedores', x: 1.95 },
+    { robot: COLOR_ESCENA.cian, oficios: ['casco'], x: 3.25, giro: -0.4 },
+  ],
+  // 8. ¿Qué proyecto? Una torre de robots.
+  [
+    { objeto: 'estante', x: -1.5, escala: 0.8 },
+    { robot: COLOR_ESCENA.rojo },
+    { robot: COLOR_ESCENA.azul, y: 1.9, escala: 0.62 },
+    { robot: COLOR_ESCENA.verde, y: 3.08, escala: 0.38, saluda: 2.8 },
+    { objeto: 'tuberia', x: 1.35, escala: 0.9 },
+  ],
+];
+
+// Lo máximo que puede sumar cada ruta, para comparar en porcentaje.
+const MAXIMO = {};
+for (const { o } of PREGUNTAS) {
+  const mejor = {};
+  for (const [, pts] of o) for (const [id, n] of Object.entries(pts)) mejor[id] = Math.max(mejor[id] || 0, n);
+  for (const [id, n] of Object.entries(mejor)) MAXIMO[id] = (MAXIMO[id] || 0) + n;
+}
+
+let respuestas = [];
+
+function pintarPregunta() {
+  const cuerpo = document.getElementById('testCuerpo');
+  const i = respuestas.length;
+  if (i === PREGUNTAS.length) return pintarResultado();
+  const q = PREGUNTAS[i];
+  cuerpo.innerHTML =
+    `<div class="test-pasos" aria-label="Pregunta ${i + 1} de ${PREGUNTAS.length}">${PREGUNTAS.map((_, k) =>
+      `<i class="${k < i ? 'hecho' : k === i ? 'ahora' : ''}"></i>`).join('')}</div>` +
+    (typeof Robots !== 'undefined' && ESCENAS[i] ? `<div class="test-escena">${Robots.escena(ESCENAS[i], { titulo: 'Robots' })}</div>` : '') +
+    `<h2 id="testTitulo">${escapar(q.p)}</h2>` +
+    `<div class="test-opciones">${q.o.map(([texto], k) =>
+      `<button type="button" data-k="${k}">${escapar(texto)}</button>`).join('')}</div>` +
+    (i ? '<button type="button" class="test-atras">atrás</button>' : '');
+  cuerpo.querySelectorAll('.test-opciones button').forEach((b) => b.addEventListener('click', () => {
+    respuestas.push(Number(b.dataset.k));
+    pintarPregunta();
+  }));
+  cuerpo.querySelector('.test-atras')?.addEventListener('click', () => { respuestas.pop(); pintarPregunta(); });
+  cuerpo.querySelector('.test-opciones button').focus();
+}
+
+function pintarResultado() {
+  const puntos = {};
+  respuestas.forEach((k, i) => {
+    for (const [id, n] of Object.entries(PREGUNTAS[i].o[k][1])) puntos[id] = (puntos[id] || 0) + n;
+  });
+  const top = ROADMAPS
+    .map((rm) => ({ rm, pct: Math.round(((puntos[rm.id] || 0) / (MAXIMO[rm.id] || 1)) * 100), n: puntos[rm.id] || 0 }))
+    .sort((a, b) => b.pct - a.pct || b.n - a.n)
+    .slice(0, 3);
+  const cuerpo = document.getElementById('testCuerpo');
+  cuerpo.innerHTML =
+    '<h2 id="testTitulo">Tu top 3</h2>' +
+    `<div class="test-top">${top.map(({ rm, pct }, k) =>
+      `<a class="test-cargo${k === 0 ? ' primero' : ''}" href="${enlaceRuta(rm)}" style="--acento:${rm.color}">` +
+        `<span class="puesto">${k + 1}</span>` +
+        `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
+        `<div class="test-info"><h3>${escapar(rm.titulo)}</h3>` +
+        (rm.intro[0] ? `<p>${enLinea(rm.intro[0])}</p>` : '') +
+        `<div class="afinidad"><i style="width:${pct}%"></i></div><span class="pct-test">${pct}% afín</span></div>` +
+        '<span class="ver">Ver la ruta</span>' +
+      '</a>').join('')}</div>` +
+    '<button type="button" class="test-otra">Hacerlo otra vez</button>';
+  cuerpo.querySelectorAll('.test-cargo').forEach((a) => a.addEventListener('click', () => document.getElementById('test').close()));
+  cuerpo.querySelector('.test-otra').addEventListener('click', () => { respuestas = []; pintarPregunta(); });
+}
+
+function abrirTest() {
+  const d = document.getElementById('test');
+  respuestas = [];
+  pintarPregunta();
+  d.showModal();
+  d.querySelector('.test-opciones button')?.focus();
+}
+
+{
+  const d = document.getElementById('test');
+  document.getElementById('abrirTest')?.addEventListener('click', abrirTest);
+  d?.querySelector('.test-cerrar').addEventListener('click', () => d.close());
+  d?.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // clic fuera del cuadro
 }
 
 // ---------- Arranque ----------
@@ -539,8 +676,6 @@ document.addEventListener('material:listo', () => {
 window.addEventListener('hashchange', navegar);
 document.addEventListener('click', (e) => { if (e.target.closest('[data-cerrar]')) cerrarTema(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarTema(); });
-// Si se marca progreso en otra pestaña, se refleja aquí.
-window.addEventListener('storage', refrescarEstados);
 
 iniciar();
 })();

@@ -1,6 +1,6 @@
 /* Rutas por cargo: se carga después de estilos.css, en la misma página del material. Las cajas y flechas siguen el estilo de los
    diagramas de la charla agéntica: lienzo oscuro, cajas redondeadas, flechas blancas en codo
-   y la leyenda al pie. */
+ */
 
 :root {
   --lienzo: #0c1f2a;
@@ -51,21 +51,37 @@
   height: 118px; display: grid; place-items: center; padding: 12px 10px 4px;
   background: radial-gradient(ellipse 60% 55% at 50% 60%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%);
 }
-.tarjeta-ruta .robot { height: 100px; width: auto; max-width: 100%; transition: transform .25s ease; }
+.tarjeta-ruta .robot { height: 100px; width: 100%; transition: transform .25s ease; }
 .tarjeta-ruta:hover .robot { transform: translateY(-3px) scale(1.04); }
 .tarjeta-ruta h3 { margin: 4px 12px 2px; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 13.5px; line-height: 1.3; color: var(--acento); }
 .tarjeta-ruta .pct { margin: 0 12px 10px; font-size: 11px; color: #4f7e88; }
-.barra-progreso { height: 4px; background: var(--lienzo-borde); margin-top: auto; }
-.barra-progreso i { display: block; height: 100%; width: 0; background: var(--acento); transition: width .3s ease; }
 
 /* Mientras se ve una ruta, el material se esconde (los robots quedan para cambiar de cargo). */
 .vista-ruta { padding-top: 26px; padding-bottom: 70px; }
 body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
 /* En el material: en qué rutas aparece cada sección. */
-.en-rutas { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -6px 0 16px; }
+.en-rutas { margin: -6px 0 16px; }
 .en-rutas[hidden] { display: none; }
-.en-rutas-rotulo { font-size: 11px; color: #4f7e88; margin-right: 2px; }
+.cargos-skill summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 10px; border-radius: 999px;
+  font-family: 'Lexend', sans-serif; font-size: 12.5px; color: var(--tinta);
+  background: color-mix(in srgb, var(--acento) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--acento) 40%, transparent);
+  transition: background .15s, border-color .15s;
+}
+.cargos-skill summary::-webkit-details-marker { display: none; }
+.cargos-skill summary:hover, .cargos-skill[open] summary { background: color-mix(in srgb, var(--acento) 20%, transparent); border-color: var(--acento); }
+.cargos-skill summary:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.cs-puntos { display: inline-flex; }
+.cs-puntos i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); border: 2px solid #0b1116; margin-left: -4px; }
+.cs-puntos i:first-child { margin-left: 0; }
+.cs-num { font-size: 11px; font-weight: 600; padding: 0 7px; border-radius: 999px; background: color-mix(in srgb, var(--acento) 30%, transparent); }
+.cs-chevron { width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; opacity: .7; }
+.cargos-skill[open] .cs-chevron { transform: rotate(-135deg) translateY(-2px); }
+.cs-lista { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; animation: cs-abrir .2s ease; }
+@keyframes cs-abrir { from { opacity: 0; transform: translateY(-4px); } }
 .en-rutas a {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 8px; border-radius: 999px;
   font-family: 'Lexend', sans-serif; font-size: 11.5px; text-decoration: none; color: var(--tinta);
@@ -85,44 +101,32 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
 .roadmap-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
 .cabeza-texto { min-width: 0; flex: 1; }
-.cabeza-robot { flex: none; width: clamp(150px, 22vw, 240px); }
-.cabeza-robot .robot { width: 100%; height: auto; filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--acento) 25%, transparent)); }
-.volver { display: inline-block; font-size: 12.5px; text-decoration: none; margin-bottom: 16px; color: var(--tenue); }
-.volver:hover { color: var(--texto); }
+.cabeza-robot { flex: none; display: flex; align-items: center; }
+.cabeza-robot .robot { height: clamp(110px, 13vw, 150px); width: auto; filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--acento) 25%, transparent)); }
+.volver {
+  display: inline-flex; align-items: center; margin-bottom: 18px; padding: 7px 14px; border-radius: 999px;
+  font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 500; text-decoration: none;
+  color: var(--tinta); background: var(--caja); border: 1.5px solid var(--lienzo-borde);
+  transition: border-color .15s, background .15s, color .15s, transform .15s;
+}
+.volver:hover, .volver:focus-visible {
+  color: var(--acento); border-color: var(--acento); outline: none; transform: translateY(-1px);
+  background: color-mix(in srgb, var(--acento) 12%, var(--caja));
+}
 .roadmap-cabeza h2 { font-size: clamp(15px, 2.6vw, 22px); color: var(--acento); margin-bottom: 16px; text-shadow: 0 0 18px color-mix(in srgb, var(--acento) 40%, transparent); }
 .desc-roadmap { font-family: 'Lexend', sans-serif; font-size: 16px; color: var(--tinta); max-width: 52ch; margin: 0 0 8px; }
 .referencia { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--gris); margin: 0 0 18px; }
-.progreso-roadmap { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--tenue); }
-.progreso-roadmap .barra-progreso { width: 160px; border-radius: 2px; }
-.reiniciar {
-  font: inherit; font-size: 11.5px; cursor: pointer; background: transparent; color: #4f7e88;
-  border: 1px solid var(--linea-suave); border-radius: 3px; padding: 2px 8px;
-}
-.reiniciar:hover { color: var(--texto); border-color: var(--linea); }
 
 /* ---------- El lienzo del diagrama ---------- */
 
 .lienzo {
   background: var(--lienzo); border: 1.5px solid var(--lienzo-borde); border-radius: 16px;
-  padding: 10px 28px 0;
+  padding: 10px 28px 22px;
 }
-.leyenda {
-  display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 16px 2px 18px;
-  border-top: 1.5px dashed var(--lienzo-borde);
-  font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--gris);
-}
-.leyenda span { display: inline-flex; align-items: center; gap: 9px; }
-.leyenda i { width: 18px; height: 12px; border-radius: 3px; border: 1.5px solid; }
-.leyenda .l-etapa { background: var(--tinta); border-color: var(--tinta); }
-.leyenda .l-clave { background: var(--acento); border-color: var(--acento); }
-.leyenda .l-normal { background: var(--caja); border-color: var(--gris-linea); }
-.leyenda .l-opcional { background: var(--lienzo); border-color: var(--gris-linea); border-style: dashed; }
-.leyenda .l-alternativa { background: var(--lila-suave); border-color: var(--lila); }
-.leyenda .l-hecho { background: #173a33; border-color: var(--verde); }
 
 /* ---------- La ruta ---------- */
 
-.ruta { --gap: 54px; --nodo: 220px; --linea: rgba(244,248,250,0.85); position: relative; padding: 26px 0 26px; }
+.ruta { --gap: 54px; --nodo: 220px; --linea: #d5dde0; position: relative; padding: 26px 0 26px; }
 .ruta::before {
   content: ''; position: absolute; left: 50%; top: 26px; bottom: 60px; width: 2px;
   transform: translateX(-50%); background: var(--linea);
@@ -151,8 +155,10 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .lado:empty { display: none; }
 
 /* Las flechas: de la etapa sale una línea a un tronco vertical y de ahí una flecha a cada tema. */
+/* El tronco va del centro del primer tema al centro del último (lo mide roadmaps.js). */
 .lado::before {
-  content: ''; position: absolute; top: 28px; bottom: 28px; width: 2px; background: var(--linea);
+  content: ''; position: absolute; top: var(--tronco-arriba, 28px); bottom: var(--tronco-abajo, 28px);
+  width: 2px; background: var(--linea);
 }
 .lado.izq::before { right: 0; }
 .lado.der::before { left: 0; }
@@ -162,26 +168,29 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .lado.der::after { left: calc(-1 * var(--gap)); }
 
 .tema {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 2px;
   align-items: center; width: min(100%, 280px); min-height: 54px; padding: 9px 14px;
   text-align: center; cursor: pointer; font: inherit; color: var(--tinta);
   background: var(--caja); border: 1.5px solid var(--gris-linea); border-radius: 10px;
   transition: transform .15s ease, box-shadow .15s ease, filter .15s;
 }
-.tema .nombre { grid-column: 1; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 14.5px; line-height: 1.25; }
-.tema .sub { grid-column: 1; font-family: 'Lexend', sans-serif; font-size: 12px; line-height: 1.3; color: var(--gris); }
-.tema .estado-icono { grid-column: 2; grid-row: 1 / span 2; }
-.tema.con-material .nombre::after { content: "▣"; margin-left: 6px; font-size: 11px; opacity: .55; }
-.leyenda .con-material b { font-weight: 400; opacity: .7; margin-right: -2px; }
+.tema .nombre { font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+.tema .sub { font-family: 'Lexend', sans-serif; font-size: 12px; line-height: 1.3; color: var(--gris); }
 
-/* Línea y punta de flecha que llegan a cada tema. */
-.tema::before, .tema::after { content: ''; position: absolute; top: 50%; }
-.tema::after { height: 2px; width: 16px; background: var(--linea); transform: translateY(-50%); }
-.tema::before { width: 0; height: 0; border: 6px solid transparent; transform: translateY(-50%); }
-.lado.der .tema::after { right: calc(100% + 10px); width: 16px; }
-.lado.der .tema::before { right: 100%; border-left: 10px solid var(--linea); border-right: 0; }
-.lado.izq .tema::after { left: calc(100% + 10px); }
-.lado.izq .tema::before { left: 100%; border-right: 10px solid var(--linea); border-left: 0; }
+/* Línea y punta de flecha que llegan a cada tema: la línea sale del tronco y la punta toca la caja. */
+.tema::before, .tema::after { content: ''; position: absolute; top: 50%; transform: translateY(-50%); background: var(--linea); }
+.tema::after { height: 2px; width: 20px; }
+.tema::before { width: 9px; height: 10px; }
+.lado.der .tema::after { right: calc(100% + 8px); }
+.lado.der .tema::before { right: calc(100% + 1.5px); clip-path: polygon(100% 50%, 0 0, 0 100%); }
+.lado.izq .tema::after { left: calc(100% + 8px); }
+.lado.izq .tema::before { left: calc(100% + 1.5px); clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+
+/* Con un solo tema la flecha es una sola pieza desde la etapa: así línea y punta nunca se desalinean. */
+@media (min-width: 761px) {
+  .lado:has(> .tema:only-child)::after { display: none; }
+  .lado:has(> .tema:only-child) > .tema::after { width: calc(var(--gap) + 18px); }
+}
 
 .tema:hover, .tema:focus-visible { transform: translateY(-2px); outline: none; box-shadow: 0 8px 20px -8px rgba(0,0,0,0.6); filter: brightness(1.12); }
 .tema:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 45%, transparent); }
@@ -189,20 +198,8 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 /* Clave: relleno del color del cargo, como el «modelo» de los diagramas. */
 .tema.clave { background: var(--acento); border-color: var(--acento); color: var(--oscuro); }
 .tema.clave .sub { color: color-mix(in srgb, var(--oscuro) 80%, transparent); }
-.tema.opcional { background: var(--lienzo); border-style: dashed; }
-.tema.alternativa { background: var(--lila-suave); border-color: var(--lila); }
-.tema.alternativa .sub { color: var(--lila); }
-
-.estado-icono { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; opacity: .35; }
-.tema[data-estado="curso"] .estado-icono { opacity: 1; border-color: #f5b94d; background: linear-gradient(90deg, #f5b94d 50%, transparent 50%); }
-.tema[data-estado="curso"] { box-shadow: 0 0 0 2px #f5b94d; }
-.tema[data-estado="hecho"] { background: #173a33; border-color: var(--verde); border-style: solid; color: var(--tinta); }
-.tema[data-estado="hecho"] .sub { color: var(--verde); }
-.tema[data-estado="hecho"] .estado-icono { opacity: 1; position: relative; border-color: var(--verde); background: var(--verde); }
-.tema[data-estado="hecho"] .estado-icono::after {
-  content: ''; position: absolute; left: 3.5px; top: 0.5px; width: 3px; height: 7px;
-  border: solid var(--oscuro); border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
+/* Opcional o alternativa: más tenue, se entiende como «secundario» sin explicarlo. */
+.tema.opcional, .tema.alternativa { background: transparent; border-style: dashed; color: var(--gris); }
 
 .fin-ruta { position: relative; z-index: 1; text-align: center; padding-top: 22px; }
 .fin-ruta span {
@@ -241,18 +238,19 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .marca-texto.opcional { border-style: dashed; color: var(--gris); }
 .marca-texto.alternativa { background: var(--lila-suave); border-color: var(--lila); color: var(--lila); }
 
-.estados { display: inline-flex; margin: 0 0 18px; border: 1.5px solid var(--lienzo-borde); border-radius: 8px; overflow: hidden; }
-.estados button {
-  font: inherit; font-size: 12px; cursor: pointer; padding: 7px 13px;
-  background: transparent; color: var(--gris); border: 0;
+.ir-material {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 12px 0 6px; padding: 12px 14px; border-radius: 10px; text-decoration: none;
+  font-family: 'Lexend', sans-serif; font-size: 13.5px; font-weight: 600; color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 10%, var(--caja));
+  border: 1.5px solid color-mix(in srgb, var(--acento) 45%, transparent);
+  transition: background .15s, border-color .15s;
 }
-.estados button + button { border-left: 1.5px solid var(--lienzo-borde); }
-.estados button:hover { color: var(--tinta); background: var(--caja); }
-.estados button[aria-pressed="true"] { color: var(--oscuro); background: var(--gris); font-weight: 700; }
-.estados button[data-estado="curso"][aria-pressed="true"] { background: #f5b94d; }
-.estados button[data-estado="hecho"][aria-pressed="true"] { background: var(--verde); }
-
-.ir-material { display: block; margin: 0 0 6px; font-size: 12.5px; }
+.ir-material:hover { background: color-mix(in srgb, var(--acento) 18%, var(--caja)); border-color: var(--acento); }
+.ir-material .cuenta {
+  flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+  background: var(--acento); color: var(--oscuro);
+}
 .cajon-panel h3 { margin: 18px 0 12px; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 10px; color: var(--gris); }
 
 .recursos { display: flex; flex-direction: column; gap: 10px; }
@@ -279,8 +277,9 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
 @media (max-width: 760px) {
   .roadmap-cabeza { flex-direction: column-reverse; align-items: flex-start; }
-  .cabeza-robot { width: 170px; align-self: center; }
-  .lienzo { padding: 6px 14px 0; border-radius: 12px; }
+  .cabeza-robot { align-self: center; }
+  .cabeza-robot .robot { height: 120px; }
+  .lienzo { padding: 4px 14px 16px; border-radius: 12px; }
   .ruta { --gap: 0px; padding-top: 16px; }
   .ruta::before { left: 10px; transform: none; top: 16px; }
   .etapa { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 0; }
@@ -288,15 +287,118 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   .lado, .lado.izq, .lado.der { display: contents; }
   .lado::after, .lado::before { display: none; }
   .tema, .lado.izq .tema { width: auto; margin-left: 54px; text-align: left; }
-  .lado.izq .tema::after, .lado.der .tema::after { left: auto; right: calc(100% + 10px); width: 34px; }
-  .lado.izq .tema::before, .lado.der .tema::before { left: auto; right: 100%; border-left: 10px solid var(--linea); border-right: 0; }
+  .lado.izq .tema::after, .lado.der .tema::after { left: auto; right: calc(100% + 8px); width: 36px; }
+  .lado.izq .tema::before, .lado.der .tema::before { left: auto; right: calc(100% + 1.5px); clip-path: polygon(100% 50%, 0 0, 0 100%); }
   .fin-ruta { text-align: left; padding-left: 26px; }
-  .progreso-roadmap { width: 100%; flex-wrap: wrap; }
-  .progreso-roadmap .barra-progreso { flex: 1 1 120px; }
-  .leyenda { gap: 10px 18px; font-size: 12px; }
 }
 
 @media (max-width: 520px) {
   .cajon-panel { padding: 22px 18px 36px; border-left: 0; }
   .recurso { grid-template-columns: 96px minmax(0, 1fr); }
+}
+
+/* ---------- Test: ¿qué cargo es para ti? ---------- */
+
+.abrir-test {
+  margin-left: auto; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 600; color: var(--oscuro);
+  background: var(--cian); border: 0; box-shadow: 0 6px 18px -8px var(--cian);
+  transition: transform .15s ease, filter .15s ease;
+}
+.abrir-test:hover, .abrir-test:focus-visible { transform: translateY(-2px); filter: brightness(1.1); outline: none; }
+
+.test {
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; overflow: auto;
+  color: var(--tinta); background: var(--lienzo); border: 1.5px solid var(--lienzo-borde); border-radius: 16px;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.8);
+}
+.test::backdrop { background: rgba(2,6,9,0.72); }
+.test[open] { animation: entra .25s ease both; }
+.test-cerrar {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; cursor: pointer;
+  background: transparent; color: var(--gris); border: 1px solid var(--lienzo-borde); border-radius: 8px;
+}
+.test-cerrar:hover { color: var(--tinta); border-color: var(--gris); }
+.test-cuerpo { padding: 26px 26px 24px; }
+.test h2 { margin: 0 44px 18px 0; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.3; }
+
+.test-pasos { display: flex; gap: 6px; margin: 0 44px 18px 0; }
+.test-pasos i { flex: 1; height: 4px; border-radius: 2px; background: var(--lienzo-borde); }
+.test-pasos i.hecho { background: var(--cian); }
+.test-pasos i.ahora { background: color-mix(in srgb, var(--cian) 55%, var(--lienzo-borde)); }
+
+/* La escena de robots arriba de cada pregunta: cada uno brinca a su ritmo. */
+.test-escena {
+  height: 150px; margin: 0 0 16px; padding: 10px 0 4px; border-radius: 12px;
+  background: radial-gradient(ellipse 55% 60% at 50% 70%, color-mix(in srgb, var(--cian) 14%, transparent), transparent 70%), var(--panel-2);
+  border: 1.5px solid var(--lienzo-borde);
+}
+.escena-robots { display: block; width: 100%; height: 100%; overflow: visible; }
+.escena-robots .actor { transform-box: fill-box; transform-origin: 50% 100%; animation: brinca 1.8s ease-in-out infinite; animation-delay: calc(var(--i) * -0.45s); }
+@keyframes brinca {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-5%) rotate(-2deg); }
+  60% { transform: translateY(0) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) { .escena-robots .actor { animation: none; } }
+
+.test-opciones { display: grid; gap: 10px; }
+.test-opciones button {
+  padding: 14px 16px; text-align: left; cursor: pointer; border-radius: 10px;
+  font-family: 'Lexend', sans-serif; font-size: 15px; color: var(--tinta);
+  background: var(--caja); border: 1.5px solid var(--lienzo-borde);
+  transition: border-color .15s, transform .15s, background .15s;
+}
+.test-opciones button:hover, .test-opciones button:focus-visible {
+  border-color: var(--cian); background: color-mix(in srgb, var(--cian) 10%, var(--caja)); transform: translateY(-1px); outline: none;
+}
+.test-atras, .test-otra {
+  margin-top: 16px; padding: 6px 12px; cursor: pointer; border-radius: 8px;
+  font-family: 'Lexend', sans-serif; font-size: 12.5px; color: var(--gris);
+  background: transparent; border: 1px solid var(--lienzo-borde);
+}
+.test-atras:hover, .test-otra:hover { color: var(--tinta); border-color: var(--gris); }
+
+.test-top { display: grid; gap: 12px; }
+.test-cargo {
+  position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr); grid-template-rows: auto auto;
+  column-gap: 14px; row-gap: 8px; align-items: center; padding: 12px 14px 12px 12px; border-radius: 12px;
+  text-decoration: none; color: var(--tinta); background: var(--caja); border: 1.5px solid var(--lienzo-borde);
+  transition: border-color .15s, transform .15s;
+}
+.test-cargo:hover, .test-cargo:focus-visible { border-color: var(--acento); transform: translateY(-2px); outline: none; }
+.test-cargo.primero {
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 12%, var(--caja));
+  box-shadow: 0 12px 30px -16px var(--acento);
+}
+.test-cargo .puesto {
+  position: absolute; top: 8px; left: 8px; z-index: 1; width: 22px; height: 22px; display: grid; place-items: center;
+  border-radius: 50%; font-family: 'Press Start 2P', monospace; font-size: 9px; background: var(--acento); color: var(--oscuro);
+}
+.test-cargo .escenario {
+  grid-row: 1 / span 2; height: 96px; display: grid; place-items: center;
+  background: radial-gradient(ellipse 60% 55% at 50% 60%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%);
+}
+.test-cargo .robot { height: 84px; width: 100%; }
+.test-info { min-width: 0; }
+.test-info h3 { margin: 0 0 4px; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 16px; color: var(--acento); }
+.test-info p { margin: 0 0 8px; font-family: 'Lexend', sans-serif; font-size: 12.5px; line-height: 1.4; color: var(--gris); }
+.afinidad { display: inline-block; vertical-align: middle; width: 110px; height: 5px; border-radius: 3px; background: var(--lienzo-borde); overflow: hidden; }
+.afinidad i { display: block; height: 100%; background: var(--acento); border-radius: 3px; }
+.pct-test { margin-left: 8px; vertical-align: middle; font-size: 11.5px; color: var(--gris); }
+.test-cargo .ver {
+  grid-column: 2; justify-self: start; padding: 5px 12px; border-radius: 999px;
+  font-family: 'Lexend', sans-serif; font-size: 12px; font-weight: 600;
+  color: var(--acento); border: 1.5px solid color-mix(in srgb, var(--acento) 50%, transparent);
+}
+.test-cargo:hover .ver { background: var(--acento); color: var(--oscuro); }
+
+@media (max-width: 760px) {
+  .abrir-test { margin-left: 0; }
+  .test-cuerpo { padding: 20px 16px 18px; }
+  .test-escena { height: 110px; }
+  .test-cargo { grid-template-columns: 80px minmax(0, 1fr); }
+  .test-cargo .escenario { height: 76px; }
+  .test-cargo .robot { height: 66px; }
 }

@@ -13,6 +13,8 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
   - [Mathematics for Machine Learning (libro)](https://mml-book.github.io/) `Libro` - `Inglés`
 - Cálculo y optimización `clave`
   gradientes y descenso
+  - [Mathematics for Machine Learning](https://mml-book.github.io/) `Libro` - `Inglés`
+  - [Dive into Deep Learning — Optimización](https://d2l.ai/chapter_optimization/index.html) `Libro` - `Inglés`
 - Probabilidad `clave`
   verosimilitud, entropía y KL
   - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
@@ -81,6 +83,8 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 
 - Fine-tuning (SFT) `clave`
   enseñar a seguir instrucciones
+  - [Hugging Face TRL — SFT Trainer](https://huggingface.co/docs/trl/sft_trainer) `Sitio` - `Inglés`
+  - [Hugging Face LLM Course — Fine-tuning](https://huggingface.co/learn/llm-course/chapter11/1) `Curso` - `Inglés`
 - Reinforcement Learning `clave`
   CS234 y CS224R
   - [Stanford CS234: Reinforcement Learning (Winter 2019)](https://www.youtube.com/playlist?list=PLoROMvodv4rOSOPzutgyCTapiGlY2Nd8u) `Video` - `Inglés`
@@ -113,14 +117,23 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
   - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) `Paper` - `Inglés`
 - Evaluar bien `clave`
   semillas, ablations y benchmarks
+  - [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) `Repo` - `Inglés`
 - Experimentos reproducibles
   todo versionado
+  - [MLflow — Tracking de experimentos](https://mlflow.org/docs/latest/ml/tracking/) `Sitio` - `Inglés`
+  - [DVC (versionar datos y experimentos)](https://doc.dvc.org/) `Sitio` - `Inglés`
 - Escribir
   un reporte o un preprint
+  - [Distill — Research Debt (escribir para que se entienda)](https://distill.pub/2017/research-debt/) `Sitio` - `Inglés`
+  - [arXiv — Cómo subir un preprint](https://info.arxiv.org/help/submit/index.html) `Sitio` - `Inglés`
 
 ## Proyecto
 
-- Reproducir un paper `clave`
+- Reproducir un paper `clave` `#papers`
   código y lo que coincidió
+  - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) `Sitio` - `Inglés`
+  - [ML Reproducibility Challenge](https://reproml.org/) `Sitio` - `Inglés`
 - Post-entrenar un modelo pequeño
   SFT y DPO con evals
+  - [Hugging Face TRL — DPO Trainer](https://huggingface.co/docs/trl/dpo_trainer) `Sitio` - `Inglés`
+  - [smol-course (post-entrenar modelos pequeños)](https://github.com/huggingface/smol-course) `Curso` - `Inglés`

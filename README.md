@@ -4,7 +4,7 @@
 
 ### Semillero Aperture
 
-**[Ver la web del material](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/)** · **[Rutas por cargo](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/#rutas)**
+**[Ver la web del material](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/)** | **[Rutas por cargo](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/#rutas)**
 
 </div>
 
@@ -48,7 +48,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Curso introductorio para aprender Git y GitHub desde cero, incluyendo los conceptos básicos de control de versiones y colaboración en proyectos.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -76,7 +76,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/python.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -104,7 +104,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/numpy-y-pandas.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -132,7 +132,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/matematicas-y-estadistica.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -160,7 +160,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/limpieza-de-datos.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -188,7 +188,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/visualizacion-de-datos.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -198,7 +198,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Curso completo y gratuito de Harvard CS50 para aprender R desde cero, enfocado en ciencia de datos, estadística y desarrollo de programas reales.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -226,7 +226,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/sql.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -254,7 +254,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/nosql.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -268,7 +268,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Curso práctico que muestra cómo abordar competencias de Kaggle paso a paso, desde el análisis de los datos hasta la construcción y evaluación de modelos.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -286,11 +286,11 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Este es un canala de youtube increible donde ves conceptos con unas analogías muy chéveres y claras sobre los conceptos complicados del deep learning y machine learning. Es un canal súper recomendado para todos los niveles y ante un concepto que no entiendas bien, revisa si tiene un vídeo porque te ayudará a captar la intuición.
 
-- [CS312 · Deep Learning Alchemy (Stanford)](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
+- [CS312: Deep Learning Alchemy (Stanford)](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
 
   Curso de Tatsunori Hashimoto y Suhas Kotha que trata el deep learning como una **ciencia experimental**: entender un modelo es poder predecir el resultado de un experimento antes de correrlo.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -308,11 +308,11 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Curso de seis clases sobre modelos de lenguaje: arquitecturas, entrenamiento, post-training y RL, sistemas y evaluación. Cada dato viene de un paper y trae diapositivas, scripts de NumPy y un laboratorio para armar tu propio Transformer. *Hecho por Jerónimo Hoyos.*
 
-- [CME 295 · Transformers & Large Language Models (Stanford)](https://cme295.stanford.edu/syllabus/) `Curso` - `Inglés`
+- [CME 295: Transformers & Large Language Models (Stanford)](https://cme295.stanford.edu/syllabus/) `Curso` - `Inglés`
 
   Curso de Afshine y Shervine Amidi con diapositivas y video. Recorre arquitecturas, entrenamiento, RL, sistemas y evaluación de LLMs.
 
-- [CS336 · Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
+- [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
 
   Curso de Tatsunori Hashimoto y Percy Liang para construir un modelo de lenguaje desde cero: GPUs, kernels, paralelismo, **leyes de escala** y datos.
 
@@ -324,7 +324,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
   Las fórmulas detrás de los LLMs, cada una con su paper y un fragmento de NumPy que se puede ejecutar.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -356,7 +356,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 [Ver más material](material-adicional/papers.md)
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -370,7 +370,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
   
   La colección de datasets de la comunidad de ciencia de datos. Cada conjunto suele venir acompañado de **notebooks públicos** creados por la comunidad, siendo útiles para aprender de la gente más experimentada. También es la mejor fuente de datos "sucios" para practicar limpieza. *Recomendado por Datogami.*
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -383,7 +383,7 @@ Este repositorio es un recopilación de  material auxiliar para aprender sobre l
 
 En estos sitios podrás compartir para ganar premios mediante el uso de data science e IA, es buena opción hacerlo si quieres retos desafiantes.
   
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
 ---
 
@@ -399,10 +399,10 @@ Para añadir un recurso, copia esta plantilla en la sección que corresponda:
   Una o dos líneas explicando qué es y por qué vale la pena. *Nombre de quién recomienda el material.*
 ```
 
-Las etiquetas pueden ser: `Libro` · `Curso` · `Video` · `Repo` · `Paper` · `Sitio`
+Las etiquetas pueden ser: `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio`
 
 La web se arma sola desde este README. Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción.
 
 Luego abre un **Pull Request**.
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">↑ Volver arriba</a></div>
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>

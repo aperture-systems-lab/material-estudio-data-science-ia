@@ -17,6 +17,8 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   todo pasa por un PR
 - Redes `opcional`
   HTTP, DNS y puertos
+  - [MDN — Generalidades de HTTP (español)](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview) `Sitio` - `Español`
+  - [How DNS works](https://dnsimple.com/comics/how-dns-works/) `Sitio` - `Inglés`
 
 ## ML suficiente
 
@@ -40,6 +42,7 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   - [FastAPI (documentación en español)](https://fastapi.tiangolo.com/es/) `Sitio` - `Español`
 - Batch u online
   de noche o al instante
+  - [Google — Static vs. dynamic inference](https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference) `Curso` - `Inglés`
 
 ## Contenedores
 
@@ -69,8 +72,12 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   - [GitHub Actions (español)](https://docs.github.com/es/actions) `Sitio` - `Español`
 - GitLab CI o Jenkins `alternativa`
   lo mismo en otra herramienta
+  - [GitLab CI/CD](https://docs.gitlab.com/ci/) `Sitio` - `Inglés`
+  - [Jenkins](https://www.jenkins.io/doc/) `Sitio` - `Inglés`
 - Tests de modelos
   métricas mínimas antes de subir
+  - [Made With ML — Testing](https://madewithml.com/courses/mlops/testing/) `Curso` - `Inglés`
+  - [Deepchecks](https://docs.deepchecks.com/) `Sitio` - `Inglés`
 
 ## Ciclo de vida
 
@@ -98,8 +105,12 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   - [Evidently](https://github.com/evidentlyai/evidently) `Repo` - `Inglés`
 - Arize `alternativa`
   observabilidad administrada
+  - [Arize — documentación](https://arize.com/docs/ax) `Sitio` - `Inglés`
+  - [Phoenix (observabilidad de código abierto)](https://github.com/Arize-ai/phoenix) `Repo` - `Inglés`
 - Logs
   en JSON y con alertas
+  - [structlog (logs en JSON con Python)](https://www.structlog.org/en/stable/) `Sitio` - `Inglés`
+  - [Grafana Loki](https://grafana.com/docs/loki/latest/) `Sitio` - `Inglés`
 
 ## Proyecto
 

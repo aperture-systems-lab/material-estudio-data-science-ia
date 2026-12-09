@@ -234,17 +234,47 @@ const Robots = (() => {
     ];
   }
 
-  // Un SVG con el robot de `color`, sus `oficios` y, a su lado, un `objeto`.
-  function svg({ color = CIAN, oficios = [], objeto = '', giro = 0.35, titulo = '' } = {}) {
-    let partes = partesRobot(color, oficios);
-    if (OBJETOS[objeto]) {
-      const escala = objeto === 'robotito' ? 0.55 : 1;
-      partes = partes.concat(mover(OBJETOS[objeto](), objeto === 'computador' ? 1.55 : 1.3, 0, escala));
-    }
-    const lista = caras(partes, girar(giro));
+  function conObjeto(partes, objeto) {
+    if (!OBJETOS[objeto]) return partes;
+    const escala = objeto === 'robotito' ? 0.55 : 1;
+    return partes.concat(mover(OBJETOS[objeto](), objeto === 'computador' ? 1.55 : 1.3, 0, escala));
+  }
+
+  function limites(lista) {
     const pts = lista.flatMap(([, cara]) => cara);
     const xs = pts.map((p) => p[0]), ys = pts.map((p) => -p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+
+  // Un encuadre igual para todos (el robot con todos los oficios y cualquier objeto al lado),
+  // para que cada robot salga del mismo tamaño y en el mismo sitio.
+  const marcos = {};
+  function marcoComun(giro) {
+    if (marcos[giro]) return marcos[giro];
+    const mundo = girar(giro);
+    const todos = Object.keys(OFICIOS);
+    let [x0, y0, x1, y1] = limites(caras(partesRobot(CIAN, todos), mundo));
+    for (const o of Object.keys(OBJETOS)) {
+      const [a, b, c, d] = limites(caras(conObjeto(partesRobot(CIAN, todos), o), mundo));
+      x0 = Math.min(x0, a); y0 = Math.min(y0, b); x1 = Math.max(x1, c); y1 = Math.max(y1, d);
+    }
+    const [rx0, , rx1] = limites(caras(partesRobot(CIAN), mundo));
+    return (marcos[giro] = { x0, y0, x1, y1, centro: (rx0 + rx1) / 2 });
+  }
+
+  // Un SVG con el robot de `color`, sus `oficios` y, a su lado, un `objeto`. Con `marco`, todos
+  // comparten el mismo encuadre; si no lleva objeto, el robot queda centrado en él.
+  function svg({ color = CIAN, oficios = [], objeto = '', giro = 0.35, titulo = '', marco = false } = {}) {
+    const lista = caras(conObjeto(partesRobot(color, oficios), objeto), girar(giro));
+    let [x0, y0, x1, y1] = limites(lista);
+    if (marco) {
+      const mc = marcoComun(giro);
+      ({ x0, y0, x1, y1 } = mc);
+      if (!OBJETOS[objeto]) {
+        const medio = (x1 - x0) / 2;
+        x0 = mc.centro - medio; x1 = mc.centro + medio;
+      }
+    }
     const m = 0.04;
     const f = (n) => (Math.round(n * 1000) / 1000).toString();
     const poligonos = lista.map(([, cara, tono]) =>
@@ -252,5 +282,46 @@ const Robots = (() => {
     return `<svg class="robot" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${poligonos}</svg>`;
   }
 
-  return { svg, OFICIOS: Object.keys(OFICIOS), OBJETOS: Object.keys(OBJETOS) };
+  // ---------- Escenas: varios robots y objetos juntos ----------
+
+  // Gira (sobre su propio eje), escala y lleva a su sitio cada pieza, sin perder cómo se movía.
+  function colocar(partes, { x = 0, y = 0, z = 0, escala = 1, giro = 0 } = {}) {
+    const c = Math.cos(giro), s = Math.sin(giro);
+    const ubicar = ([a, b, d]) => [(a * c + d * s) * escala + x, b * escala + y, (-a * s + d * c) * escala + z];
+    return partes.map(([centro, medio, color, brazo, capa = 0]) => {
+      const antes = typeof brazo === 'function' ? brazo : typeof brazo === 'number' ? levantar(brazo) : null;
+      return [centro, medio, color, antes ? (v) => ubicar(antes(v)) : ubicar, capa];
+    });
+  }
+
+  // Un robot que saluda: el brazo derecho (y lo que tenga en la mano) sube hacia el lado,
+  // girando en el hombro; saluda es el ángulo en radianes.
+  function robotActor({ color = CIAN, oficios = [], saluda = 0 }) {
+    const partes = partesRobot(color, oficios);
+    if (!saluda) return partes;
+    const c = Math.cos(saluda), s = Math.sin(saluda), h = [0.58, 0.98];
+    const alzar = ([x, y, z]) => {
+      const a = x - h[0], b = y - h[1];
+      return [a * c - b * s + h[0], a * s + b * c + h[1], z];
+    };
+    return partes.map((p) => (p[0][0] > 0.5 && p[0][1] < 1.2 ? [p[0], p[1], p[2], alzar, p[4]] : p));
+  }
+
+  // actores: [{ robot: color, oficios, saluda } o { objeto }, con x, y, z, escala, giro].
+  // Cada actor va en su propio <g class="actor"> para poder animarlo; se dibujan en el orden dado.
+  function escena(actores, { giro = 0.3, titulo = '' } = {}) {
+    const mundo = girar(giro);
+    const grupos = actores.map((a) => {
+      const base = a.objeto ? OBJETOS[a.objeto]() : robotActor({ color: a.robot, oficios: a.oficios, saluda: a.saluda });
+      return caras(colocar(base, a), mundo);
+    });
+    const [x0, y0, x1, y1] = limites(grupos.flat());
+    const m = 0.06;
+    const f = (n) => (Math.round(n * 1000) / 1000).toString();
+    const g = grupos.map((lista, i) => `<g class="actor" style="--i:${i}">${lista.map(([, cara, tono]) =>
+      `<polygon points="${cara.map((p) => `${f(p[0])},${f(-p[1])}`).join(' ')}" fill="${tono}" stroke="${tono}" stroke-width="0.006" stroke-linejoin="round"/>`).join('')}</g>`).join('');
+    return `<svg class="escena-robots" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${g}</svg>`;
+  }
+
+  return { svg, escena, OFICIOS: Object.keys(OFICIOS), OBJETOS: Object.keys(OBJETOS) };
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Material de estudio · Aperture</title>
+<title>Material de estudio | Aperture</title>
 <meta name="description" content="Material de estudio sobre ciencia de datos e IA del semillero Aperture, con rutas por cargo.">
 <link rel="icon" type="image/png" href="assets/aperture-eye-cyan.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,11 +31,17 @@
   <div class="rutas-cabeza">
     <h2 id="rutasTitulo">RUTAS POR CARGO</h2>
     <p>elige un cargo y sigue su ruta, cada paso te lleva al material</p>
+    <button type="button" class="abrir-test" id="abrirTest">¿Cuál es para ti? Haz el test</button>
   </div>
   <div class="carrusel" id="carrusel"></div>
 </section>
 
 <div class="envoltura vista-ruta" id="vistaRuta" hidden></div>
+
+<dialog class="test" id="test" aria-labelledby="testTitulo">
+  <button class="test-cerrar" type="button" aria-label="Cerrar">✕</button>
+  <div class="test-cuerpo" id="testCuerpo"></div>
+</dialog>
 
 <div class="barra">
   <div class="envoltura barra-interior">

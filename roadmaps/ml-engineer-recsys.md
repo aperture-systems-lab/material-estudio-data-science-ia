@@ -1,4 +1,4 @@
-# ML Engineer · Recomendación
+# ML Engineer (Recomendación)
 <!-- color: #5fb0ff -->
 <!-- robot: audifonos | estante -->
 
@@ -25,6 +25,7 @@ Construye los sistemas que deciden qué ve cada usuario
   - [Google — Recommendation Systems](https://developers.google.com/machine-learning/recommendation) `Curso` - `Inglés`
 - Por contenido
   ítems parecidos
+  - [Google — Content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics) `Curso` - `Inglés`
 - Filtrado colaborativo `clave`
   usuarios parecidos y ALS
   - [Implicit](https://github.com/benfred/implicit) `Repo` - `Inglés`
@@ -39,8 +40,11 @@ Construye los sistemas que deciden qué ve cada usuario
 
 - Métricas offline `clave`
   Recall@K y NDCG
+  - [Evidently — NDCG y métricas de ranking](https://www.evidentlyai.com/ranking-metrics/ndcg-metric) `Sitio` - `Inglés`
+  - [Microsoft Recommenders](https://github.com/recommenders-team/recommenders) `Repo` - `Inglés`
 - Split temporal
   evaluar con el futuro
+  - [Exploring Data Splitting Strategies for the Evaluation of Recommendation Models](https://arxiv.org/abs/2007.13237) `Paper` - `Inglés`
 - A/B testing `clave`
   la prueba de verdad
   - [Trustworthy Online Controlled Experiments](https://experimentguide.com/) `Libro` - `Inglés`
@@ -58,6 +62,8 @@ Construye los sistemas que deciden qué ve cada usuario
   - [DCN V2](https://arxiv.org/abs/2008.13535) `Paper` - `Inglés`
 - Secuencial `opcional`
   transformers sobre el historial
+  - [SASRec: Self-Attentive Sequential Recommendation](https://arxiv.org/abs/1808.09781) `Paper` - `Inglés`
+  - [Transformers4Rec](https://github.com/NVIDIA-Merlin/Transformers4Rec) `Repo` - `Inglés`
 - NVIDIA Merlin `opcional`
   todo acelerado en GPU
   - [NVIDIA Merlin](https://github.com/NVIDIA-Merlin/Merlin) `Repo` - `Inglés`
@@ -91,6 +97,8 @@ Construye los sistemas que deciden qué ve cada usuario
   - [Triton Inference Server](https://github.com/triton-inference-server/server) `Repo` - `Inglés`
 - Latencia
   caché y cuantización
+  - [Eugene Yan — System Design for Recommendations and Search](https://eugeneyan.com/writing/system-design-for-discovery/) `Sitio` - `Inglés`
+  - [FAISS (búsqueda rápida de vecinos)](https://github.com/facebookresearch/faiss) `Repo` - `Inglés`
 - Monitoreo `#machine-learning`
   métricas de negocio en vivo
 

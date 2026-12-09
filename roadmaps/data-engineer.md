@@ -51,8 +51,12 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - [Apache Airflow — Documentación](https://airflow.apache.org/docs/) `Sitio` - `Inglés`
 - Prefect o Dagster `alternativa`
   otros orquestadores
+  - [Prefect](https://www.prefect.io/docs/v3/get-started) `Sitio` - `Inglés`
+  - [Dagster](https://dagster.io/docs) `Sitio` - `Inglés`
 - Ingesta
   APIs, bases y archivos
+  - [dlt (cargar datos desde APIs, bases y archivos)](https://dlthub.com/docs/intro) `Sitio` - `Inglés`
+  - [Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) `Curso` - `Inglés`
 
 ## Calidad
 
@@ -61,8 +65,11 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - [Great Expectations — Documentación](https://docs.greatexpectations.io/) `Sitio` - `Inglés`
 - Linaje
   de dónde viene cada tabla
+  - [OpenLineage](https://openlineage.io/) `Sitio` - `Inglés`
 - Cargas incrementales
   repetir sin duplicar
+  - [dlt — Incremental loading](https://dlthub.com/docs/general-usage/incremental-loading) `Sitio` - `Inglés`
+  - [dbt — Incremental models](https://docs.getdbt.com/docs/build/incremental-models) `Sitio` - `Inglés`
 
 ## Nube
 

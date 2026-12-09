@@ -1,4 +1,4 @@
-# ML Engineer · NLP
+# ML Engineer (NLP)
 <!-- color: #ff5a61 -->
 <!-- robot: lapiz | -->
 
@@ -23,6 +23,7 @@ Entrena y despliega modelos que entienden texto
   - [Natural Language Processing with Python (libro de NLTK)](https://www.nltk.org/book/) `Libro` - `Inglés`
 - TF-IDF
   la línea base que hay que superar
+  - [scikit-learn — Extracción de características de texto](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) `Sitio` - `Inglés`
 - N-gramas
   modelos de lenguaje simples
   - [Speech and Language Processing — Jurafsky & Martin](https://web.stanford.edu/~jurafsky/slp3/) `Libro` - `Inglés`
@@ -40,6 +41,8 @@ Entrena y despliega modelos que entienden texto
   - [Sentence Transformers](https://sbert.net/) `Sitio` - `Inglés`
 - RNN y LSTM
   la idea antes del transformer
+  - [Understanding LSTM Networks (colah)](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) `Sitio` - `Inglés`
+  - [The Unreasonable Effectiveness of RNNs (Karpathy)](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) `Sitio` - `Inglés`
 - Atención y transformers `clave`
   por qué funcionan tan bien
   - [The Illustrated Transformer — Jay Alammar](https://jalammar.github.io/illustrated-transformer/) `Sitio` - `Inglés`
@@ -55,10 +58,15 @@ Entrena y despliega modelos que entienden texto
   - [BERT](https://arxiv.org/abs/1810.04805) `Paper` - `Inglés`
 - Clasificación y NER `clave`
   sentimiento, intención y entidades
+  - [Hugging Face — Clasificación de texto](https://huggingface.co/docs/transformers/tasks/sequence_classification) `Sitio` - `Inglés`
+  - [Hugging Face LLM Course — Token classification (NER)](https://huggingface.co/learn/llm-course/chapter7/2) `Curso` - `Inglés`
 - Resumen y traducción
   secuencia a secuencia
+  - [Hugging Face LLM Course — Traducción](https://huggingface.co/learn/llm-course/chapter7/4) `Curso` - `Inglés`
+  - [Hugging Face LLM Course — Resumen](https://huggingface.co/learn/llm-course/chapter7/5) `Curso` - `Inglés`
 - Zero-shot `opcional`
   clasificar sin etiquetas
+  - [Hugging Face — Zero-shot classification](https://huggingface.co/tasks/zero-shot-classification) `Sitio` - `Inglés`
 
 ## Evaluar
 
@@ -67,6 +75,8 @@ Entrena y despliega modelos que entienden texto
   - [seqeval](https://github.com/chakki-works/seqeval) `Repo` - `Inglés`
 - Análisis de errores
   mirar dónde falla
+  - [Hamel Husain — A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/field-guide/) `Sitio` - `Inglés`
+  - [CheckList (probar modelos de NLP)](https://github.com/marcotcr/checklist) `Repo` - `Inglés`
 - Hiperparámetros
   búsqueda ordenada
   - [Optuna](https://optuna.org/) `Sitio` - `Inglés`
@@ -81,6 +91,8 @@ Entrena y despliega modelos que entienden texto
   - [DistilBERT](https://arxiv.org/abs/1910.01108) `Paper` - `Inglés`
 - ONNX `opcional`
   inferencia rápida en CPU
+  - [ONNX Runtime](https://onnxruntime.ai/docs/) `Sitio` - `Inglés`
+  - [Hugging Face Optimum — ONNX](https://huggingface.co/docs/optimum-onnx/index) `Sitio` - `Inglés`
 
 ## Producción
 
@@ -92,6 +104,7 @@ Entrena y despliega modelos que entienden texto
   - [Docker — Get started](https://docs.docker.com/get-started/) `Sitio` - `Inglés`
 - Drift
   avisar cuando cambia el texto
+  - [Evidently (monitoreo y drift)](https://docs.evidentlyai.com/) `Sitio` - `Inglés`
 - LLMs y RAG `opcional` `#llms`
   cada vez más pedido
 
@@ -99,3 +112,5 @@ Entrena y despliega modelos que entienden texto
 
 - NER en español `clave`
   ajustar, cuantizar y servir
+  - [spaCy — modelos en español](https://spacy.io/models/es) `Sitio` - `Inglés`
+  - [CoNLL-2002 (NER en español)](https://huggingface.co/datasets/eriktks/conll2002) `Sitio` - `Inglés`

@@ -8,11 +8,11 @@ Rutas de aprendizaje armadas con lo que piden vacantes reales, **[míralas en la
 - [AI Researcher](ai-researcher.md)
 - [Data Scientist](data-scientist.md)
 - [Data Engineer](data-engineer.md)
-- [ML Engineer · NLP](ml-engineer-nlp.md)
-- [ML Engineer · Recomendación](ml-engineer-recsys.md)
+- [ML Engineer (NLP)](ml-engineer-nlp.md)
+- [ML Engineer (Recomendación)](ml-engineer-recsys.md)
 - [MLOps Engineer](mlops.md)
 - [Analytics Engineer](analytics-engineer.md)
-- [Full-Stack · Python + React](full-stack.md)
+- [Full-Stack (Python + React)](full-stack.md)
 
 ## Cómo editar un roadmap
 

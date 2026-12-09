@@ -1,4 +1,4 @@
-# Full-Stack · Python + React
+# Full-Stack (Python + React)
 <!-- color: #ff8fab -->
 <!-- robot: | computador -->
 
@@ -48,6 +48,8 @@ Hace aplicaciones web completas con IA adentro
   - [GraphQL — Learn](https://graphql.org/learn/) `Sitio` - `Inglés`
 - Autenticación
   sesiones, JWT y OAuth
+  - [FastAPI — Seguridad (español)](https://fastapi.tiangolo.com/es/tutorial/security/) `Sitio` - `Español`
+  - [OWASP — Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) `Sitio` - `Inglés`
 
 ## Datos
 
@@ -85,14 +87,17 @@ Hace aplicaciones web completas con IA adentro
   - [GitHub Actions (español)](https://docs.github.com/es/actions) `Sitio` - `Español`
 - AWS
   S3, ECS y RDS
+  - [AWS — Primeros pasos (español)](https://aws.amazon.com/es/getting-started/) `Sitio` - `Español`
+  - [AWS Skill Builder](https://skillbuilder.aws/) `Curso` - `Inglés`
 
 ## IA en la app
 
 - APIs de LLMs `clave` `#llms`
   respuestas con streaming
   - [Claude — Documentación](https://docs.claude.com/) `Sitio` - `Inglés`
-- RAG y agentes
+- RAG y agentes `#llms`
   la app conoce tus datos
+  - [AI SDK (chat y agentes en React)](https://ai-sdk.dev/docs/introduction) `Sitio` - `Inglés`
 - Asistentes de código `clave`
   ir rápido sin perder calidad
   - [Claude Code — Documentación](https://docs.claude.com/en/docs/claude-code/overview) `Sitio` - `Inglés`
@@ -101,3 +106,5 @@ Hace aplicaciones web completas con IA adentro
 
 - App con IA `clave`
   React, FastAPI y un chat propio
+  - [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) `Repo` - `Inglés`
+  - [AI SDK (chat y agentes en React)](https://ai-sdk.dev/docs/introduction) `Sitio` - `Inglés`
