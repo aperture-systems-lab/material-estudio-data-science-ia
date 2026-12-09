@@ -1,5 +1,6 @@
 // Material de estudio · Aperture
-// Toda la página sale del README.md (y de los archivos de material-adicional que enlaza).
+// El material sale del README.md (y de los archivos de material-adicional que enlaza).
+// Las rutas por cargo las pinta roadmaps.js en esta misma página.
 // Para agregar material basta con editar el README. Esta página no se toca.
 
 const REPO = 'https://github.com/aperture-systems-lab/material-estudio-data-science-ia';
@@ -216,6 +217,7 @@ function pintarSeccion(s, i) {
 
   sec.innerHTML =
     `<div class="seccion-cabeza"><h2>${escapar(s.titulo)}</h2><span class="cuenta"></span></div>` +
+    '<div class="en-rutas" hidden></div>' +
     s.notas.map((n) => `<p class="nota">${enLinea(n)}</p>`).join('');
 
   const rejilla = document.createElement('div');
@@ -247,7 +249,7 @@ function pintarSeccion(s, i) {
 
 function pintarIndice() {
   const nav = document.getElementById('indice');
-  nav.innerHTML = '';
+  nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas por cargo</a>';
   for (const s of SECCIONES) {
     const a = document.createElement('a');
     a.href = `#${s.id}`;
@@ -397,7 +399,11 @@ async function iniciar() {
     filtrar();
     busca.addEventListener('input', () => { estado.q = busca.value.trim(); filtrar(); });
 
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
+    window.MATERIAL = { secciones: SECCIONES };
+    document.dispatchEvent(new Event('material:listo'));
+
+    if (location.hash && !location.hash.startsWith('#ruta/')) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
   } catch (e) {
     console.error(e);
     main.innerHTML =

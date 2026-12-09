@@ -4,7 +4,7 @@
 
 ### Semillero Aperture
 
-**[Ver la web del material](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/)**
+**[Ver la web del material](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/)** · **[Rutas por cargo](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/#rutas)**
 
 </div>
 

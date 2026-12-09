@@ -1,4 +1,4 @@
-"""Busca la imagen de portada (og:image) de cada enlace del README y de material-adicional.
+"""Busca la imagen de portada (og:image) de cada enlace del README, de material-adicional y de roadmaps.
 
 Escribe imagenes.json con {url: imagen}. La web lo usa para poner una foto a cada recurso.
 Los videos de YouTube y los repos de GitHub no hace falta buscarlos: la web arma su imagen sola.
@@ -46,7 +46,11 @@ CABECERAS = {
 
 
 def enlaces():
-    archivos = [RAIZ / "README.md", *sorted((RAIZ / "material-adicional").glob("*.md"))]
+    archivos = [
+        RAIZ / "README.md",
+        *sorted((RAIZ / "material-adicional").glob("*.md")),
+        *sorted((RAIZ / "roadmaps").glob("*.md")),
+    ]
     vistos = {}
     for a in archivos:
         for titulo, url in RE_ITEM.findall(a.read_text(encoding="utf-8")):

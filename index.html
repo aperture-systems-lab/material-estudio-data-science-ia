@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Material de estudio · Aperture</title>
-<meta name="description" content="Material de estudio sobre ciencia de datos e IA del semillero Aperture.">
+<meta name="description" content="Material de estudio sobre ciencia de datos e IA del semillero Aperture, con rutas por cargo.">
 <link rel="icon" type="image/png" href="assets/aperture-eye-cyan.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/estilos.css">
+<link rel="stylesheet" href="assets/roadmaps.css">
 </head>
 <body>
 
@@ -19,11 +20,22 @@
       <div>
         <p class="prompt"><span class="tenue">~/aperture $</span> cat material-de-estudio<span class="cursor"></span></p>
         <h1>MATERIAL DE<br><span class="cian">ESTUDIO</span></h1>
-        <p class="intro">Cursos, libros y videos elegidos por el semillero para aprender ciencia de datos e IA.</p>
-      </div>    </div>
+        <p class="intro">Cursos, libros y videos elegidos por el semillero, y una ruta por cargo para saber qué estudiar primero</p>
+      </div>
+    </div>
   </div>
   <img class="ojo-fondo" src="assets/aperture-eye-cyan.png" alt="">
 </header>
+
+<section class="envoltura rutas" id="rutas" aria-labelledby="rutasTitulo">
+  <div class="rutas-cabeza">
+    <h2 id="rutasTitulo">RUTAS POR CARGO</h2>
+    <p>elige un cargo y sigue su ruta, cada paso te lleva al material</p>
+  </div>
+  <div class="carrusel" id="carrusel"></div>
+</section>
+
+<div class="envoltura vista-ruta" id="vistaRuta" hidden></div>
 
 <div class="barra">
   <div class="envoltura barra-interior">
@@ -42,10 +54,20 @@
   </main>
 </div>
 
+<aside class="cajon" id="cajon" aria-hidden="true" aria-labelledby="cajonTitulo">
+  <div class="cajon-fondo" data-cerrar></div>
+  <div class="cajon-panel" role="dialog" aria-modal="true" tabindex="-1">
+    <button class="cajon-cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+    <div id="cajonContenido"></div>
+  </div>
+</aside>
+
 <footer class="pie">
   <div class="envoltura" id="contribuir"></div>
 </footer>
 
+<script src="assets/robots.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/roadmaps.js"></script>
 </body>
 </html>

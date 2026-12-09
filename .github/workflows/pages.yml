@@ -35,7 +35,7 @@ jobs:
       - name: Armar el sitio
         run: |
           mkdir _site
-          cp -r index.html README.md imagenes.json assets material-adicional _site/
+          cp -r index.html roadmaps.html README.md imagenes.json assets material-adicional roadmaps _site/
 
       - uses: actions/upload-pages-artifact@v3
         with:
