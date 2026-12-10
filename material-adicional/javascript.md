@@ -1,5 +1,5 @@
 # JavaScript — Material adicional
 
-- [Guía de JavaScript — MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) `Sitio` - `Inglés`
+- [Algoritmos y estructuras de datos con JavaScript — freeCodeCamp](https://www.freecodecamp.org/espanol/learn/javascript-algorithms-and-data-structures-v8/) `Curso` - `Español`
 
-  Referencia mantenida para módulos, funciones, objetos, colecciones y manejo de errores.
+  Curso interactivo con proyectos para practicar el lenguaje. Algunos enunciados o ejemplos complementarios están en inglés.

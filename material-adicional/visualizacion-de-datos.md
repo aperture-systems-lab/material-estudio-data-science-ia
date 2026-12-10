@@ -1,13 +1,13 @@
 # Visualización de datos — Material adicional
 
-- [Matplotlib: graficar un DataFrame — UPV](https://www.youtube.com/watch?v=3VPJh_UhjzQ) `Video` - `Español`
-
-  Lección gratuita de la Universitat Politècnica de València sobre gráficos a partir de pandas.
-
-- [La librería Matplotlib — Aprende con Alf](https://aprendeconalf.es/python-manual/19-matplotlib.html) `Libro` - `Español`
-
-  Manual abierto sobre figuras, ejes, gráficos estadísticos y personalización.
-
 - [Plotly Express](https://plotly.com/python/plotly-express/) `Sitio` - `Inglés`
 
   Documentación de gráficos interactivos. Guías por tipo de gráfico: [líneas](https://plotly.com/python/line-charts/) y [treemaps](https://plotly.com/python/treemaps/). *Recomendado por Datogami.*
+
+- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
+
+  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
+
+- [Storytelling con datos — Cole Nussbaumer Knaflic](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321) `Libro` - `Español`
+
+  El libro de referencia para comunicar con gráficas. *Recomendado por Datogami.*

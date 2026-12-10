@@ -1,7 +1,6 @@
 name: Publicar web
 
-# Cada cambio en main vuelve a publicar la web. Las imágenes se buscan aquí,
-# así que quien agrega material solo edita el README.
+# Cada cambio en main valida y vuelve a publicar la biblioteca y las rutas.
 on:
   push:
     branches: [main]
@@ -31,6 +30,9 @@ jobs:
 
       - name: Verificar la jerarquía de rutas
         run: python scripts/verificar_rutas.py
+
+      - name: Verificar la clasificación de los recursos
+        run: python scripts/verificar_recursos.py
 
       - name: Buscar imágenes de portada
         run: python scripts/imagenes.py

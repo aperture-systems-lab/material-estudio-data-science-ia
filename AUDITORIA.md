@@ -275,3 +275,91 @@ Las descripciones del catálogo detallan el alcance de cada recurso y los requis
 - [material-adicional/typescript.md](material-adicional/typescript.md)
 - [material-adicional/vision-por-computador.md](material-adicional/vision-por-computador.md)
 - [roadmaps/full-stack.md](roadmaps/full-stack.md)
+
+## Tercera revisión · Clasificación y filtros
+
+Los 184 bloques de la biblioteca se conservaron íntegros, incluidos los enlaces, tipos, idiomas, descripciones y atribuciones. Se ordenaron las 30 temáticas por nivel y después por prioridad. Las 11 rutas mantuvieron sus Markdown, sus enlaces y los 211 identificadores de temas.
+
+### Clasificación
+
+El archivo compartido registra 296 URLs únicas de la biblioteca y las rutas. El nivel indica requisitos previos y profundidad. La prioridad distingue el recorrido principal de la práctica o ampliación. El acceso se clasificó sobre el contenido enlazado. Registrarse o pagar por un certificado opcional no convierte en de pago un recurso cuyo contenido principal está abierto.
+
+| Atributo | Biblioteca · recursos generales | Biblioteca · charlas | Biblioteca · papers | URLs únicas · biblioteca y rutas |
+| --- | ---: | ---: | ---: | ---: |
+| Principiante | 74 | 1 | 0 | 102 |
+| Intermedio | 76 | 2 | 1 | 125 |
+| Avanzado | 15 | 0 | 15 | 69 |
+| Gratuito | 162 | 3 | 15 | 287 |
+| Parcialmente gratuito | 2 | 0 | 0 | 7 |
+| De pago | 1 | 0 | 1 | 2 |
+| Esencial | 97 | 2 | 4 | 150 |
+| Complementario | 68 | 1 | 12 | 146 |
+
+Las charlas y los papers siguen fuera de las cuotas de idioma y cantidad. La biblioteca conserva 165 recursos generales, tres charlas y 16 papers.
+
+Se revisaron condiciones de acceso en fuentes de editoriales y plataformas. La ficha de Storytelling con datos enlaza a la edición comercial en español. La ficha histórica sobre retropropagación enlaza al editor, donde el acceso al artículo completo puede depender de una suscripción. Las especializaciones con acceso parcial conservan las notas de acceso de la revisión anterior. [Casa del Libro](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321), [Nature](https://doi.org/10.1038/323533a0), [Coursera](https://www.coursera.org/specializations/machine-learning-introduction), [AWS Skill Builder](https://skillbuilder.aws/).
+
+### Presentación y mantenimiento
+
+- La búsqueda y los filtros de tipo, idioma, nivel, acceso y prioridad se combinan. El recuento se actualiza con cada cambio y Restablecer limpia la selección. Los paneles de las rutas aplican los mismos atributos y ofrecen filtros para los recursos del tema.
+- Las tarjetas muestran nivel, acceso y prioridad en una línea discreta. Una etiqueta y un borde identifican las charlas, con sus tipos e idiomas originales. Los colores siguen la preferencia clara u oscura del sistema.
+- El HTML estático incluye todo el catálogo clasificado, con los recursos adicionales en controles desplegables. Los lectores en JavaScript y el generador conservan los enlaces y los identificadores.
+- AGENTS.md incorpora reglas permanentes sobre creación de rutas, selección y clasificación de recursos, equilibrio lingüístico, protección de charlas y validación. Los README incluyen ejemplos de Markdown y de la ficha JSON compartida.
+
+### Verificaciones
+
+- Los scripts de validación comprobaron cinco familias, 11 rutas, 30 temáticas, 184 fichas y 158 referencias directas de los roadmaps.
+- Comparamos los bloques Markdown de la biblioteca y los archivos de las rutas con la versión anterior. La generación estática incluyó las 184 fichas. Se obtuvieron 174 portadas en la copia de publicación.
+- Chrome verificó la progresión, la búsqueda, los cinco filtros combinados, el recuento y el restablecimiento, además de los filtros del panel de una ruta. Se comprobó la vista de escritorio de 1280 px y la vista móvil de 320 px con los esquemas claro y oscuro.
+- 301 de 303 URLs externas devolvieron HTTP 200 o 206. Los dos enlaces que respondieron HTTP 403 se conservaron. [Snowflake Quickstarts](https://www.snowflake.com/en/developers/guides/), [Roboflow Universe](https://universe.roboflow.com/).
+- El generador usó la portada de reserva cuando Harvard STAT110, Astronomer Academy y Roboflow Universe no devolvieron una imagen.
+
+### Archivos de implementación
+
+- Fuente y validación de atributos. [assets/recursos.json](assets/recursos.json), [scripts/verificar_recursos.py](scripts/verificar_recursos.py).
+- Biblioteca, rutas y estilos. [index.html](index.html), [assets/comun.js](assets/comun.js), [assets/app.js](assets/app.js), [assets/roadmaps.js](assets/roadmaps.js), [assets/estilos.css](assets/estilos.css), [assets/roadmaps.css](assets/roadmaps.css).
+- Publicación. [scripts/estatico.py](scripts/estatico.py), [workflow de Pages](.github/workflows/pages.yml).
+- La reorganización de las fichas se aplica al README y a los archivos de material adicional. Las convenciones están documentadas en ambos README y en las reglas del repositorio. [README.md](README.md), [material-adicional](material-adicional), [guía de rutas](roadmaps/README.md), [AGENTS.md](AGENTS.md).
+
+## Cuarta revisión · Profundidad de los roadmaps
+
+Se ampliaron las once rutas tomando Data Analyst como referencia de claridad y extensión. La tabla cuenta solo las etapas de aprendizaje y sus conocimientos. Los proyectos se muestran aparte y «A postularse» sigue en el nodo final como preparación profesional complementaria.
+
+| Ruta | Etapas antes → después | Conocimientos antes → después | Proyectos antes → después |
+| --- | ---: | ---: | ---: |
+| [Data Analyst](roadmaps/data-analyst.md) | 9 → 9 | 34 → 35 | 2 → 2 |
+| [Data Scientist](roadmaps/data-scientist.md) | 5 → 10 | 12 → 32 | 2 → 3 |
+| [Analytics Engineer](roadmaps/analytics-engineer.md) | 5 → 8 | 11 → 26 | 1 → 2 |
+| [Data Engineer](roadmaps/data-engineer.md) | 5 → 9 | 12 → 27 | 1 → 2 |
+| [ML Engineer (Vision)](roadmaps/ml-engineer-vision.md) | 9 → 11 | 29 → 36 | 2 → 3 |
+| [ML Engineer (NLP)](roadmaps/ml-engineer-nlp.md) | 5 → 8 | 14 → 25 | 1 → 2 |
+| [ML Engineer (Recomendación)](roadmaps/ml-engineer-recsys.md) | 5 → 8 | 14 → 25 | 1 → 2 |
+| [AI Engineer](roadmaps/ai-engineer.md) | 5 → 8 | 15 → 27 | 2 → 2 |
+| [AI Researcher](roadmaps/ai-researcher.md) | 5 → 9 | 13 → 29 | 2 → 3 |
+| [MLOps Engineer](roadmaps/mlops.md) | 5 → 8 | 13 → 25 | 2 → 2 |
+| [Full-Stack Engineer](roadmaps/full-stack.md) | 5 → 9 | 14 → 29 | 1 → 3 |
+| **Total** | **63 → 97** | **181 → 316** | **17 → 26** |
+
+### Cambios curriculares y fuentes de contraste
+
+- **Data Analyst**. Se mantuvieron las nueve etapas. Se añadió segmentación por cohortes y se precisaron la publicación y la protección de datos. [Guía profesional PL-300](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300), [O*NET · Business Intelligence Analysts](https://www.onetonline.org/link/summary/15-2051.01).
+- **Data Scientist**. Se separaron matemáticas, probabilidad, inferencia, EDA y evaluación. Se ampliaron regresión, generalización y métodos avanzados. [Stanford CS229](https://cs229.stanford.edu/syllabus-new.html), [Validación cruzada con scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html), [O*NET · Data Scientists](https://www.onetonline.org/link/summary/15-2051.00).
+- **Analytics Engineer**. Se ampliaron SQL, esquemas dimensionales, incrementales y snapshots. Se separaron calidad y gobernanza. [Competencias del examen de Analytics Engineering](https://www.getdbt.com/certifications/analytics-engineer-certification-exam), [Incrementales y snapshots en dbt](https://docs.getdbt.com/best-practices/how-we-handle-cdc/2-choosing-incremental-or-snapshots).
+- **Data Engineer**. Se cubrieron ingesta, ETL/ELT, procesamiento distribuido y por lotes, streaming, orquestación y operación. [Programa de Data Engineering Zoomcamp](https://github.com/DataTalksClub/docs/blob/main/courses/data-engineering-zoomcamp/curriculum.md).
+- **ML Engineer (Vision)**. Se separaron clasificación, detección/segmentación y seguimiento. Se precisaron métricas, validación por escena y optimización. [Stanford CS231n](https://vision.stanford.edu/teaching/cs231n/schedule.html), [Guía de seguimiento](https://docs.ultralytics.com/modes/track/), [Cuantización en ONNX Runtime](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html).
+- **ML Engineer (NLP)**. Se añadieron corpus y representaciones clásicas, ajustes supervisados y ligeros, alineación BIO para NER y evaluación por dominio. [Stanford CS224N](https://web.stanford.edu/class/cs224n/), [Clasificación de tokens con Transformers](https://huggingface.co/docs/transformers/tasks/token_classification).
+- **ML Engineer (Recomendación)**. Se separaron filtrado, recuperación, ranking y evaluación y se añadieron arranque en frío, sesgo de exposición y métricas online. [Curso de recomendación de Google](https://developers.google.com/machine-learning/recommendation/summary), [Métricas de Recommenders](https://recommenders-team.github.io/recommenders/evaluation.html).
+- **AI Engineer**. Se separaron recuperación y RAG, agentes y MCP, evaluación, controles defensivos y despliegue medible. [Arquitectura de MCP](https://modelcontextprotocol.io/docs/learn/architecture), [Buenas prácticas de evaluación de OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices).
+- **AI Researcher**. Se reforzaron optimización, elección de arquitecturas, entrenamiento, ablaciones, reproducibilidad y comunicación de resultados. [Stanford CS336](https://cs336.stanford.edu/), [Lista de comprobación de NeurIPS](https://neurips.cc/public/guides/PaperChecklist).
+- **MLOps Engineer**. Se separaron experimentación, versionado, infraestructura, automatización, serving, promoción y observabilidad. [Stanford CS329S](https://stanford-cs329s.github.io/syllabus.html), [MLflow Tracking](https://mlflow.org/docs/latest/ml/tracking/), [Despliegues en Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).
+- **Full-Stack Engineer**. Se ampliaron accesibilidad, persistencia, contratos REST, permisos, testing y despliegue. La IA se presenta como ampliación. [Full Stack Open · Universidad de Helsinki](https://fullstackopen.com/en/part0/general_info/), [Seguridad en FastAPI](https://fastapi.tiangolo.com/tutorial/security/), [O*NET · Software Developers](https://www.onetonline.org/link/summary/15-1252.00).
+
+Las fuentes de contraste se registraron en esta auditoría. Los nuevos temas reutilizan las secciones existentes de la biblioteca y cada ruta conserva sus enlaces educativos directos. Los proyectos avanzan desde una primera entrega verificable hasta aplicaciones integradas que se pueden presentar en un portafolio.
+
+### Validación y mantenimiento
+
+- Comparé el resultado con el Markdown anterior usando el lector de la web. Se conservaron los 211 identificadores anteriores, los nombres de los temas, las 158 referencias directas, los colores, los robots y el árbol. Las rutas tienen ahora 355 temas, incluidos proyectos y preparación profesional, y 288 referencias a secciones de la biblioteca.
+- Se ejecutaron los validadores de rutas y recursos, el generador estático y el generador de imágenes en una copia temporal de Pages. Se comprobaron 11 rutas, 30 temáticas y 184 fichas, y se obtuvieron 174 portadas. Harvard STAT110, Astronomer Academy y Roboflow Universe usaron el respaldo de portadas.
+- El validador aceptó los límites de ocho y doce etapas y rechazó rutas de siete o trece, proyectos fuera del intervalo de dos a tres y secciones de preparación fuera del final.
+- Chrome abrió las once rutas y verificó sus proyectos, los enlaces profundos, el progreso guardado, los atributos de los recursos y la preparación profesional. Se probó la ruta de Visión a 320 px.
+- Las reglas permanentes y los ejemplos de mantenimiento incluyen la extensión, la progresión y los entregables. [AGENTS.md](AGENTS.md), [guía de rutas](roadmaps/README.md), [validador curricular](scripts/verificar_rutas.py).

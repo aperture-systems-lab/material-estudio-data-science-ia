@@ -1,12 +1,12 @@
 # Investigación — Material adicional
 
-- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
+- [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) `Paper` - `Inglés`
 
-  Ouyang et al., 2022. **InstructGPT** y RLHF: un modelo de 1,3 B alineado se prefiere sobre GPT-3 de 175 B.
+  Rumelhart, Hinton y Williams, 1986. La regla que entrena todas las redes.
 
-- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
+- [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) `Paper` - `Inglés`
 
-  Dao et al., 2022. Atención exacta calculada por bloques en la memoria rápida de la GPU. El cuello de botella era la memoria, no los FLOPs.
+  Hoffmann et al., 2022. Cuántos datos y parámetros usar.
 
 - [DeepSeek-R1](https://arxiv.org/abs/2501.12948) `Paper` - `Inglés`
 

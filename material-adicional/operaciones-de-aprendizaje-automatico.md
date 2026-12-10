@@ -1,8 +1,8 @@
 # Más material de operaciones de aprendizaje automático
 
-- [Primeros pasos con Prometheus](https://prometheus.io/docs/introduction/first_steps/) `Sitio` - `Inglés`
+- [Introducción a DVC](https://doc.dvc.org/start) `Sitio` - `Inglés`
 
-  Tutorial público para recoger y consultar métricas de servicios de forma local.
+  Guía abierta de versionado de datos y experimentos en proyectos reproducibles.
 
 - [Supervisión de modelos — Azure Machine Learning](https://learn.microsoft.com/es-es/azure/machine-learning/concept-model-monitoring) `Sitio` - `Español`
 

@@ -114,13 +114,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Texto abierto con ejercicios de muestreo, probabilidad, inferencia y regresión.
 
-- [Mathematics for Machine Learning (libro)](https://mml-book.github.io/) `Libro` - `Inglés`
+- [OpenIntro Statistics](https://www.openintro.org/book/os/) `Libro` - `Inglés`
 
-  Álgebra lineal, cálculo y probabilidad para machine learning, gratis. *Recomendado por Datogami.*
+  Libro abierto con problemas, datos y laboratorios para inferencia y regresión.
 
-- [Charla: Usando la Estadística para Predicción Económica](https://github.com/vmunozu3/Charla_Usando-la-Estadistica-para-prediccion-Economica) `Repo` - `Español`
+- [Estadística y probabilidad — Khan Academy](https://es.khanacademy.org/math/statistics-probability) `Curso` - `Español`
 
-  Charla de regresión lineal y logística con ejemplos en R y Python.
+  Lecciones y práctica de estadística descriptiva, distribuciones e inferencia. El material se puede consultar gratis.
 
 [Ver más material](material-adicional/matematicas-y-estadistica.md)
 
@@ -138,9 +138,9 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Curso gratuito y práctico de SQL con certificado.
 
-- [Consultas con Transact-SQL — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/get-started-querying-with-transact-sql/) `Curso` - `Español`
+- [Tutorial de PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html) `Sitio` - `Inglés`
 
-  Ruta gratuita de consultas, combinaciones, subconsultas y agrupaciones. Algunos ejemplos son específicos de SQL Server.
+  Documentación oficial sobre SQL relacional, transacciones y funciones de ventana.
 
 [Ver más material](material-adicional/bases-de-datos.md)
 
@@ -170,10 +170,6 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
 ## Programación científica
 
-- [Python for Data Analysis — Wes McKinney](https://wesmckinney.com/book/) `Libro` - `Inglés`
-
-  Escrito por el creador de pandas, gratis online. *Recomendado por Datogami.*
-
 - [Pandas — Aprende con Alf](https://aprendeconalf.es/python-manual/18-pandas.html) `Libro` - `Español`
 
   Manual abierto con ejemplos de series, tablas y operaciones habituales con pandas.
@@ -181,6 +177,10 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 - [Manual de Python — Aprende con Alf](https://aprendeconalf.es/python-manual/17-numpy.html) `Libro` - `Español`
 
   manual gratuito de Alfredo Sánchez Alberca con capítulos de NumPy, pandas y Matplotlib, llenos de ejemplos cortos
+
+- [Tutoriales iniciales de pandas](https://pandas.pydata.org/docs/getting_started/intro_tutorials/) `Sitio` - `Inglés`
+
+  Recetas oficiales para importar datos, combinar tablas, resumir resultados y manejar series temporales.
 
 [Ver más material](material-adicional/programacion-cientifica.md)
 
@@ -194,13 +194,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Los pasos principales de limpieza con pandas sobre datos reales. *Recomendado por Datogami.*
 
-- [Python for Data Analysis — Data Cleaning](https://wesmckinney.com/book/data-cleaning) `Libro` - `Inglés`
-
-  Los capítulos de limpieza del libro de pandas, gratis online. *Recomendado por Datogami.*
-
 - [Limpieza de datos en Pandas: explicado con ejemplos — freeCodeCamp](https://www.freecodecamp.org/espanol/news/limpieza-de-datos-en-pandas-explicado-con-ejemplos/) `Sitio` - `Español`
 
   artículo práctico sobre detectar y tratar nulos con isnull, dropna y fillna, encontrar outliers y corregir datos erróneos
+
+- [Limpieza de datos en la ciencia de datos — JetBrains](https://blog.jetbrains.com/es/pycharm/2025/05/limpieza-de-datos-en-la-ciencia-de-datos/) `Sitio` - `Español`
+
+  guía con ejemplos de duplicados, valores inverosímiles, formatos, atípicos y los tres tipos de valores faltantes, con buenas prácticas al final
 
 [Ver más material](material-adicional/limpieza-de-datos.md)
 
@@ -210,17 +210,17 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
 ## Visualización de datos
 
+- [La librería Matplotlib — Aprende con Alf](https://aprendeconalf.es/python-manual/19-matplotlib.html) `Libro` - `Español`
+
+  Manual abierto sobre figuras, ejes, gráficos estadísticos y personalización.
+
 - [From Data to Viz](https://www.data-to-viz.com/) `Sitio` - `Inglés`
 
   Elige la gráfica correcta según tus datos. *Recomendado por Datogami.*
 
-- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
+- [Matplotlib: graficar un DataFrame — UPV](https://www.youtube.com/watch?v=3VPJh_UhjzQ) `Video` - `Español`
 
-  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
-
-- [Storytelling con datos — Cole Nussbaumer Knaflic](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321) `Libro` - `Español`
-
-  El libro de referencia para comunicar con gráficas. *Recomendado por Datogami.*
+  Lección gratuita de la Universitat Politècnica de València sobre gráficos a partir de pandas.
 
 [Ver más material](material-adicional/visualizacion-de-datos.md)
 
@@ -254,13 +254,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Lecciones y ejercicios abiertos sobre regresión, clasificación, datos y generalización.
 
-- [An Introduction to Statistical Learning with Python](https://www.statlearning.com/resources-python) `Libro` - `Inglés`
-
-  Edición con laboratorios en Python. El texto y los cuadernos se pueden descargar desde el sitio del libro.
-
 - [Dot CSV — Aprende Inteligencia Artificial](https://www.youtube.com/playlist?list=PL-Ogd76BhmcC_E2RjgIIJZd1DQdYHcVf0) `Video` - `Español`
 
   serie de Carlos Santana que arranca desde qué es el machine learning: aprendizaje supervisado y no supervisado, modelos y regresión lineal
+
+- [Kaggle Learn — Intro to Machine Learning](https://www.kaggle.com/learn/intro-to-machine-learning) `Curso` - `Inglés`
+
+  curso corto e interactivo: tu primer modelo, validación, overfitting y random forest, con notebooks en el navegador
 
 [Ver más material](material-adicional/aprendizaje-automatico.md)
 
@@ -270,17 +270,17 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
 ## Redes neuronales
 
-- [Charla: Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
+- [Redes neuronales — Google for Developers](https://developers.google.com/machine-learning/crash-course/neural-networks?hl=es-419) `Curso` - `Español`
 
-  Charla del semillero con un playground; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
+  Introductorio. Lección con ejercicios sobre capas ocultas, activaciones y entrenamiento. Se practica sin contratar un servicio de nube.
 
 - [Dot CSV — ¿Qué son las redes neuronales?](https://www.youtube.com/playlist?list=PL-Ogd76BhmcB9OjPucsnc2-piEE96jJDQ) `Video` - `Español`
 
   serie de Carlos Santana que construye la idea desde la neurona hasta backpropagation, con una red programada en Python
 
-- [Redes neuronales — Google for Developers](https://developers.google.com/machine-learning/crash-course/neural-networks?hl=es-419) `Curso` - `Español`
+- [3Blue1Brown — Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) `Video` - `Inglés`
 
-  Introductorio. Lección con ejercicios sobre capas ocultas, activaciones y entrenamiento. Se practica sin contratar un servicio de nube.
+  las animaciones de Grant Sanderson que hacen visible qué hace una red: capas, descenso del gradiente y backpropagation
 
 [Ver más material](material-adicional/redes-neuronales.md)
 
@@ -294,13 +294,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Cuaderno público sobre clasificación y aumentación de imágenes, con opción para ejecutarlo en Colab.
 
-- [Transferencia de aprendizaje con TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning?hl=es-419) `Sitio` - `Español`
+- [Tutoriales de OpenCV](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) `Sitio` - `Inglés`
 
-  Cuaderno público para reutilizar una red con pesos preentrenados y ajustar sus últimas capas.
+  Guías abiertas sobre imágenes, video, procesamiento clásico y uso de OpenCV desde Python.
 
-- [CS231n — Stanford](https://cs231n.stanford.edu/) `Curso` - `Inglés`
+- [Python y OpenCV — Universidad Miguel Hernández](https://umh1782.umh.es/python/) `Curso` - `Español`
 
-  Temario, notas y tareas públicas sobre aprendizaje profundo para visión. Las grabaciones en Canvas pueden requerir acceso institucional.
+  Introductorio e intermedio. Apuntes, código y prácticas universitarias de captura y procesamiento de imágenes.
 
 [Ver más material](material-adicional/vision-por-computador.md)
 
@@ -314,13 +314,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Lecciones y cuadernos gratuitos sobre tokenización, transformers y ajuste para tareas. La cobertura de la traducción varía por capítulo.
 
-- [CS224N — Stanford](https://web.stanford.edu/class/cs224n/) `Curso` - `Inglés`
-
-  Notas y tareas públicas sobre representaciones, redes y transformers para NLP.
-
 - [Características lingüísticas — spaCy](https://spacy.io/usage/linguistic-features) `Sitio` - `Inglés`
 
   Documentación abierta con ejemplos de tokenización, dependencias y entidades nombradas.
+
+- [Natural Language Processing with Python — NLTK](https://www.nltk.org/book/) `Libro` - `Inglés`
+
+  Libro gratuito para trabajar con corpus y sentar las bases del procesamiento de texto en Python.
 
 [Ver más material](material-adicional/procesamiento-de-lenguaje-natural.md)
 
@@ -354,13 +354,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Explicación abierta de las particiones de entrenamiento, validación y prueba, y del riesgo de fugas de datos.
 
+- [Precisión, exhaustividad y métricas de clasificación — Google for Developers](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419) `Sitio` - `Español`
+
+  Introductorio. Ejercicios para interpretar una matriz de confusión, elegir umbrales y razonar sobre clases desbalanceadas.
+
 - [Validación cruzada — scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html) `Sitio` - `Inglés`
 
   Referencia oficial para validar estimadores con particiones estratificadas, por grupos y temporales.
-
-- [Métricas y puntuación — scikit-learn](https://scikit-learn.org/stable/modules/model_evaluation.html) `Sitio` - `Inglés`
-
-  Referencia abierta para elegir métricas y funciones de puntuación según la tarea.
 
 [Ver más material](material-adicional/evaluacion-y-despliegue-de-modelos.md)
 
@@ -392,13 +392,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Seis clases en español, cada dato con su paper. *Hecho por Jerónimo Hoyos.*
 
-- [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
-
-  Un modelo de lenguaje desde cero, de las GPUs a los datos.
-
 - [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
 
   Karpathy construye desde cero micrograd, un GPT y el tokenizador.
+
+- [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
+
+  Un modelo de lenguaje desde cero, de las GPUs a los datos.
 
 [Ver más material](material-adicional/modelos-de-lenguaje.md)
 
@@ -412,13 +412,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Conceptos de recuperación y generación con evidencia. La lectura es abierta y el servicio administrado puede generar cargos.
 
+- [Evaluación de aplicaciones de IA generativa — Microsoft Learn](https://learn.microsoft.com/es-es/training/modules/evaluate-generative-ai-apps/) `Curso` - `Español`
+
+  Módulo público para elegir métricas y diseñar evaluaciones de calidad. La práctica con servicios administrados tiene requisitos propios.
+
 - [Curso de agentes — Hugging Face](https://huggingface.co/learn/agents-course/es/unit0/introduction) `Curso` - `Español`
 
   Lecciones abiertas sobre herramientas, ejecución y evaluación de agentes. Algunos ejercicios requieren una cuenta o proveedores externos.
-
-- [Arquitectura de MCP — Model Context Protocol](https://modelcontextprotocol.io/docs/learn/architecture) `Sitio` - `Inglés`
-
-  Documentación abierta sobre hosts, servidores, herramientas, recursos y límites del protocolo.
 
 [Ver más material](material-adicional/aplicaciones-de-ia.md)
 
@@ -432,13 +432,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Vaswani et al., 2017. El paper del **Transformer**.
 
-- [Learning representations by back-propagating errors](https://doi.org/10.1038/323533a0) `Paper` - `Inglés`
+- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
 
-  Rumelhart, Hinton y Williams, 1986. La regla que entrena todas las redes.
+  Ouyang et al., 2022. **InstructGPT** y RLHF: un modelo de 1,3 B alineado se prefiere sobre GPT-3 de 175 B.
 
-- [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) `Paper` - `Inglés`
+- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
 
-  Hoffmann et al., 2022. Cuántos datos y parámetros usar.
+  Dao et al., 2022. Atención exacta calculada por bloques en la memoria rápida de la GPU. El cuello de botella era la memoria, no los FLOPs.
 
 [Ver más material](material-adicional/investigacion.md)
 
@@ -448,6 +448,10 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
 ## Ingeniería de datos
 
+- [Introducción a la computación en nube — Microsoft Learn](https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/) `Curso` - `Español`
+
+  Módulo gratuito sobre modelos de servicio y responsabilidad compartida. La lectura no requiere una suscripción.
+
 - [Inicio rápido de PySpark — Apache Spark](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) `Sitio` - `Inglés`
 
   Material abierto con cuadernos sobre DataFrames de Spark, agrupaciones y SQL distribuido.
@@ -455,10 +459,6 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 - [Tutoriales de Apache Airflow](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html) `Sitio` - `Inglés`
 
   Guías oficiales y gratuitas para definir dependencias y ejecutar flujos de trabajo con DAGs.
-
-- [dbt y BigQuery — dbt Labs](https://docs.getdbt.com/guides/bigquery) `Sitio` - `Inglés`
-
-  Práctica guiada de modelos y pruebas SQL. Requiere cuentas y la práctica en la nube está sujeta a sus cuotas.
 
 [Ver más material](material-adicional/ingenieria-de-datos.md)
 
@@ -472,13 +472,13 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 
   Documentación abierta sobre experimentos, parámetros, métricas y artefactos. Se puede practicar localmente.
 
-- [Introducción a DVC](https://doc.dvc.org/start) `Sitio` - `Inglés`
-
-  Guía abierta de versionado de datos y experimentos en proyectos reproducibles.
-
 - [Conceptos básicos de Kubernetes](https://kubernetes.io/es/docs/tutorials/kubernetes-basics/) `Sitio` - `Español`
 
   Documentación traducida para desplegar, explorar, escalar y actualizar aplicaciones en un clúster de práctica.
+
+- [Primeros pasos con Prometheus](https://prometheus.io/docs/introduction/first_steps/) `Sitio` - `Inglés`
+
+  Tutorial público para recoger y consultar métricas de servicios de forma local.
 
 [Ver más material](material-adicional/operaciones-de-aprendizaje-automatico.md)
 
@@ -514,13 +514,13 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
   Guía gratuita con ejercicios sobre el lenguaje, el DOM, eventos, promesas y peticiones HTTP.
 
-- [Algoritmos y estructuras de datos con JavaScript — freeCodeCamp](https://www.freecodecamp.org/espanol/learn/javascript-algorithms-and-data-structures-v8/) `Curso` - `Español`
-
-  Curso interactivo con proyectos para practicar el lenguaje. Algunos enunciados o ejemplos complementarios están en inglés.
-
 - [Eloquent JavaScript — Marijn Haverbeke](https://eloquentjavascript.net/) `Libro` - `Inglés`
 
   Libro abierto con ejercicios y proyectos sobre JavaScript moderno, el navegador y Node.js.
+
+- [Guía de JavaScript — MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) `Sitio` - `Inglés`
+
+  Referencia mantenida para módulos, funciones, objetos, colecciones y manejo de errores.
 
 [Ver más material](material-adicional/javascript.md)
 
@@ -530,17 +530,17 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
 ## TypeScript
 
-- [TypeScript — Full Stack Open, Universidad de Helsinki](https://fullstackopen.com/es/part9/) `Curso` - `Español`
+- [Tipos básicos — TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/basic-types.html) `Sitio` - `Inglés`
 
-  Módulo universitario abierto con ejercicios sobre tipado de aplicaciones web y React. El código y algunos apartados se presentan en inglés.
+  Guía oficial y gratuita sobre tipos, inferencia y contratos de funciones.
 
 - [Aprende TypeScript desde cero — freeCodeCamp en Español](https://www.freecodecamp.org/espanol/news/aprende-typescript-curso-desde-cero) `Curso` - `Español`
 
   Curso gratuito con ejemplos de tipos, interfaces, clases y funciones.
 
-- [Tipos básicos — TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/basic-types.html) `Sitio` - `Inglés`
+- [Beginner’s TypeScript — Total TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) `Curso` - `Inglés`
 
-  Guía oficial y gratuita sobre tipos, inferencia y contratos de funciones.
+  Taller gratuito con ejercicios y soluciones sobre inferencia, composición de tipos y errores frecuentes.
 
 [Ver más material](material-adicional/typescript.md)
 
@@ -554,13 +554,13 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
   Tutoriales abiertos de componentes, estado y manejo de eventos.
 
-- [Comunicación con el servidor — Full Stack Open](https://fullstackopen.com/es/part2/) `Curso` - `Español`
-
-  Módulo gratuito con ejercicios sobre listas, formularios y estado al consultar una API. La traducción alterna algunos pasajes en inglés.
-
 - [React — The Odin Project](https://www.theodinproject.com/paths/full-stack-javascript/courses/react) `Curso` - `Inglés`
 
   Curso abierto con proyectos para practicar componentes, estado, formularios y navegación.
+
+- [Comunicación con el servidor — Full Stack Open](https://fullstackopen.com/es/part2/) `Curso` - `Español`
+
+  Módulo gratuito con ejercicios sobre listas, formularios y estado al consultar una API. La traducción alterna algunos pasajes en inglés.
 
 [Ver más material](material-adicional/react.md)
 
@@ -580,9 +580,9 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
   Curso público con una API en Python que permite practicar rutas, validación y persistencia.
 
-- [API asíncrona con FastAPI y pytest — TestDriven.io](https://testdriven.io/blog/fastapi-crud/) `Sitio` - `Inglés`
+- [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) `Repo` - `Inglés`
 
-  Proyecto guiado de CRUD, persistencia y pruebas HTTP. El artículo es abierto y usa versiones de bibliotecas de 2022. Contrasta sus ejemplos con el tutorial oficial de FastAPI.
+  Plantilla pública para estudiar una aplicación con FastAPI, React, PostgreSQL y pruebas.
 
 [Ver más material](material-adicional/servicios-web.md)
 
@@ -600,9 +600,9 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
   Guía pública sobre peticiones, respuestas, cabeceras y el papel de los intermediarios.
 
-- [Diseño de API RESTful — Azure Architecture Center](https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design) `Sitio` - `Español`
+- [Métodos HTTP — MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) `Sitio` - `Inglés`
 
-  Guía pública para recursos, métodos, códigos, paginación y evolución de contratos.
+  Referencia pública de métodos y semántica HTTP para clientes y servicios REST.
 
 [Ver más material](material-adicional/apis-rest.md)
 
@@ -636,9 +636,9 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
   Módulo público para escribir y depurar una prueba en un navegador local. No requiere contratar Azure.
 
-- [Pruebas de aplicaciones React — Full Stack Open](https://fullstackopen.com/es/part5/) `Curso` - `Español`
+- [Primeros pasos con pytest](https://docs.pytest.org/en/stable/getting-started.html) `Sitio` - `Inglés`
 
-  Lecciones y ejercicios abiertos sobre pruebas de componentes y de extremo a extremo. La traducción alterna algunos apartados en inglés.
+  Documentación oficial de instalación, casos de prueba y ejecución local.
 
 - [Pruebas de API — FastAPI](https://fastapi.tiangolo.com/tutorial/testing/) `Sitio` - `Inglés`
 
@@ -674,21 +674,43 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
 ## Cómo contribuir
 
-¿Conoces un recurso mejor que alguno de los tres de una sección? Propón el cambio. Copia esta plantilla en la sección que corresponda:
+Reutiliza la temática que corresponda. Conserva el título, el enlace, el tipo, el idioma y la atribución en Markdown. Este recurso de la sección Programación es un ejemplo real.
 
 ```markdown
-- [Nombre del recurso](https://enlace) `Etiqueta` - `Idioma`
+- [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
 
-  Una línea que diga qué es y por qué vale la pena. *Nombre de quién lo recomienda.*
+  El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 ```
 
-Las etiquetas pueden ser: `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio`
+Usa uno de los tipos `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio` o `Charla`. Una ficha con título `Charla:` también se identifica como charla del semillero y conserva su tipo de soporte original.
 
-Cada sección muestra hasta tres recursos iniciales. Los demás van en su archivo de `material-adicional/`. Usa el título de la temática para enlazar desde las rutas. Si una temática sirve a varias familias, reúne ahí sus referencias comunes.
+Registra el nivel, el acceso y la prioridad de la URL en [`assets/recursos.json`](assets/recursos.json). El registro de Python for Everybody es el siguiente.
+
+```json
+{
+  "https://py4e.com/": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial"}
+}
+```
+
+- **Nivel.** Usa `principiante` para fundamentos, `intermedio` cuando se requieren bases y `avanzado` para especialización o investigación.
+- **Acceso.** Usa `gratuito` si el material principal está disponible sin pagar, incluso si requiere una cuenta o cobra por un certificado opcional. Usa `parcial` si solo una parte educativa está abierta o el acceso depende de una prueba. Usa `pago` si el recurso principal del enlace requiere compra o suscripción. Comprueba los términos antes de etiquetar.
+- **Prioridad.** Usa `esencial` para el recorrido principal y `complementario` para práctica, refuerzo o profundización.
+
+Cuando una ruta cite la misma URL, la ficha se reutiliza automáticamente. Si el mismo recurso ya está registrado con una variante de URL, añade esa variante como clave y usa la URL de la ficha como valor. El alias apunta directamente a una ficha y conserva el enlace original del Markdown.
+
+### Crear una temática
+
+Si ninguna temática existente cubre la necesidad, añade un título `##` en el bloque de la familia pertinente y su enlace en la tabla de contenidos. Para una temática compartida por varias familias, reúne las referencias en una sola sección.
+
+Ordena por nivel y prioridad. Coloca los tres primeros recursos en el README y los demás en un archivo de `material-adicional/` enlazado con `[Ver más material](material-adicional/nombre.md)`. Mantén los identificadores de las temáticas que ya existen. Consulta la [guía de rutas y especializaciones](roadmaps/README.md#cómo-agregar-rutas-y-categorías-al-árbol).
 
 Comprueba el acceso y el idioma real del recurso antes de incorporarlo. Prioriza material abierto, fuentes oficiales y ejercicios. Conserva las charlas del semillero y las atribuciones de quienes recomiendan los recursos.
 
-La web se arma sola desde este README. Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción.
+### Validar y previsualizar
+
+Desde la raíz, ejecuta `python scripts/verificar_rutas.py` y `python scripts/verificar_recursos.py`. Para probar el sitio, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`. El workflow comprueba ambas validaciones antes de generar la versión HTML para Pages. Para probarla en local, copia `index.html` y ejecuta `python scripts/estatico.py ruta/a/la/copia/index.html README.md`.
+
+Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción. `python scripts/imagenes.py` comprueba portadas y actualiza la caché de miniaturas.
 
 Luego abre un **Pull Request**.
 

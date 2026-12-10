@@ -1,5 +1,6 @@
 /* Paleta del sitio de Aperture, en versión tranquila. */
 :root {
+  color-scheme: dark light;
   --fondo: #050a0e;
   --panel: #08121a;
   --panel-2: #0b1822;
@@ -9,6 +10,7 @@
   --tenue: #7fa3ab;
   --cian: #29c5d6;
   --acento: var(--cian);
+  --barra-fondo: rgba(5,10,14,0.88);
 }
 
 * { box-sizing: border-box; }
@@ -74,7 +76,7 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 /* Barra de búsqueda y filtros */
 .barra {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(5,10,14,0.88); backdrop-filter: blur(8px);
+  background: var(--barra-fondo); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--linea-suave);
 }
 .barra-interior { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding-top: 12px; padding-bottom: 12px; }
@@ -85,15 +87,19 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   padding: 9px 12px; font: inherit; font-size: 13px; outline: none;
 }
 #busca:focus { border-color: var(--cian); box-shadow: 0 0 0 3px rgba(41,197,214,0.15); }
-.filtros { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
-.filtros button {
-  font: inherit; font-size: 12px; cursor: pointer;
-  background: transparent; color: var(--tenue);
-  border: 1px solid var(--linea-suave); border-radius: 999px; padding: 4px 11px;
-  transition: color .15s, border-color .15s, background .15s;
+.filtros-recursos { display: flex; align-items: end; flex-wrap: wrap; gap: 6px 12px; min-width: 0; }
+.opciones-filtros { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.opciones-filtros label { display: grid; gap: 2px; font-size: 11px; color: var(--tenue); }
+.opciones-filtros select, .acciones-filtros button {
+  min-height: 31px; border: 1px solid var(--linea); border-radius: 4px; padding: 4px 7px;
+  background: var(--panel); color: var(--texto); font: inherit; font-size: 12px;
 }
-.filtros button:hover { color: var(--texto); border-color: var(--linea); }
-.filtros button[aria-pressed="true"] { color: var(--fondo); background: var(--c, var(--cian)); border-color: var(--c, var(--cian)); }
+.opciones-filtros select:not(:disabled), .acciones-filtros button:not(:disabled) { cursor: pointer; }
+.opciones-filtros select:focus-visible, .acciones-filtros button:focus-visible {
+  outline: 2px solid var(--cian); outline-offset: 2px;
+}
+.acciones-filtros { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--tenue); }
+.acciones-filtros button:disabled { opacity: .6; }
 
 /* Cuerpo */
 .cuerpo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 40px; padding-top: 34px; padding-bottom: 60px; }
@@ -178,10 +184,14 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); color: var(--c);
 }
 .etiqueta.idioma { --c: #7fa3ab; }
+.etiqueta-charla { font-weight: 700; background: color-mix(in srgb, var(--cian) 13%, transparent); }
+.tarjeta.tarjeta-charla, .recurso.tarjeta-charla { border-inline-start: 3px solid var(--cian); }
+.atributos-recurso { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 8px; margin: 0; color: var(--tenue); font-size: 11px; }
+.atributos-recurso span + span::before { content: '·'; margin-inline-end: 8px; }
 .tarjeta h3 { margin: 0; font-size: 14.5px; line-height: 1.4; font-weight: 700; }
 .tarjeta h3 a { color: var(--texto); text-decoration: none; }
 .tarjeta h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.tarjeta:hover h3 a { color: #fff; }
+.tarjeta:hover h3 a { color: var(--texto); text-decoration: underline; }
 .desc { margin: 0; font-size: 12.5px; color: var(--tenue); }
 .desc a { position: relative; z-index: 2; }
 .desc strong { color: var(--texto); font-weight: 600; }
@@ -224,31 +234,31 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   .indice a { flex: none; border: 1px solid var(--linea-suave); border-radius: 999px; padding: 4px 12px; font-size: 12px; }
   .indice a:last-child { margin-right: 40px; }
   .indice .n { display: none; }
-  html { scroll-padding-top: 140px; }
+  html { scroll-padding-top: 180px; }
 
-  /* La barra fija ocupa poco: el buscador y UNA fila de filtros que se desplaza de lado. */
-  .barra-interior { gap: 12px; padding-top: 14px; padding-bottom: 18px; }
+  .barra-interior { gap: 6px; padding-top: 9px; padding-bottom: 9px; }
   #busca { flex-basis: 100%; font-size: 16px; padding: 8px 12px; } /* 16px evita el zoom de iOS */
-  .fila-filtros {
-    display: flex; align-items: center; gap: 6px; width: 100%;
-    overflow-x: auto; scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-            mask-image: linear-gradient(90deg, #000 85%, transparent);
-  }
-  .fila-filtros .filtros { flex: none; flex-wrap: nowrap; max-width: none; }
-  .fila-filtros .filtros + .filtros { padding-left: 10px; margin-left: 4px; border-left: 1px solid var(--linea); }
-  .fila-filtros .filtros:last-child { padding-right: 40px; }
-  .fila-filtros::-webkit-scrollbar, .indice::-webkit-scrollbar { display: none; }
-  .filtros button { flex: none; padding: 4px 11px; font-size: 12px; }
-}
-@media (min-width: 861px) {
-  .fila-filtros { display: flex; align-items: center; flex: none; }
-  .fila-filtros .filtros { flex-wrap: nowrap; }
-  .fila-filtros .filtros + .filtros { margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--linea); }
+  .barra .filtros-recursos { width: 100%; }
+  .barra .opciones-filtros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .barra .opciones-filtros select { width: 100%; min-width: 0; }
+  .indice::-webkit-scrollbar { display: none; }
 }
 /* Si no cabe todo en una línea, el buscador va arriba y los filtros debajo. */
-@media (min-width: 861px) and (max-width: 1180px) {
+@media (min-width: 861px) and (max-width: 1230px) {
   #busca { flex-basis: 100%; }
+  .indice { top: 118px; }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --fondo: #f2f8fa; --panel: #fff; --panel-2: #e3f0f4;
+    --linea: #a6c1ca; --linea-suave: #cadfe6; --texto: #16343d; --tenue: #405f68;
+    --cian: #086779; --barra-fondo: rgb(242 248 250 / 94%);
+  }
+  .etiqueta { color: color-mix(in srgb, var(--c), var(--texto) 64%); }
+  .seccion h2, .recomienda b, .ver-mas { color: color-mix(in srgb, var(--acento), var(--texto) 68%); }
+  .pie { background: var(--panel-2); }
+  .tarjeta { box-shadow: 3px 3px 0 rgb(31 80 94 / 10%); }
 }
 
 @media (max-width: 520px) {

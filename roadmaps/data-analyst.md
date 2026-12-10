@@ -88,6 +88,8 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   crecimiento, variaciones porcentuales, conversión y retención
 - Análisis temporal
   tendencias, estacionalidad y comparaciones entre periodos
+- Segmentación y cohortes `clave` `#visualización-de-datos`
+  compara conversión o retención por cohorte y revisa que los grupos tengan denominadores comparables
 
 ## Business Intelligence
 
@@ -102,8 +104,8 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - [Uso de DAX en los modelos semánticos de Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/dax-power-bi/) `Curso` - `Español`
 - Dashboards `clave`
   indicadores, filtros, navegación y reportes que respondan preguntas
-- Publicación y seguridad
-  actualización de datos, permisos y acceso por filas
+- Publicación y seguridad `clave`
+  programar actualizaciones, probar acceso por filas y revisar qué datos sensibles pueden publicarse
 - Tableau `alternativa`
   otra herramienta para crear dashboards
   - [Tableau Public](https://public.tableau.com/) `Sitio` - `Inglés`
@@ -121,13 +123,13 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 ## Proyecto
 
 - Análisis de ventas `clave` `#conjuntos-de-datos`
-  limpiar en Excel o Python, consultar con SQL y construir un dashboard de ventas, margen y crecimiento
+  Inicial. Limpia ventas, concilia totales con SQL y publica un dashboard de margen y crecimiento con un diccionario de indicadores.
 - Análisis de datos abiertos de Colombia `clave` `#conjuntos-de-datos`
-  plantear una pregunta sobre empleo, educación o salud, hacer un EDA y publicar un informe reproducible con limitaciones
+  Integrador. Formula una pregunta, contrasta dos fuentes públicas y entrega un análisis reproducible con visualizaciones, incertidumbre y recomendaciones.
 
 ## A postularse
 
-- Entrevistas `clave`
+- Entrevistas `opcional`
   SQL en vivo, Excel, estadística, interpretación de gráficas y casos de negocio
   - [DataLemur (preguntas de SQL y estadística)](https://datalemur.com/) `Sitio` - `Inglés`
 - Portafolio `clave`

@@ -13,6 +13,7 @@
   --lila-suave: #2f3956;
   --verde: #4ad1a6;
   --oscuro: #0c1f2a;
+  --nodo-fondo: #f4f8fa;
 }
 
 .sin-scroll, html:has(body.sin-scroll) { overflow: hidden; } /* en iOS el body solo no basta */
@@ -202,7 +203,7 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .nodo-etapa {
   grid-area: nodo; position: relative; z-index: 1; text-align: center;
   padding: 12px 14px; border-radius: 10px;
-  background: var(--tinta); color: var(--oscuro);
+  background: var(--nodo-fondo); color: var(--oscuro);
 }
 .nodo-etapa .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: #4d6b78; }
 .nodo-etapa h3 { margin: 2px 0 0; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.3; }
@@ -385,6 +386,9 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .recurso-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .recurso-titulo { font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.35; }
 .recurso .etiquetas { display: flex; flex-wrap: wrap; gap: 5px; }
+.filtros-del-tema { margin-top: 14px; }
+.filtros-del-tema summary { color: var(--gris); cursor: pointer; font-size: 12px; }
+.filtros-del-tema .filtros-recursos { margin-top: 6px; }
 .sin-recursos { font-size: 12.5px; margin-top: 14px; }
 
 /* ---------- Celular: la línea va a la izquierda ---------- */
@@ -523,6 +527,19 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   color: var(--acento); border: 1.5px solid color-mix(in srgb, var(--acento) 50%, transparent);
 }
 .test-cargo:hover .ver { background: var(--acento); color: var(--oscuro); }
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --lienzo: #f9fcfd; --lienzo-borde: #a6c1ca; --tinta: #16343d; --caja: #e3f0f4;
+    --gris: #405f68; --gris-linea: #74939e; --lila: #593f90; --lila-suave: #ebe2f8;
+    --verde: #168567; --nodo-fondo: #dbeaf0;
+  }
+  .nodos-rutas summary { color: color-mix(in srgb, var(--familia, var(--cian)), var(--tinta) 68%); }
+  .tarjeta-ruta .nombre-ruta, .roadmap-cabeza h2, .cajon-panel h2, .ir-material,
+  .test-info h3, .test-cargo .ver { color: color-mix(in srgb, var(--acento), var(--tinta) 68%); }
+  .abrir-test { color: #fff; }
+  .ruta { --linea: #74939e; }
+}
 
 @media (max-width: 760px) {
   .abrir-test { margin-left: 0; }

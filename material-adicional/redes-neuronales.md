@@ -1,12 +1,12 @@
 # Redes neuronales — Material adicional
 
+- [Charla: Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
+
+  Charla del semillero con un playground; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
+
 - [Aprendizaje profundo — IIMAS, UNAM](https://turing.iimas.unam.mx/~ricardoml/course/iap/) `Curso` - `Español`
 
   Intermedio. Ricardo Marcelín ofrece el temario y materiales de un curso universitario de redes profundas.
-
-- [3Blue1Brown — Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) `Video` - `Inglés`
-
-  las animaciones de Grant Sanderson que hacen visible qué hace una red: capas, descenso del gradiente y backpropagation
 
 - [Deep Learning Specialization — Andrew Ng](https://www.coursera.org/specializations/deep-learning) `Curso` - `Inglés`
 

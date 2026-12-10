@@ -1,5 +1,5 @@
 # Más material de servicios web
 
-- [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) `Repo` - `Inglés`
+- [API asíncrona con FastAPI y pytest — TestDriven.io](https://testdriven.io/blog/fastapi-crud/) `Sitio` - `Inglés`
 
-  Plantilla pública para estudiar una aplicación con FastAPI, React, PostgreSQL y pruebas.
+  Proyecto guiado de CRUD, persistencia y pruebas HTTP. El artículo es abierto y usa versiones de bibliotecas de 2022. Contrasta sus ejemplos con el tutorial oficial de FastAPI.

@@ -79,7 +79,7 @@ function leerRoadmap(md, id) {
 
     if (tema && /^\s{2,}/.test(linea)) {
       const mr = linea.match(RE_RECURSO);
-      if (mr) tema.recursos.push({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) });
+      if (mr) tema.recursos.push(Comun.clasificar({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) }));
       else tema.desc.push(t);
       continue;
     }
@@ -441,28 +441,64 @@ function botonTema(rm, t) {
 
 function filaRecurso(r) {
   const a = document.createElement('a');
-  a.className = 'recurso';
+  a.className = Comun.esCharla(r) ? 'recurso tarjeta-charla' : 'recurso';
   a.href = r.url;
   a.target = '_blank';
   a.rel = 'noopener';
   a.appendChild(miniatura(r));
   const info = document.createElement('div');
   info.className = 'recurso-info';
+  const atributos = Comun.atributos(r);
   info.innerHTML =
     `<span class="recurso-titulo">${escapar(r.titulo)}</span>` +
-    `<span class="etiquetas">${etiquetas(r)}</span>`;
+    `<span class="etiquetas">${etiquetas(r)}</span>` +
+    (atributos ? `<span class="atributos-recurso">${atributos}</span>` : '');
   a.appendChild(info);
   return a;
 }
 
-function bloqueRecursos(cont, titulo, recursos) {
+function bloqueRecursos(cont, titulo, recursos, limite = Infinity) {
+  const bloque = cont.appendChild(document.createElement('section'));
   const h = document.createElement('h3');
   h.textContent = titulo;
-  cont.appendChild(h);
+  bloque.appendChild(h);
   const lista = document.createElement('div');
   lista.className = 'recursos';
-  recursos.forEach((r) => lista.appendChild(filaRecurso(r)));
-  cont.appendChild(lista);
+  const filas = Comun.ordenarRecursos(recursos).map((r) => [r, lista.appendChild(filaRecurso(r))]);
+  bloque.appendChild(lista);
+  return { bloque, filas, limite };
+}
+
+function filtrarRecursosTema(cont, bloques) {
+  const recursos = bloques.flatMap(({ filas }) => filas.map(([r]) => r));
+  if (!recursos.length) return;
+  const panel = document.createElement('details');
+  panel.className = 'filtros-del-tema';
+  const titulo = panel.appendChild(document.createElement('summary'));
+  const opciones = panel.appendChild(document.createElement('div'));
+  opciones.className = 'filtros-recursos';
+  cont.insertBefore(panel, bloques[0].bloque);
+  const filtros = Comun.controlesRecursos(opciones, recursos, actualizar);
+
+  function actualizar() {
+    const activo = filtros.activo();
+    let coincidencias = 0;
+    let visibles = 0;
+    for (const { bloque, filas, limite } of bloques) {
+      let n = 0;
+      filas.forEach(([r, fila], i) => {
+        const coincide = filtros.coincide(r);
+        fila.hidden = !coincide || (!activo && i >= limite);
+        coincidencias += Number(coincide);
+        n += Number(!fila.hidden);
+      });
+      bloque.hidden = !n;
+      visibles += n;
+    }
+    filtros.mostrar(coincidencias, false, visibles);
+    titulo.textContent = `Filtrar recursos (${visibles})`;
+  }
+  actualizar();
 }
 
 function abrirTema(t) {
@@ -486,14 +522,15 @@ function abrirTema(t) {
     cont.appendChild(marcar);
   }
 
-  if (t.recursos.length) bloqueRecursos(cont, 'Para este tema', t.recursos);
+  const bloques = [];
+  if (t.recursos.length) bloques.push(bloqueRecursos(cont, 'Para este tema', t.recursos));
 
   // El material de la web para este tema, aquí mismo.
   const seccion = t.seccion && window.MATERIAL?.secciones.find((s) => `#${s.id}` === t.seccion);
   if (seccion) {
-    const vistos = new Set(t.recursos.map((r) => r.url));
-    const todos = [...seccion.items, ...seccion.extra].filter((r) => !vistos.has(r.url));
-    if (todos.length) bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos.slice(0, 4));
+    const vistos = new Set(t.recursos.map((r) => Comun.claveRecurso(r.url)));
+    const todos = [...seccion.items, ...seccion.extra].filter((r) => !vistos.has(Comun.claveRecurso(r.url)));
+    if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;
@@ -501,6 +538,7 @@ function abrirTema(t) {
       `<span class="cuenta">${seccion.items.length + seccion.extra.length} recursos</span>`;
     cont.appendChild(a);
   }
+  filtrarRecursosTema(cont, bloques);
 
   if (!t.recursos.length && !seccion) {
     const p = document.createElement('p');
@@ -825,7 +863,8 @@ function abrirTest() {
 
 async function iniciar() {
   try {
-    const jerarquia = JSON.parse(await texto('roadmaps/jerarquia.json'));
+    const [indice] = await Promise.all([texto('roadmaps/jerarquia.json'), Comun.clasificacion]);
+    const jerarquia = JSON.parse(indice);
     const leidos = await Promise.all(idsDeRutas(jerarquia).map(async (id) => {
       try { return leerRoadmap(await texto(`roadmaps/${id}.md`), id); } catch (e) { console.error(e); return null; }
     }));
@@ -856,7 +895,7 @@ document.addEventListener('keydown', (e) => {
   // El panel es modal: el tabulador da la vuelta dentro de él en vez de irse a la página de atrás.
   if (e.key !== 'Tab') return;
   const panel = cajon.querySelector('.cajon-panel');
-  const focos = [...panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+  const focos = [...panel.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')]
     .filter((el) => el.offsetParent !== null);
   if (!focos.length) return;
   const primero = focos[0], ultimo = focos[focos.length - 1];

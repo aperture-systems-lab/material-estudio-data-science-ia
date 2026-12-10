@@ -1,5 +1,5 @@
 # TypeScript — Material adicional
 
-- [Beginner’s TypeScript — Total TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) `Curso` - `Inglés`
+- [TypeScript — Full Stack Open, Universidad de Helsinki](https://fullstackopen.com/es/part9/) `Curso` - `Español`
 
-  Taller gratuito con ejercicios y soluciones sobre inferencia, composición de tipos y errores frecuentes.
+  Módulo universitario abierto con ejercicios sobre tipado de aplicaciones web y React. El código y algunos apartados se presentan en inglés.
