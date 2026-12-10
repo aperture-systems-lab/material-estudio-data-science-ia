@@ -38,7 +38,10 @@ const Comun = (() => {
   const etiquetas = (r) =>
     (esCharla(r) ? '<span class="etiqueta etiqueta-charla" style="--c:var(--cian)">Charla</span>' : '') +
     (r.tipo && r.tipo !== 'Charla' ? `<span class="etiqueta" style="--c:${TIPOS[r.tipo]}">${escapar(r.tipo)}</span>` : '') +
+    (r.procedencia === 'semillero' ? '<span class="etiqueta etiqueta-semillero">Semillero</span>' : '') +
     r.idiomas.map((i) => `<span class="etiqueta idioma">${escapar(i)}</span>`).join('');
+
+  const serieRecurso = (r) => r.serie ? [r.serie, `Clase ${r.sesion}`, r.duracion].filter(Boolean).join(' · ') : '';
 
   const nombreAtributo = (clave, valor) => ATRIBUTOS[clave]?.[valor] || valor;
   const atributos = (r) => Object.keys(ATRIBUTOS).flatMap((clave) => {
@@ -142,5 +145,5 @@ const Comun = (() => {
   }
 
   return { REPO, TIPOS, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenes, imagenDe, foto,
-    atributos, esCharla, clasificacion, clasificar, claveRecurso, ordenarRecursos, controlesRecursos };
+    atributos, esCharla, serieRecurso, clasificacion, clasificar, claveRecurso, ordenarRecursos, controlesRecursos };
 })();

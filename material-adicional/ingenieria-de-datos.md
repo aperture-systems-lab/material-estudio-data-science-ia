@@ -16,6 +16,14 @@
 
   Documentación sobre tareas, dependencias y supervisión de flujos de datos. Los trabajos en un servicio administrado pueden generar cargos.
 
+- [How we structure our dbt projects — dbt Labs](https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview) `Sitio` - `Inglés`
+
+  Guía oficial y gratuita sobre cómo repartir responsabilidades entre staging, modelos intermedios y marts, con ejemplos de carpetas y modelos.
+
+- [REST API source — dlt](https://dlthub.com/docs/dlt-ecosystem/verified-sources/rest_api/basic) `Sitio` - `Inglés`
+
+  Documentación abierta con ejemplos en Python de ingesta desde APIs, paginación, reintentos y cursores para retomar cargas incrementales.
+
 - [Técnicas de modelado dimensional — Kimball Group](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) `Sitio` - `Inglés`
 
   Referencia abierta para diseñar hechos, dimensiones y esquemas estrella.

@@ -34,6 +34,9 @@ jobs:
       - name: Verificar la clasificación de los recursos
         run: python scripts/verificar_recursos.py
 
+      - name: Verificar el test vocacional
+        run: node scripts/verificar_test_vocacional.mjs
+
       - name: Buscar imágenes de portada
         run: python scripts/imagenes.py
 

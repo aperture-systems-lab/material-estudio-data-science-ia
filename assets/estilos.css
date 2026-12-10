@@ -185,6 +185,8 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 }
 .etiqueta.idioma { --c: #7fa3ab; }
 .etiqueta-charla { font-weight: 700; background: color-mix(in srgb, var(--cian) 13%, transparent); }
+.etiqueta-semillero { --c: var(--cian); }
+.serie-recurso { margin: 0; color: var(--tenue); font-size: 11px; }
 .tarjeta.tarjeta-charla, .recurso.tarjeta-charla { border-inline-start: 3px solid var(--cian); }
 .atributos-recurso { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 8px; margin: 0; color: var(--tenue); font-size: 11px; }
 .atributos-recurso span + span::before { content: '·'; margin-inline-end: 8px; }

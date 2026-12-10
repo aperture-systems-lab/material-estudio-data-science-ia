@@ -73,6 +73,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - [CS229 Cheatsheets — Shervine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
 - Gradient boosting `clave`
   XGBoost y LightGBM
+  - ref: https://cienciadedatos.net/machine-learning-python
 - Modelos de referencia `clave` `#aprendizaje-automático`
   establece una regla simple y compárala con árboles y modelos lineales antes de optimizar
 
@@ -84,6 +85,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   ajusta métricas, umbrales y calibración a los costos y al desbalance del problema
 - Validación y ajuste `clave` `#evaluación-y-despliegue-de-modelos`
   ajusta hiperparámetros dentro de la validación y reserva una prueba independiente
+  - ref: https://youtu.be/t3W9MQxB3Wc
 - Interpretabilidad `#evaluación-y-despliegue-de-modelos`
   explicar el modelo con SHAP
   - [Interpretable Machine Learning — Christoph Molnar](https://christophm.github.io/interpretable-ml-book/) `Libro` - `Inglés`

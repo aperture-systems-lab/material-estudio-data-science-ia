@@ -60,7 +60,7 @@ function leerItems(lineas) {
     it.recomienda = r ? r[1].trim() : '';
     if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
     it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad].join(' '));
+    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad, it.procedencia, Comun.serieRecurso(it)].join(' '));
   }
   return { items, notas, mas };
 }
@@ -146,10 +146,12 @@ function tarjeta(it) {
   art.appendChild(foto(it));
   const tags = etiquetas(it);
   const atributos = Comun.atributos(it);
+  const serie = Comun.serieRecurso(it);
   art.insertAdjacentHTML('beforeend', '<div class="texto">' +
     (tags ? `<div class="etiquetas">${tags}</div>` : '') +
     `<h3><a href="${escapar(it.url)}" target="_blank" rel="noopener">${enLinea(it.titulo)}</a></h3>` +
     (atributos ? `<p class="atributos-recurso">${atributos}</p>` : '') +
+    (serie ? `<p class="serie-recurso">${escapar(serie)}</p>` : '') +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
     (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
     '</div>');
@@ -290,7 +292,7 @@ async function iniciar() {
     busca.addEventListener('input', () => { consulta = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
-    window.MATERIAL = { secciones: SECCIONES };
+    window.MATERIAL = { secciones: SECCIONES, porUrl: new Map(todos.map((it) => [Comun.claveRecurso(it.url), it])) };
     document.dispatchEvent(new Event('material:listo'));
 
     // Un hash mal formado no debe tumbar la página entera (iría al catch de abajo).

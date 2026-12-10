@@ -21,6 +21,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   matrices, tensores y transformaciones
 - Cálculo y optimización `clave`
   gradientes, regla de la cadena y descenso de gradiente
+  - ref: https://mml-book.github.io/
 - Aprendizaje automático `clave` `#aprendizaje-automático`
   funciones de pérdida, generalización y sobreajuste
   - [CS231n — apuntes de Stanford](https://cs231n.github.io/) `Sitio` - `Inglés`
@@ -33,6 +34,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - [OpenCV Course — freeCodeCamp](https://www.youtube.com/watch?v=oXlwWbU8l2o) `Video` - `Inglés`
 - Representación de imágenes `clave`
   píxeles, canales RGB, HSV y escala de grises
+  - ref: https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html
 - Filtros y transformaciones `clave` `#visión-por-computador`
   convoluciones, bordes, interpolación y cambios geométricos
 - Visión clásica
@@ -44,6 +46,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 - PyTorch `clave` `#redes-neuronales`
   tensores, autograd, DataLoader y bucles de entrenamiento
   - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
+  - ref: https://github.com/eslopezag/estud-ia-labs
 - CNN y ResNet `clave`
   convoluciones, pooling y conexiones residuales
   - [Stanford CS231n: Deep Learning for Computer Vision](https://cs231n.stanford.edu/schedule.html) `Curso` - `Inglés`
@@ -84,6 +87,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - [Ultralytics — Guías de evaluación de modelos](https://docs.ultralytics.com/guides) `Sitio` - `Inglés`
 - Análisis de errores `clave`
   revisar falsos positivos, falsos negativos y desempeño por iluminación, cámara y clase; fijar umbrales con validación
+  - ref: https://docs.voxel51.com/tutorials/evaluate_detections.html
 
 ## Video y seguimiento
 

@@ -10,7 +10,7 @@
 
 ---
 
-Material elegido por el semillero para aprender ciencia de datos e IA: una selección inicial por tema y práctica adicional en «Ver más».
+Material elegido por el semillero para aprender datos, IA, ingeniería de software y finanzas cuantitativas. Cada temática ofrece una selección inicial y práctica adicional en «Ver más».
 
 ---
 
@@ -63,6 +63,17 @@ Material elegido por el semillero para aprender ciencia de datos e IA: una selec
 - [Autenticación y seguridad](#autenticación-y-seguridad)
 - [Pruebas de software](#pruebas-de-software)
 - [Entrega de software](#entrega-de-software)
+
+**Quantitative Finance**
+
+- [Matemáticas financieras y procesos estocásticos](#matemáticas-financieras-y-procesos-estocásticos)
+- [Econometría y series temporales](#econometría-y-series-temporales)
+- [Derivados financieros](#derivados-financieros)
+- [Microestructura de mercados](#microestructura-de-mercados)
+- [Finanzas cuantitativas y backtesting](#finanzas-cuantitativas-y-backtesting)
+- [Riesgo financiero](#riesgo-financiero)
+- [Portafolios y optimización](#portafolios-y-optimización)
+- [C++ y sistemas de alto rendimiento](#c-y-sistemas-de-alto-rendimiento)
 
 - [Cómo contribuir](#cómo-contribuir)
 
@@ -672,6 +683,168 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
 ---
 
+## Matemáticas financieras y procesos estocásticos
+
+- [Cálculo de ahorro e intereses — Finanzas para Todos](https://www.finanzasparatodos.es/programa-educacion-financiera/actividades/calculo_ahorro_intereses.pdf) `Sitio` - `Español`
+
+  Actividad abierta para practicar interés simple y compuesto y comparar capitales en fechas distintas.
+
+- [Introduction to Numerical Analysis — MIT OpenCourseWare](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/) `Curso` - `Inglés`
+
+  Curso abierto sobre aproximación, solución numérica y análisis de error. Incluye materiales y problemas.
+
+- [Procesos Estocásticos II — Instituto de Matemáticas, UNAM](https://www.matem.unam.mx/~geronimo/20201.html) `Curso` - `Español`
+
+  Material universitario de Gerónimo Uribe Bravo con ejercicios sobre martingalas, movimiento browniano y procesos de Lévy.
+
+[Ver más material](material-adicional/matematicas-financieras-y-procesos-estocasticos.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Econometría y series temporales
+
+- [Series temporales para Econometría Aplicada — UCM](https://mbujosab.github.io/Econometria-Aplicada/) `Curso` - `Español`
+
+  Lecciones abiertas con ejemplos de estacionariedad, ARIMA, diagnóstico y cointegración. Las prácticas originales usan Gretl.
+
+- [Forecasting: Principles and Practice, the Pythonic Way — Hyndman y colaboradores](https://otexts.com/fpppy/) `Libro` - `Inglés`
+
+  Libro abierto con ejemplos en Python sobre exploración, modelos de referencia, predicción y evaluación temporal.
+
+- [Econometría de series temporales — Jesús Gonzalo, UC3M](https://economia.uc3m.es/jgonzalo/teaching/TecnicasEconometricas.html) `Curso` - `Español`
+
+  Material de clase sobre series temporales. Incluye modelos dinámicos y lecturas complementarias en inglés.
+
+[Ver más material](material-adicional/econometria-y-series-temporales.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Derivados financieros
+
+- [Opciones y futuros — CNMV](https://internet.cnmv.es/DocPortal/Publicaciones/Guias/G02_OOFF.pdf) `Libro` - `Español`
+
+  Guía pública sobre contratos, coberturas, garantías y riesgos de futuros y opciones.
+
+- [Introducción a los contratos de futuros — CME Group](https://www.cmegroup.com/content/cmegroup/es/education/courses/introduction-to-futures.html) `Curso` - `Español`
+
+  Lecciones introductorias sobre especificaciones, liquidación y funcionamiento de los mercados de futuros.
+
+- [Options Basics — Options Industry Council](https://www.optionseducation.org/optionsoverview/options-basics) `Sitio` - `Inglés`
+
+  Lección pública sobre opciones de compra y venta, primas, vencimientos y riesgos básicos de los contratos.
+
+[Ver más material](material-adicional/derivados-financieros.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Microestructura de mercados
+
+- [Las órdenes de valores — CNMV](https://cnmv.es/TutorialesInversores/OrdenesValores/01_CNMV_accesible/050003.htm) `Sitio` - `Español`
+
+  Lección pública que distingue órdenes de mercado, limitadas y por lo mejor, con sus condiciones de ejecución.
+
+- [Modelo de mercado de BME MTF Equity — BME](https://www.bolsasymercados.es/dam/descargas/mtf-equity/modelo-mercado-bme-mtf-equity-es.pdf) `Sitio` - `Español`
+
+  Documento técnico sobre órdenes, subastas, prioridades y reglas del segmento descrito.
+
+- [FX Execution Algorithms and Market Functioning — BIS](https://www.bis.org/publications/fx-execution-algorithms-and-market-functioning) `Sitio` - `Inglés`
+
+  Informe público del Comité de Mercados sobre ejecución electrónica, fragmentación y efectos sobre la liquidez.
+
+[Ver más material](material-adicional/microestructura-de-mercados.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Finanzas cuantitativas y backtesting
+
+- [Pronóstico y backtesting con Skforecast — Joaquín Amat Rodrigo y Javier Escobar Ortiz](https://dev.cienciadedatos.net/documentos/py27-forecasting-series-temporales-python-scikitlearn) `Sitio` - `Español`
+
+  Tutorial abierto en Python sobre rezagos, validación cronológica y evaluación de pronósticos. Sirve de base metodológica para pruebas financieras.
+
+- [Manual de Backtesting.py — proyecto Backtesting.py](https://kernc.github.io/backtesting.py/doc/backtesting/) `Sitio` - `Inglés`
+
+  Documentación abierta para ejecutar pruebas históricas locales con parámetros explícitos de comisiones y ejecución.
+
+- [Clase 3: Seminario Finanzas — Asset pricing y estrategias factoriales](https://youtu.be/-1iFNJwT7z0) `Charla` - `Español`
+
+  Introducción a la valoración de activos financieros y a las estrategias de inversión basadas en factores, según el temario del semillero. 1:28:01. Exposición de Julian Alexander Muñoz Lozada. Publicación del canal aperture.systems.
+
+[Ver más material](material-adicional/finanzas-cuantitativas-y-backtesting.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Riesgo financiero
+
+- [Pruebas de resistencia — Banco de España](https://www.bde.es/wbe/es/areas-actuacion/supervision-entidades-financieras/funcion-supervisora-banco-espana/modelo-supervision-espana/pruebas-de-resistencia/) `Sitio` - `Español`
+
+  Explicación pública sobre escenarios adversos y el papel supervisor de las pruebas de resistencia bancaria.
+
+- [General Credit Risk Management — Comité de Basilea](https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/cri/10) `Sitio` - `Inglés`
+
+  Principios de supervisión sobre medición, monitoreo y controles del riesgo de crédito bancario.
+
+- [Minimum Capital Requirements for Market Risk — Comité de Basilea](https://www.bis.org/publications/201901-standards-minimum-capital-requirements-market-risk) `Sitio` - `Inglés`
+
+  Estándar técnico de referencia sobre riesgo de mercado, modelos internos y pérdida esperada en cola. La aplicación depende de la jurisdicción.
+
+[Ver más material](material-adicional/riesgo-financiero.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## Portafolios y optimización
+
+Seminario de Finanzas en orden de sesión · [Clase 2](https://youtu.be/nRyf6z6qyVU) · [Clase 3](https://youtu.be/-1iFNJwT7z0) · [Clase 4](https://youtu.be/t3W9MQxB3Wc).
+
+- [Los fondos de inversión — CNMV](https://www.cnmv.es/DocPortal/Publicaciones/Guias/Los_fondos_de_inversion.pdf) `Libro` - `Español`
+
+  Guía pública para interpretar composición, diversificación, costos y riesgos de un fondo.
+
+- [Optimización de carteras: el modelo de Markowitz — Universidade da Coruña](https://oikonomicon.udc.es/html/optimizacion-de-carteras-el-modelo-de-markowitz.html) `Sitio` - `Español`
+
+  Capítulo abierto con formulación de media-varianza, restricciones y frontera eficiente.
+
+- [Mean-Variance Optimization — PyPortfolioOpt](https://pyportfolioopt.readthedocs.io/en/stable/MeanVariance.html) `Sitio` - `Inglés`
+
+  Referencia abierta con código Python para construir carteras bajo restricciones de peso y objetivos de riesgo.
+
+[Ver más material](material-adicional/portafolios-y-optimizacion.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
+## C++ y sistemas de alto rendimiento
+
+- [Learn C++ — LearnCpp.com](https://www.learncpp.com/) `Curso` - `Inglés`
+
+  Curso web abierto con ejercicios sobre tipos, memoria, objetos, contenedores y C++ moderno.
+
+- [Referencia del lenguaje C++ — Microsoft Learn](https://learn.microsoft.com/es-es/cpp/cpp/cpp-language-reference?view=msvc-170) `Sitio` - `Español`
+
+  Referencia pública en español sobre tipos, clases y plantillas. Distingue las extensiones específicas de MSVC.
+
+- [Guía de referencia de Debian — Proyecto Debian](https://www.debian.org/doc/manuals/debian-reference/index.es.html) `Libro` - `Español`
+
+  Manual comunitario en español para practicar procesos, archivos, administración y redes en GNU/Linux.
+
+[Ver más material](material-adicional/cpp-y-sistemas-de-alto-rendimiento.md)
+
+<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+
+---
+
 ## Cómo contribuir
 
 Reutiliza la temática que corresponda. Conserva el título, el enlace, el tipo, el idioma y la atribución en Markdown. Este recurso de la sección Programación es un ejemplo real.
@@ -682,7 +855,7 @@ Reutiliza la temática que corresponda. Conserva el título, el enlace, el tipo,
   El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 ```
 
-Usa uno de los tipos `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio` o `Charla`. Una ficha con título `Charla:` también se identifica como charla del semillero y conserva su tipo de soporte original.
+Usa uno de los tipos `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio` o `Charla`. El prefijo `Charla:` identifica las grabaciones existentes y respeta su tipo de soporte original. La procedencia del semillero se registra por separado.
 
 Registra el nivel, el acceso y la prioridad de la URL en [`assets/recursos.json`](assets/recursos.json). El registro de Python for Everybody es el siguiente.
 
@@ -697,6 +870,8 @@ Registra el nivel, el acceso y la prioridad de la URL en [`assets/recursos.json`
 - **Prioridad.** Usa `esencial` para el recorrido principal y `complementario` para práctica, refuerzo o profundización.
 
 Cuando una ruta cite la misma URL, la ficha se reutiliza automáticamente. Si el mismo recurso ya está registrado con una variante de URL, añade esa variante como clave y usa la URL de la ficha como valor. El alias apunta directamente a una ficha y conserva el enlace original del Markdown.
+
+Para una aportación interna, usa `"procedencia": "semillero"` en la ficha JSON. Si forma parte de una serie, agrega `serie`, `sesion` con el número de clase y `duracion` en formato `H:MM:SS` cuando se pueda comprobar. Si hay ejercicio y solución, usa el ejercicio como URL de la ficha, registra `solucion` con la segunda URL e incluye ambos enlaces en la descripción Markdown.
 
 ### Crear una temática
 

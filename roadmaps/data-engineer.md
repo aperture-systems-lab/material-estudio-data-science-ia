@@ -20,6 +20,7 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
 
 - Ingesta `clave`
   extrae datos de archivos, bases y APIs con control de errores, límites de consumo y puntos de reanudación
+  - ref: https://dlthub.com/docs/dlt-ecosystem/verified-sources/rest_api/basic
 - Carga completa e incremental `clave` `#ingeniería-de-datos`
   elige entre recargar y procesar cambios, con marcas de agua y control de duplicados
 - Contratos de entrada `clave` `#limpieza-de-datos`

@@ -31,6 +31,7 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - [Kimball — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) `Sitio` - `Inglés`
 - Capas `clave`
   separa limpieza, transformaciones intermedias y marts con responsabilidades explícitas
+  - ref: https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview
 - Grano y dimensiones conformadas `clave` `#ingeniería-de-datos`
   define el grano de hechos y reutiliza dimensiones para mantener comparables las métricas
 - Historial de dimensiones `clave` `#ingeniería-de-datos`

@@ -16,6 +16,16 @@ Rutas de aprendizaje armadas con lo que piden vacantes reales, **[míralas en la
 - [Analytics Engineer](analytics-engineer.md)
 - [Full-Stack (Python + React)](full-stack.md)
 
+### Quantitative Finance
+
+- [Quant Researcher](quant-researcher.md)
+- [Quant Developer](quant-developer.md)
+- [Quant Trader](quant-trader.md)
+- [Risk Quant](risk-quant.md)
+- [Quantitative ML Researcher](quant-ml-researcher.md)
+
+Los proyectos de esta familia usan datos históricos, simulación o paper trading. La ruta de Quantitative ML Researcher se centra en predicción financiera y validación temporal de señales de mercado.
+
 ## Cómo editar un roadmap
 
 Cada roadmap es un archivo Markdown. El ejemplo muestra un fragmento de la estructura.
@@ -58,6 +68,13 @@ Si incluyes `## A postularse`, colócalo después de los proyectos. La web lo mu
 Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enlaza a una sección de la web del material
 
 Cada enlace a un recurso usa la clasificación de su URL en [`assets/recursos.json`](../assets/recursos.json). Si la temática enlazada ya contiene el recurso adecuado, basta con la referencia a la temática. Si agregas una URL nueva, regístrala siguiendo la [guía de contribución](../README.md#cómo-contribuir). La marca `clave` describe el tema de la ruta y la prioridad describe el recurso.
+
+Para destacar una ficha concreta de la biblioteca dentro de un tema, agrega una línea indentada `- ref: URL` debajo de su descripción. El sitio reutiliza el título, la clasificación, la procedencia y los enlaces asociados de la ficha. Ejemplo real del tema «Patrones de agentes» de AI Engineer.
+
+```md
+- Patrones de agentes `clave` `#aplicaciones-de-ia`
+  - ref: https://github.com/eslopezag/demo-rag-agentico
+```
 
 Al renombrar un tema, conserva su enlace y el progreso con la marca `id:identificador-anterior`. Usa minúsculas ASCII, números y guiones y comprueba que el identificador sea único dentro de la ruta.
 

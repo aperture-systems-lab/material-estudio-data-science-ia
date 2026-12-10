@@ -10,6 +10,7 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 - Preguntas de negocio `clave`
   convertir una necesidad en una pregunta que se pueda responder con datos
+  - ref: https://datos.gob.es/es/guias-e-informes/como-afrontar-un-proyecto-de-analisis-de-datos
 - Tipos de datos y calidad `clave` `#limpieza-de-datos`
   variables, unidades, granularidad, fuentes y sesgos
 - Indicadores (KPIs) `clave`
@@ -51,6 +52,7 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
 - Correlación y regresión
   entender relaciones sin confundir asociación con causalidad
+  - ref: https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/indice
 - A/B testing `opcional`
   comparar alternativas con experimentos controlados
   - [Trustworthy Online Controlled Experiments](https://experimentguide.com/) `Libro` - `Inglés`
@@ -73,6 +75,7 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   detectar, investigar y decidir cómo tratarlos
 - Calidad y validación `clave`
   revisar duplicados, tipos, llaves, rangos y totales antes y después de unir tablas
+  - ref: https://wesmckinney.com/book/
 - Trazabilidad
   conservar datos originales y documentar las transformaciones
   - [Kaggle Learn — Data Cleaning](https://www.kaggle.com/learn/data-cleaning) `Curso` - `Inglés`
@@ -81,13 +84,16 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 - Análisis exploratorio (EDA) `clave`
   estudiar distribuciones, relaciones, grupos y patrones
+  - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
 - Matplotlib y seaborn `clave` `#visualización-de-datos`
   histogramas, boxplots, dispersión y series de tiempo
   - [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn/data-visualization) `Curso` - `Inglés`
 - Métricas de negocio `clave`
   crecimiento, variaciones porcentuales, conversión y retención
+  - ref: https://amplitude.com/guides/product-analytics
 - Análisis temporal
   tendencias, estacionalidad y comparaciones entre periodos
+  - ref: https://otexts.com/fpppy/
 - Segmentación y cohortes `clave` `#visualización-de-datos`
   compara conversión o retención por cohorte y revisa que los grupos tengan denominadores comparables
 
@@ -104,8 +110,10 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - [Uso de DAX en los modelos semánticos de Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/dax-power-bi/) `Curso` - `Español`
 - Dashboards `clave`
   indicadores, filtros, navegación y reportes que respondan preguntas
+  - ref: https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-excel-stunning-report
 - Publicación y seguridad `clave`
   programar actualizaciones, probar acceso por filas y revisar qué datos sensibles pueden publicarse
+  - ref: https://learn.microsoft.com/es-es/training/paths/manage-secure-power-bi/
 - Tableau `alternativa`
   otra herramienta para crear dashboards
   - [Tableau Public](https://public.tableau.com/) `Sitio` - `Inglés`
@@ -117,8 +125,10 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - [Storytelling with Data](https://www.storytellingwithdata.com/blog) `Sitio` - `Inglés`
 - Interpretación y recomendaciones `clave`
   explicar resultados, incertidumbre y limitaciones sin exagerar conclusiones
+  - ref: https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/
 - Comunicación con el negocio
   presentar un resumen ejecutivo y proponer acciones medibles
+  - ref: https://observatoriodedatos.uai.cl/wp-content/uploads/2023/12/storytelling-de-datos-guia-1.pdf
 
 ## Proyecto
 
@@ -134,6 +144,7 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - [DataLemur (preguntas de SQL y estadística)](https://datalemur.com/) `Sitio` - `Inglés`
 - Portafolio `clave`
   dos proyectos con datos, código, README, visualizaciones y conclusiones
+  - ref: https://docs.github.com/es/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
 - Certificación PL-300 `opcional`
   preparar el examen de Power BI Data Analyst Associate (el examen puede tener costo)
   - [Guía de estudio PL-300 — Microsoft Learn](https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300) `Sitio` - `Español`

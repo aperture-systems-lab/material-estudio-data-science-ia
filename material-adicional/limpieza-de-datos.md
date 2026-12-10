@@ -4,6 +4,10 @@
 
   curso corto e interactivo: valores faltantes, escalado y normalización, fechas, codificación de caracteres y entradas inconsistentes
 
+- [Análisis exploratorio de datos en Python — datos.gob.es](https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python) `Sitio` - `Español`
+
+  Guía pública con PDF y código para examinar distribuciones y correlaciones, ajustar tipos y tratar valores ausentes o atípicos.
+
 - [Python for Data Analysis — Data Cleaning](https://wesmckinney.com/book/data-cleaning) `Libro` - `Inglés`
 
   Los capítulos de limpieza del libro de pandas, gratis online. *Recomendado por Datogami.*

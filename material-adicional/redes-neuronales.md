@@ -20,6 +20,12 @@
 
   libro interactivo donde cada capítulo combina explicación, matemática y código ejecutable en PyTorch
 
+- [EstudIA 2026 — Laboratorios de Inteligencia Artificial](https://github.com/eslopezag/estud-ia-labs) `Repo` - `Español`
+
+  Notebooks prácticos de redes neuronales, visión por computador, transformers, embeddings, ajuste de modelos, multimodalidad, RAG y agentes.
+
+  Autor: Esteban López (@eslopezag).
+
 - [Understanding Deep Learning — Simon J. D. Prince](https://udlbook.github.io/udlbook/) `Libro` - `Inglés`
 
   Intermedio y avanzado. Libro abierto con desarrollo matemático, figuras y cuadernos para estudiar arquitecturas y entrenamiento.

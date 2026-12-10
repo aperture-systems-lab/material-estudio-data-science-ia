@@ -20,6 +20,7 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 - Cómo funciona un LLM `clave` `#modelos-de-lenguaje`
   tokens, contexto y costo
+  - ref: https://github.com/eslopezag/estud-ia-labs
 - Prompting `clave`
   instrucciones claras y con ejemplos
   - [Prompt Engineering Interactive Tutorial — Anthropic](https://github.com/anthropics/prompt-eng-interactive-tutorial) `Curso` - `Inglés`
@@ -58,6 +59,7 @@ Construye productos con modelos de lenguaje y los lleva a producción
   cadena, router y orquestador
   - [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) `Sitio` - `Inglés`
   - [An Illustrated Guide to AI Agents (código del libro)](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents) `Repo` - `Inglés`
+  - ref: https://github.com/eslopezag/demo-rag-agentico
 - MCP `clave` `#aplicaciones-de-ia`
   herramientas que cualquier agente usa
   - [MCP Course — Hugging Face](https://huggingface.co/learn/mcp-course) `Curso` - `Inglés`
@@ -104,6 +106,8 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español`
 - Agente con MCP `clave`
   Integrador. Construye un agente con herramientas de alcance limitado. Demuestra permisos, aprobación de cambios y evaluación de tareas, latencia y costo.
+  - ref: https://modelcontextprotocol.io/docs/learn/architecture
+  - ref: https://developers.openai.com/api/docs/guides/evaluation-best-practices
 
 ## A postularse
 

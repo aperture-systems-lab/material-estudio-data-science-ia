@@ -13,6 +13,7 @@ Entrena y despliega modelos que entienden texto
 - PyTorch `clave` `#redes-neuronales`
   entrenar tus propias redes
   - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
+  - ref: https://github.com/eslopezag/estud-ia-labs
 - Notebooks, Git y entornos `clave` `#control-de-versiones`
   registra versiones y ejecuta el mismo pipeline de texto con entradas reproducibles
 
@@ -49,6 +50,7 @@ Entrena y despliega modelos que entienden texto
   elige arquitectura y objetivo de preentrenamiento según clasificación, extracción o generación
 - LLMs y RAG `opcional` `#aplicaciones-de-ia`
   cada vez más pedido
+  - ref: https://github.com/eslopezag/demo-rag-agentico
 
 ## Ajuste de modelos
 

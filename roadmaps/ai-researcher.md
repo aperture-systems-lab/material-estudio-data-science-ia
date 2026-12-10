@@ -41,6 +41,7 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 - PyTorch `clave` `#redes-neuronales`
   tu propio bucle de entrenamiento
   - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
+  - ref: https://github.com/eslopezag/estud-ia-labs
 - Zero to Hero `clave` `#modelos-de-lenguaje`
   de backprop a GPT con Karpathy
 - Familias de arquitecturas `clave` `#redes-neuronales`

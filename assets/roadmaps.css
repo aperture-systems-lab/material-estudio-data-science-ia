@@ -386,6 +386,7 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .recurso-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .recurso-titulo { font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.35; }
 .recurso .etiquetas { display: flex; flex-wrap: wrap; gap: 5px; }
+.recurso-solucion { display: inline-block; padding: 4px 8px; font-size: 12px; }
 .filtros-del-tema { margin-top: 14px; }
 .filtros-del-tema summary { color: var(--gris); cursor: pointer; font-size: 12px; }
 .filtros-del-tema .filtros-recursos { margin-top: 6px; }
@@ -471,10 +472,16 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .test-opciones button:hover, .test-opciones button:focus-visible {
   border-color: var(--cian); background: color-mix(in srgb, var(--cian) 10%, var(--caja)); transform: translateY(-1px); outline: none;
 }
+.test-opciones .test-neutral { color: var(--gris); }
+.test-aviso {
+  margin: 0 0 12px; color: var(--gris);
+  font-family: 'Lexend', sans-serif; font-size: 13px; line-height: 1.5;
+}
+.test-alcance { margin-top: 16px; }
 .test-atras, .test-otra {
   margin-top: 16px; padding: 6px 12px; cursor: pointer; border-radius: 8px;
   font-family: 'Lexend', sans-serif; font-size: 12.5px; color: var(--gris);
-  background: transparent; border: 1px solid var(--lienzo-borde);
+  background: transparent; border: 1px solid var(--lienzo-borde); text-decoration: none;
 }
 .test-atras:hover, .test-otra:hover, .test-atras:focus-visible, .test-otra:focus-visible { color: var(--tinta); border-color: var(--gris); outline: none; }
 .test-cuerpo h2:focus { outline: none; }

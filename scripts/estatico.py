@@ -33,8 +33,18 @@ def armar(md, raiz, datos):
             if titulo.lower().startswith('charla:') and 'Charla' not in valores:
                 valores.insert(0, 'Charla')
             valores += [opciones[ficha[campo]] for campo, opciones in ATRIBUTOS.items() if campo in ficha]
+            if ficha.get('procedencia') == 'semillero':
+                valores.append('Semillero')
+            if ficha.get('serie'):
+                valores += [ficha['serie'], f'Clase {ficha["sesion"]}']
+            valores += [ficha[campo] for campo in ('duracion', 'autor') if campo in ficha]
             datos_html = ' · '.join(e(v) for v in valores)
-            partes.append(f'<li><a href="{e(url)}">{e(limpiar(titulo))}</a> <small>{datos_html}</small></li>')
+            nombre = limpiar(titulo)
+            secundario = ''
+            if solucion := ficha.get('solucion'):
+                nombre += ' (sin solución)'
+                secundario = f' · <a href="{e(solucion)}">Con solución</a>'
+            partes.append(f'<li><a href="{e(url)}">{e(nombre)}</a>{secundario} <small>{datos_html}</small></li>')
         partes.append('</ul>')
         return partes
 
@@ -70,7 +80,7 @@ def main():
     _, despues = resto.split(FIN, 1)
     bloque = armar(readme.read_text(encoding='utf-8'), readme.parent, leer_clasificacion(readme.parent))
     index.write_text(f'{antes}{INICIO}\n{bloque}\n{FIN}{despues}', encoding='utf-8', newline='\n')
-    print(f'{index}: {bloque.count("<section>")} secciones, {bloque.count("<li>")} enlaces')
+    print(f'{index}: {bloque.count("<section>")} secciones, {bloque.count("<li>")} fichas')
 
 
 if __name__ == '__main__':

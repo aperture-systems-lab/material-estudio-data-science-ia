@@ -39,5 +39,16 @@
     "hijos": [
       { "ruta": "full-stack", "titulo": "Full-Stack Engineer" }
     ]
+  },
+  {
+    "titulo": "Quantitative Finance",
+    "color": "#ed86a6",
+    "hijos": [
+      { "ruta": "quant-researcher" },
+      { "ruta": "quant-developer" },
+      { "ruta": "quant-trader" },
+      { "ruta": "risk-quant" },
+      { "ruta": "quant-ml-researcher" }
+    ]
   }
 ]

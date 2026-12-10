@@ -15,7 +15,9 @@ ATRIBUTOS = {
 TIPOS = {'Curso', 'Video', 'Libro', 'Repo', 'Sitio', 'Paper', 'Charla'}
 OMITIR = {'tabla de contenidos', 'cómo contribuir'}
 RE_RECURSO = re.compile(r'^- \[(.+?)\]\((https?://[^)\s]+)\)(.*)$')
+RE_REFERENCIA = re.compile(r'^- ref: (https?://\S+)$')
 RE_MAS = re.compile(r'^\[Ver más[^\]]*\]\(([^)]+)\)', re.I)
+OPCIONALES = {'procedencia', 'autor', 'serie', 'sesion', 'duracion', 'solucion'}
 
 
 def slug(titulo):
@@ -58,16 +60,36 @@ def leer_clasificacion(raiz):
                        object_pairs_hook=sin_claves_repetidas)
     if not isinstance(datos, dict):
         raise ValueError('recursos.json debe ser un objeto indexado por URL')
+    sesiones = set()
     for url, ficha in datos.items():
         if not re.fullmatch(r'https?://\S+', url):
             raise ValueError(f'URL inválida: {url}')
         if isinstance(ficha, str):
             if not isinstance(datos.get(ficha), dict):
                 raise ValueError(f'{url}: el alias debe apuntar a una ficha directa')
-        elif (not isinstance(ficha, dict) or ficha.keys() != ATRIBUTOS.keys() or
-              any(not isinstance(ficha[clave], str) or ficha[clave] not in opciones
-                  for clave, opciones in ATRIBUTOS.items())):
+            continue
+        if (not isinstance(ficha, dict) or ficha.keys() - (ATRIBUTOS.keys() | OPCIONALES) or
+                any(not isinstance(ficha.get(clave), str) or ficha[clave] not in opciones
+                    for clave, opciones in ATRIBUTOS.items())):
             raise ValueError(f'{url}: nivel, acceso o prioridad inválidos')
+        for campo in {'autor', 'serie', 'solucion', 'duracion', 'procedencia'} & ficha.keys():
+            if not isinstance(ficha[campo], str) or not ficha[campo].strip():
+                raise ValueError(f'{url}: {campo} debe ser un texto')
+        if 'procedencia' in ficha and ficha['procedencia'] != 'semillero':
+            raise ValueError(f'{url}: procedencia desconocida')
+        if 'serie' in ficha or 'sesion' in ficha:
+            sesion = ficha.get('sesion')
+            if 'serie' not in ficha or type(sesion) is not int or sesion < 1:
+                raise ValueError(f'{url}: una serie requiere un número de sesión positivo')
+            clave = (ficha['serie'], sesion)
+            if clave in sesiones:
+                raise ValueError(f'{url}: sesión duplicada en {ficha["serie"]}')
+            sesiones.add(clave)
+        if 'duracion' in ficha and not re.fullmatch(r'\d+:[0-5]\d:[0-5]\d', ficha['duracion']):
+            raise ValueError(f'{url}: duración inválida')
+        if solucion := ficha.get('solucion'):
+            if not re.fullmatch(r'https?://\S+', solucion) or solucion in datos:
+                raise ValueError(f'{url}: la solución debe ser un enlace asociado sin ficha propia')
     return datos
 
 
@@ -128,6 +150,12 @@ def verificar(raiz):
         for linea in archivo.read_text(encoding='utf-8').splitlines():
             if linea[:1].isspace() and (recurso := RE_RECURSO.fullmatch(linea.strip())):
                 verificar_item(recurso.groups())
+                referencias += 1
+            elif linea[:1].isspace() and (referencia := RE_REFERENCIA.fullmatch(linea.strip())):
+                url = referencia[1]
+                if clave_recurso(datos, url) not in biblioteca:
+                    errores.append(f'{archivo.name}: recurso compartido inexistente {url}')
+                usados.add(url)
                 referencias += 1
             elif linea.startswith('- '):
                 for ancla in re.findall(r'`#([^`]+)`', linea):
