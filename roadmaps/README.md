@@ -69,12 +69,14 @@ Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enla
 
 Cada enlace a un recurso usa la clasificación de su URL en [`assets/recursos.json`](../assets/recursos.json). Si la temática enlazada ya contiene el recurso adecuado, basta con la referencia a la temática. Si agregas una URL nueva, regístrala siguiendo la [guía de contribución](../README.md#cómo-contribuir). La marca `clave` describe el tema de la ruta y la prioridad describe el recurso.
 
-Para destacar una ficha concreta de la biblioteca dentro de un tema, agrega una línea indentada `- ref: URL` debajo de su descripción. El sitio reutiliza el título, la clasificación, la procedencia y los enlaces asociados de la ficha. Ejemplo real del tema «Patrones de agentes» de AI Engineer.
+Para destacar una ficha de la biblioteca o una de sus partes, agrega una línea indentada `- ref: URL` debajo de la descripción del tema. Usa la URL exacta del capítulo, módulo o laboratorio cuando enseñe el conocimiento. El sitio abre ese enlace y reutiliza su título y clasificación. Ejemplo real del tema «Patrones de agentes» de AI Engineer.
 
 ```md
 - Patrones de agentes `clave` `#aplicaciones-de-ia`
   - ref: https://github.com/eslopezag/demo-rag-agentico
 ```
+
+Las rutas con una selección por conocimiento incluyen `<!-- recursos: seleccionados -->` en el encabezado. Su panel muestra los recursos enlazados o referenciados en cada tema y conserva el acceso a la biblioteca desde `#seccion`. Incluye al menos un recurso explícito en cada tema `clave` de estas rutas.
 
 Al renombrar un tema, conserva su enlace y el progreso con la marca `id:identificador-anterior`. Usa minúsculas ASCII, números y guiones y comprueba que el identificador sea único dentro de la ruta.
 

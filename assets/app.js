@@ -17,7 +17,7 @@ const slug = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').rep
 
 // ---------- Lectura del README ----------
 
-const RE_ITEM = /^\s*- \[(.+?)\]\((\S+?)\)(.*)$/;
+const RE_ITEM = /^( {2})?- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_MAS = /^\[Ver más[^\]]*\]\(([^)]+)\)/i;
 const RE_IMAGEN = /<!--\s*imagen:\s*(\S+?)\s*-->/i;
 const RE_RECOMIENDA = /\s*\*Recomendado por ([^*]+?)\.?\*\s*/i;
@@ -27,40 +27,51 @@ function leerItems(lineas) {
   const notas = [];
   let mas = null;
   let actual = null;
+  let parte = null;
 
   for (const linea of lineas) {
     const m = linea.match(RE_ITEM);
     if (m) {
-      actual = { titulo: m[1], url: m[2], ...tipoEIdiomas(m[3]), imagen: (m[3].match(RE_IMAGEN) || [])[1] || '', desc: [] };
-      items.push(actual);
+      const [, sangria, titulo, url, tags] = m;
+      const it = { titulo, url, ...tipoEIdiomas(tags), imagen: (tags.match(RE_IMAGEN) || [])[1] || '', desc: [] };
+      if (sangria) {
+        actual?.partes.push(it);
+        parte = it;
+      } else {
+        it.partes = [];
+        items.push(actual = it);
+        parte = null;
+      }
       continue;
     }
     const t = linea.trim();
     if (!t || t === '---' || t.startsWith('<div') || t.startsWith('</div')) continue;
 
     const vm = t.match(RE_MAS);
-    if (vm) { mas = vm[1]; actual = null; continue; }
+    if (vm) { mas = vm[1]; actual = parte = null; continue; }
 
     if (actual && /^\s{2,}/.test(linea)) {
+      const destino = parte && /^ {4}/.test(linea) ? parte : actual;
       const img = t.match(RE_IMAGEN);
-      if (img) actual.imagen = img[1];
+      if (img) destino.imagen = img[1];
       const limpio = t.replace(RE_IMAGEN, '').trim();
-      if (limpio) actual.desc.push(limpio);
+      if (limpio) destino.desc.push(limpio);
       continue;
     }
     if (t.startsWith('#') || t.startsWith('<!--')) continue;
-    actual = null;
+    actual = parte = null;
     notas.push(t);
   }
 
-  for (const it of items) {
+  for (const it of items.flatMap((ficha) => [...ficha.partes, ficha])) {
     Comun.clasificar(it);
     let d = it.desc.join(' ');
     const r = d.match(RE_RECOMIENDA);
     it.recomienda = r ? r[1].trim() : '';
     if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
     it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad, it.procedencia, Comun.serieRecurso(it)].join(' '));
+    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad,
+      it.procedencia, Comun.ATRIBUTOS.uso[it.uso], Comun.serieRecurso(it), ...(it.partes || []).map((p) => p.busqueda)].join(' '));
   }
   return { items, notas, mas };
 }
@@ -154,6 +165,12 @@ function tarjeta(it) {
     (serie ? `<p class="serie-recurso">${escapar(serie)}</p>` : '') +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
     (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
+    (it.partes.length ? '<details class="partes-recurso"><summary>Contenido del recurso</summary><ul>' +
+      it.partes.map((p) => `<li><a href="${escapar(p.url)}" target="_blank" rel="noopener">${enLinea(p.titulo)}</a>` +
+        `<p class="atributos-recurso">${Comun.atributos(p)}</p>` +
+        (p.desc ? `<p class="desc">${enLinea(p.desc)}</p>` : '') +
+        (p.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(p.recomienda)}</b></p>` : '') + '</li>').join('') +
+      '</ul></details>' : '') +
     '</div>');
   return (it.el = art);
 }
@@ -292,7 +309,9 @@ async function iniciar() {
     busca.addEventListener('input', () => { consulta = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
-    window.MATERIAL = { secciones: SECCIONES, porUrl: new Map(todos.map((it) => [Comun.claveRecurso(it.url), it])) };
+    window.MATERIAL = { secciones: SECCIONES,
+      porUrl: new Map(todos.flatMap((it) => [it, ...it.partes].map((r) => [Comun.claveRecurso(r.url), r]))),
+    };
     document.dispatchEvent(new Event('material:listo'));
 
     // Un hash mal formado no debe tumbar la página entera (iría al catch de abajo).

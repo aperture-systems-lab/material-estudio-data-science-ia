@@ -1,8 +1,8 @@
 # Programación — Material adicional
 
-- [Python Programming MOOC 2025 — Universidad de Helsinki](https://programming-25.mooc.fi/) `Curso` - `Inglés`
+- [El tutorial de Python — Python Software Foundation](https://docs.python.org/es/3/tutorial/) `Sitio` - `Español`
 
-  Material y ejercicios de programación básica y avanzada disponibles de forma abierta. El curso acredita por separado.
+  Referencia gratuita para funciones, estructuras de datos, módulos y excepciones. La traducción alterna algunos pasajes en inglés.
 
 - [Automate the Boring Stuff with Python](https://automatetheboringstuff.com/) `Libro` - `Inglés`
 

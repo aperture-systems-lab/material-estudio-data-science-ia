@@ -41,6 +41,7 @@ function leerRoadmap(md, id) {
       rm.robot = { oficios: robot[1].split(/\s+/).filter(Boolean), objeto: robot[2] || '' };
       continue;
     }
+    if (t === '<!-- recursos: seleccionados -->') { rm.recursosSeleccionados = true; continue; }
     if (t.startsWith('<!--')) continue;
 
     if (linea.startsWith('# ')) { rm.titulo = linea.slice(2).trim(); continue; }
@@ -545,8 +546,10 @@ function abrirTema(t) {
   // El material de la web para este tema, aquí mismo.
   const seccion = t.seccion && window.MATERIAL?.secciones.find((s) => `#${s.id}` === t.seccion);
   if (seccion) {
-    const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
-    if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+    if (!rm.recursosSeleccionados) {
+      const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
+      if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+    }
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;

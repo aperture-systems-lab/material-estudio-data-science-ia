@@ -1,25 +1,161 @@
 # Más material de visión por computador
 
-- [Image adjustment — scikit-image](https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html) `Sitio` - `Inglés`
+- [Foundations of Computer Vision — Antonio Torralba, Phillip Isola y William T. Freeman](https://visionbook.mit.edu/) `Libro` - `Inglés`
 
-  Guía abierta con ejemplos de matrices de píxeles y conversiones entre RGB, HSV y escala de grises en Python.
+  Libro abierto de fundamentos de visión. Desarrolla la formación, la representación y el procesamiento de imágenes en capítulos con figuras y ejercicios.
 
-- [Transferencia de aprendizaje con TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning?hl=es-419) `Sitio` - `Español`
+  - [Representación del color en imágenes](https://visionbook.mit.edu/color.html) `Libro` - `Inglés`
 
-  Cuaderno público para reutilizar una red con pesos preentrenados y ajustar sus últimas capas.
+    Explica modelos de color, representación con canales y transformaciones según la tarea de visión.
 
-- [Segmentación de imágenes — TensorFlow](https://www.tensorflow.org/tutorials/images/segmentation?hl=es-419) `Sitio` - `Español`
+  - [Filtrado lineal de imágenes](https://visionbook.mit.edu/linear_image_filtering.html) `Libro` - `Inglés`
 
-  Intermedio. Cuaderno público para entrenar y evaluar una red que asigna una clase a cada píxel.
+    Deriva convolución y diferencias entre filtros espaciales, con ejemplos que muestran cómo cambia una imagen.
+
+- [PyTorch Tutorials — visión y exportación — Proyecto PyTorch](https://docs.pytorch.org/tutorials/) `Sitio` - `Inglés`
+
+  Tutoriales oficiales con código para transferencia, ajuste de detectores con máscaras y exportación validada a ONNX.
+
+  - [Transfer Learning for Computer Vision — PyTorch](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial) `Sitio` - `Inglés`
+
+    Laboratorio de transferencia que compara ajuste completo y extracción de rasgos con pesos preentrenados.
+
+  - [Detección y segmentación con TorchVision](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) `Sitio` - `Inglés`
+
+    Tutorial abierto para ajustar un detector y segmentador con un conjunto de imágenes etiquetadas.
+
+  - [Exportar y verificar un modelo PyTorch en ONNX](https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html) `Sitio` - `Inglés`
+
+    Exporta un modelo y compara su salida con una sesión de ONNX Runtime sobre entradas de ejemplo.
+
+- [Tutoriales de TensorFlow Core — visión y texto — Proyecto TensorFlow](https://www.tensorflow.org/tutorials?hl=es-419) `Sitio` - `Español`
+
+  Tutoriales en español con notebooks sobre entrenamiento, desbalance, clasificación, transferencia, segmentación y secuencias de texto.
+
+  - [Entrenamiento personalizado en TensorFlow](https://www.tensorflow.org/tutorials/customization/custom_training_walkthrough?hl=es-419) `Sitio` - `Español`
+
+    Implementa GradientTape, pérdida, optimizador y evaluación dentro de un bucle de entrenamiento.
+
+  - [Clasificación con datos desbalanceados](https://www.tensorflow.org/tutorials/structured_data/imbalanced_data?hl=es-419) `Sitio` - `Español`
+
+    Compara pesos y remuestreo en un notebook de TensorFlow y mide el efecto sobre métricas de clases minoritarias.
+
+  - [Clasificación de imágenes con TensorFlow](https://www.tensorflow.org/tutorials/images/classification?hl=es-419) `Sitio` - `Español`
+
+    Cuaderno público sobre clasificación y aumentación de imágenes, con opción para ejecutarlo en Colab.
+
+  - [Transferencia de aprendizaje con TensorFlow](https://www.tensorflow.org/tutorials/images/transfer_learning?hl=es-419) `Sitio` - `Español`
+
+    Cuaderno público para reutilizar una red con pesos preentrenados y ajustar sus últimas capas.
+
+  - [Segmentación de imágenes — TensorFlow](https://www.tensorflow.org/tutorials/images/segmentation?hl=es-419) `Sitio` - `Español`
+
+    Intermedio. Cuaderno público para entrenar y evaluar una red que asigna una clase a cada píxel.
+
+  - [Carga de texto con TensorFlow](https://www.tensorflow.org/tutorials/load_data/text?hl=es-419) `Sitio` - `Español`
+
+    Introductorio. Cuaderno para crear conjuntos de datos de texto y preparar lotes reproducibles. Parte del código y de los comentarios está en inglés.
+
+  - [Clasificación de texto con una RNN — TensorFlow](https://www.tensorflow.org/text/tutorials/text_classification_rnn?hl=es-419) `Sitio` - `Español`
+
+    Intermedio. Cuaderno de clasificación de reseñas que permite comparar una red recurrente con modelos más recientes.
+
+- [CVAT — anotación y formatos de visión — Proyecto CVAT](https://docs.cvat.ai/docs/) `Sitio` - `Inglés`
+
+  Documentación para preparar tareas de anotación, revisar etiquetas e intercambiar datos con esquemas como COCO.
+
+  - [CVAT: crear y configurar tareas de anotación](https://docs.cvat.ai/docs/workspace/tasks-page/) `Sitio` - `Inglés`
+
+    Guía para preparar una tarea, configurar clases y gestionar trabajos e inspección de anotaciones.
+
+  - [CVAT: intercambio de anotaciones COCO](https://docs.cvat.ai/docs/dataset_management/formats/format-coco/) `Sitio` - `Inglés`
+
+    Describe la estructura de categorías, cajas y máscaras al importar o exportar anotaciones.
 
 - [Evaluating Object Detections with FiftyOne](https://docs.voxel51.com/tutorials/evaluate_detections.html) `Sitio` - `Inglés`
 
   Tutorial abierto en Python para inspeccionar falsos positivos y negativos, desglosar errores por clase y comparar umbrales de confianza.
 
-- [Detección y segmentación con TorchVision](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html) `Sitio` - `Inglés`
+- [Roboflow Notebooks](https://github.com/roboflow/notebooks) `Repo` - `Inglés`
 
-  Tutorial abierto para ajustar un detector y segmentador con un conjunto de imágenes etiquetadas.
+  Notebooks de detección, segmentación y evaluación. Las dependencias y servicios requeridos varían por cuaderno.
 
-- [CS231n — Stanford](https://cs231n.stanford.edu/) `Curso` - `Inglés`
+- [scikit-image — procesamiento de imágenes en Python — Proyecto scikit-image](https://scikit-image.org/docs/stable/) `Sitio` - `Inglés`
 
-  Temario, notas y tareas públicas sobre aprendizaje profundo para visión. Las grabaciones en Canvas pueden requerir acceso institucional.
+  Guía de usuario con convenciones de tipos, conversiones de color y ajustes reproducibles de intensidades.
+
+  - [Tipos y rangos de píxeles en scikit-image](https://scikit-image.org/docs/stable/user_guide/data_types.html) `Sitio` - `Inglés`
+
+    Explica rangos de enteros y flotantes, conversiones, normalización y efectos sobre el procesamiento.
+
+  - [Image adjustment — scikit-image](https://scikit-image.org/docs/stable/user_guide/transforming_image_data.html) `Sitio` - `Inglés`
+
+    Guía abierta con ejemplos de matrices de píxeles y conversiones entre RGB, HSV y escala de grises en Python.
+
+- [Community Computer Vision Course — Hugging Face y colaboradores](https://huggingface.co/learn/computer-vision-course/en/unit0/welcome/welcome) `Curso` - `Inglés`
+
+  Curso comunitario abierto con módulos y prácticas de visión. El repositorio asociado reúne código, ejercicios y materiales de apoyo.
+
+  - [Repositorio de materiales del curso — Hugging Face](https://github.com/huggingface/computer-vision-course) `Repo` - `Inglés`
+
+    Repositorio con materiales y código del curso comunitario de visión.
+
+- [ByteTrack: asociación de todas las cajas — Yifu Zhang y colaboradores](https://arxiv.org/abs/2110.06864) `Paper` - `Inglés`
+
+  Explica cómo recuperar detecciones de baja confianza y mantener trayectorias, con algoritmo y evaluación comparativa.
+
+- [Deep SORT: seguimiento con una métrica de apariencia — Nicolai Wojke, Alex Bewley y Dietrich Paulus](https://arxiv.org/abs/1703.07402) `Paper` - `Inglés`
+
+  Desarrolla la asociación con movimiento y descriptores de apariencia, con análisis de cambios de identidad.
+
+- [HOTA: evaluar seguimiento de múltiples objetos — Jonathon Luiten y colaboradores](https://arxiv.org/abs/2009.07736) `Paper` - `Inglés`
+
+  Define una métrica que equilibra detección, asociación y localización y contrasta sus efectos con métricas anteriores.
+
+- [TrackEval — evaluación reproducible de trayectorias — Jonathon Luiten y colaboradores](https://github.com/JonathonLuiten/TrackEval) `Repo` - `Inglés`
+
+  Implementa HOTA, métricas de identidad y benchmarks. Sirve para desglosar asociaciones y fallos por secuencia.
+
+- [CS231n: Deep Learning for Computer Vision — Stanford](https://cs231n.stanford.edu/) `Curso` - `Inglés`
+
+  Curso con apuntes, programa y notebooks que implementan clasificadores, retropropagación, CNN y modelos de visión avanzada. Las entregas institucionales pertenecen a cada edición.
+
+  - [CS231n — apuntes de Stanford](https://cs231n.github.io/) `Sitio` - `Inglés`
+
+    Apuntes y tareas de CS231n, con derivaciones y notebooks de aprendizaje profundo aplicado a visión.
+
+  - [Stanford CS231n: Deep Learning for Computer Vision](https://cs231n.stanford.edu/schedule.html) `Curso` - `Inglés`
+
+    Programa de clases, lecturas y tareas de Stanford. Los materiales de estudio son públicos.
+
+  - [CS231n, práctica 1: clasificación y softmax](https://cs231n.github.io/assignments2026/assignment1/) `Curso` - `Inglés`
+
+    Implementa k-NN, softmax y redes conectadas desde el código inicial. Sigue la versión de entorno indicada.
+
+  - [CS231n: optimización y retropropagación](https://cs231n.github.io/optimization-2/) `Curso` - `Inglés`
+
+    Explica gráficos de cómputo y la regla de la cadena a través de derivadas locales.
+
+  - [CS231n, práctica 2: retropropagación y CNN](https://cs231n.github.io/assignments2026/assignment2/) `Curso` - `Inglés`
+
+    Implementa capas, normalización, dropout y convoluciones y contrasta su entrenamiento en notebooks.
+
+  - [CS231n, clase 9: detección y segmentación](https://cs231n.stanford.edu/slides/2026/lecture_9.pdf) `Curso` - `Inglés`
+
+    Compara detectores y segmentación semántica, por instancia y panóptica con arquitecturas y resultados.
+
+  - [CS231n, práctica 3: representaciones visuales y multimodales](https://cs231n.github.io/assignments2026/assignment3/) `Curso` - `Inglés`
+
+    Incluye notebooks de descripción de imágenes, representaciones autosupervisadas, CLIP y DINO.
+
+- [Ultralytics — Multi-Object Tracking](https://docs.ultralytics.com/modes/track/) `Sitio` - `Inglés`
+
+  Guía de uso y configuración de ByteTrack y BoT-SORT en vídeo. Acompaña el estudio del algoritmo y la evaluación.
+
+- [SAM 2 — Meta](https://github.com/facebookresearch/sam2) `Repo` - `Inglés`
+
+  Modelo y ejemplos de segmentación interactiva de imágenes y vídeo. Requiere pesos y entorno compatibles.
+
+- [CLIP — OpenAI](https://github.com/openai/CLIP) `Repo` - `Inglés`
+
+  Código y pesos para comparar representaciones imagen-texto y clasificar por similitud.

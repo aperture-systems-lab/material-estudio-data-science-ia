@@ -81,17 +81,21 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Programación
 
-- [Curso de PYTHON desde CERO (Completo)](https://www.youtube.com/watch?v=nKPbfIU442g&t=1s) `Video` - `Español`
-
-  Python desde cero en un solo video, sin conocimientos previos. Del canal **Soy Dalto**.
-
 - [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
 
   El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 
-- [El tutorial de Python — Python Software Foundation](https://docs.python.org/es/3/tutorial/) `Sitio` - `Español`
+- [Python Programming MOOC 2025 — Universidad de Helsinki](https://programming-25.mooc.fi/) `Curso` - `Inglés`
 
-  Referencia gratuita para funciones, estructuras de datos, módulos y excepciones. La traducción alterna algunos pasajes en inglés.
+  Material y ejercicios de programación básica y avanzada disponibles de forma abierta. El curso acredita por separado.
+
+  - [Python, parte 7: módulos y archivos](https://programming-25.mooc.fi/part-7/) `Curso` - `Inglés`
+
+    Practica módulos, números aleatorios, fechas y manejo de archivos con ejercicios autocorregibles de la edición 2025.
+
+- [Curso de PYTHON desde CERO (Completo)](https://www.youtube.com/watch?v=nKPbfIU442g&t=1s) `Video` - `Español`
+
+  Python desde cero en un solo video, sin conocimientos previos. Del canal **Soy Dalto**.
 
 [Ver más material](material-adicional/programacion.md)
 
@@ -125,6 +129,14 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Texto abierto con ejercicios de muestreo, probabilidad, inferencia y regresión.
 
+  - [OpenStax: datos, muestreo y variación — Barbara Illowsky y Susan Dean, OpenStax](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-2-datos-muestreo-y-variacion-de-datos-y-muestreo) `Libro` - `Español`
+
+    Sección sobre tipos de datos, variación y métodos de muestreo con ejemplos y preguntas de comprobación.
+
+  - [OpenStax: regresión lineal y correlación — Barbara Illowsky y Susan Dean, OpenStax](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-introduccion) `Libro` - `Español`
+
+    Capítulo de regresión lineal y correlación con ajuste, predicción, valores atípicos y ejercicios.
+
 - [OpenIntro Statistics](https://www.openintro.org/book/os/) `Libro` - `Inglés`
 
   Libro abierto con problemas, datos y laboratorios para inferencia y regresión.
@@ -145,13 +157,33 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Clases y ejercicios abiertos sobre consultas, diseño, vistas e índices. La certificación tiene condiciones independientes.
 
-- [AprendeSQL](https://www.aprendesql.dev/) `Sitio` - `Español`
+  - [CS50 SQL, semana 0: consultas — Harvard CS50 SQL](https://cs50.harvard.edu/sql/weeks/0/) `Curso` - `Inglés`
+
+    Semana 0 con clase, notas y problemas sobre filtros, agregaciones y ordenación en SQLite.
+
+  - [CS50 SQL, semana 1: relaciones — Harvard CS50 SQL](https://cs50.harvard.edu/sql/weeks/1/) `Curso` - `Inglés`
+
+    Semana 1 con ejemplos y ejercicios sobre relaciones, cardinalidad, subconsultas, agregaciones y JOIN.
+
+- [AprendeSQL](https://www.aprendesql.dev/) `Curso` - `Español`
 
   Curso gratuito y práctico de SQL con certificado.
 
-- [Tutorial de PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html) `Sitio` - `Inglés`
+- [PostgreSQL — tutorial y documentación de SQL](https://www.postgresql.org/docs/current/tutorial.html) `Sitio` - `Inglés`
 
-  Documentación oficial sobre SQL relacional, transacciones y funciones de ventana.
+  Consulta oficial con un tutorial de SQL relacional y capítulos para estudiar ventanas, CTE y planes de ejecución.
+
+  - [Tutorial de ventanas de PostgreSQL — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/tutorial-window.html) `Sitio` - `Inglés`
+
+    Tutorial breve con una tabla salarial que explica particiones, orden y marcos de ventana a partir de resultados concretos.
+
+  - [CTEs y consultas WITH — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/queries-with.html) `Sitio` - `Inglés`
+
+    Guía con consultas WITH de ventas, jerarquías recursivas y efectos de materializar expresiones comunes.
+
+  - [Interpretar planes con EXPLAIN en PostgreSQL — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/using-explain.html) `Sitio` - `Inglés`
+
+    Capítulo de EXPLAIN y EXPLAIN ANALYZE con planes de filtros, índices, ordenamientos y uniones, estimaciones y mediciones observadas.
 
 [Ver más material](material-adicional/bases-de-datos.md)
 
@@ -161,9 +193,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Conjuntos de datos
 
-- [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español`
+- [Catálogo de Datos Abiertos de Colombia — Portal Nacional de Datos Abiertos de Colombia](https://www.datos.gov.co/browse) `Sitio` - `Español`
 
-  Miles de conjuntos de datos públicos del Estado colombiano.
+  Catálogo de insumos para el proyecto de datos abiertos. Revisa metadatos, entidad, fecha, licencia y formatos del conjunto elegido.
 
 - [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés`
 
@@ -201,17 +233,17 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Limpieza de datos
 
+- [Análisis exploratorio de datos en Python — datos.gob.es](https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python) `Sitio` - `Español`
+
+  Tutorial abierto con Python sobre calidad del aire en Castilla y León. El artículo enlaza el PDF con datos, código, tratamiento de atípicos, correlaciones y gráficos.
+
+- [Data 100: limpieza y análisis exploratorio — UC Berkeley, Data 100](https://ds100.org/course-notes-su23/eda/eda.html) `Curso` - `Inglés`
+
+  Capítulo con datos reales que comprueba estructura, granularidad, alcance, temporalidad y calidad antes de interpretar resultados.
+
 - [Codificando Bits — Limpieza de datos con Python y pandas](https://www.youtube.com/watch?v=bGnD1Ki7j-g) `Video` - `Español`
 
   Los pasos principales de limpieza con pandas sobre datos reales. *Recomendado por Datogami.*
-
-- [Limpieza de datos en Pandas: explicado con ejemplos — freeCodeCamp](https://www.freecodecamp.org/espanol/news/limpieza-de-datos-en-pandas-explicado-con-ejemplos/) `Sitio` - `Español`
-
-  artículo práctico sobre detectar y tratar nulos con isnull, dropna y fillna, encontrar outliers y corregir datos erróneos
-
-- [Limpieza de datos en la ciencia de datos — JetBrains](https://blog.jetbrains.com/es/pycharm/2025/05/limpieza-de-datos-en-la-ciencia-de-datos/) `Sitio` - `Español`
-
-  guía con ejemplos de duplicados, valores inverosímiles, formatos, atípicos y los tres tipos de valores faltantes, con buenas prácticas al final
 
 [Ver más material](material-adicional/limpieza-de-datos.md)
 
@@ -225,13 +257,13 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Manual abierto sobre figuras, ejes, gráficos estadísticos y personalización.
 
-- [From Data to Viz](https://www.data-to-viz.com/) `Sitio` - `Inglés`
+- [Casos de rediseño de gráficos — Storytelling with Data, Cole Nussbaumer Knaflic y equipo](https://www.storytellingwithdata.com/makeovers-1) `Sitio` - `Inglés`
 
-  Elige la gráfica correcta según tus datos. *Recomendado por Datogami.*
+  Galería de casos antes y después. Permite comparar contexto, jerarquía visual, anotaciones y elección de gráficos con revisiones explicadas.
 
-- [Matplotlib: graficar un DataFrame — UPV](https://www.youtube.com/watch?v=3VPJh_UhjzQ) `Video` - `Español`
+- [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn/data-visualization) `Curso` - `Inglés`
 
-  Lección gratuita de la Universitat Politècnica de València sobre gráficos a partir de pandas.
+  Curso de gráficos con seaborn y notebooks interactivos. Requiere una cuenta para ejecutar las prácticas en Kaggle.
 
 [Ver más material](material-adicional/visualizacion-de-datos.md)
 
@@ -241,17 +273,17 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Inteligencia de negocios
 
-- [Tablas dinámicas en Excel — Microsoft Support](https://support.microsoft.com/es-es/excel/get-started/create-a-pivottable-to-analyze-worksheet-data) `Sitio` - `Español`
-
-  Guía pública para resumir y segmentar hojas de cálculo. La práctica requiere acceso a Excel.
-
-- [Qué es Power Query — Microsoft Learn](https://learn.microsoft.com/es-es/power-query/power-query-what-is-power-query) `Sitio` - `Español`
-
-  Conexión, transformación y carga de datos. La guía es abierta y las opciones de práctica dependen del producto.
-
 - [Informe de Excel a Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-excel-stunning-report) `Sitio` - `Español`
 
   Proyecto guiado con un libro de muestra y Power BI Desktop.
+
+- [Caso de ventas y devoluciones en Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/power-bi/create-reports/sample-sales-returns) `Sitio` - `Español`
+
+  Recorre un informe de ventas y devoluciones con datos de muestra, comprueba cambios por periodos, filtra por producto y relaciona devoluciones con decisiones de negocio.
+
+- [Excel for Data Analytics — Luke Barousse](https://www.lukebarousse.com/excel) `Curso` - `Inglés`
+
+  Curso con vídeo, libros de trabajo descargables y proyectos. Practica fórmulas, tablas, tablas dinámicas, Power Query y dashboards. El itinerario principal es gratuito y algunas funciones requieren una versión compatible de Excel.
 
 [Ver más material](material-adicional/inteligencia-de-negocios.md)
 
@@ -264,6 +296,18 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [Curso intensivo de aprendizaje automático — Google](https://developers.google.com/machine-learning/crash-course?hl=es-419) `Curso` - `Español`
 
   Lecciones y ejercicios abiertos sobre regresión, clasificación, datos y generalización.
+
+  - [Dividir el conjunto de datos — Google](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419) `Sitio` - `Español`
+
+    Explicación abierta de las particiones de entrenamiento, validación y prueba, y del riesgo de fugas de datos.
+
+  - [Precisión, exhaustividad y métricas de clasificación — Google for Developers](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419) `Sitio` - `Español`
+
+    Introductorio. Ejercicios para interpretar una matriz de confusión, elegir umbrales y razonar sobre clases desbalanceadas.
+
+  - [Redes neuronales — Google for Developers](https://developers.google.com/machine-learning/crash-course/neural-networks?hl=es-419) `Curso` - `Español`
+
+    Introductorio. Lección con ejercicios sobre capas ocultas, activaciones y entrenamiento. Se practica sin contratar un servicio de nube.
 
 - [Dot CSV — Aprende Inteligencia Artificial](https://www.youtube.com/playlist?list=PL-Ogd76BhmcC_E2RjgIIJZd1DQdYHcVf0) `Video` - `Español`
 
@@ -281,9 +325,21 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Redes neuronales
 
-- [Redes neuronales — Google for Developers](https://developers.google.com/machine-learning/crash-course/neural-networks?hl=es-419) `Curso` - `Español`
+- [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
 
-  Introductorio. Lección con ejercicios sobre capas ocultas, activaciones y entrenamiento. Se practica sin contratar un servicio de nube.
+  Curso abierto con explicaciones, notebooks y ejercicios de entrenamiento, clasificación y visión en PyTorch.
+
+  - [Fundamentos del flujo de PyTorch](https://www.learnpytorch.io/01_pytorch_workflow/) `Curso` - `Inglés`
+
+    Implementa pérdida, optimizador, retropropagación y un bucle de entrenamiento con separación de datos.
+
+  - [Clasificación neuronal en PyTorch](https://www.learnpytorch.io/02_pytorch_classification/) `Curso` - `Inglés`
+
+    Entrena clasificadores binarios y multiclase, compara salidas y funciones de pérdida y revisa predicciones.
+
+  - [Entrenamiento para visión con PyTorch](https://www.learnpytorch.io/03_pytorch_computer_vision/) `Curso` - `Inglés`
+
+    Prepara tensores e imágenes, carga lotes, entrena clasificadores y examina errores.
 
 - [Dot CSV — ¿Qué son las redes neuronales?](https://www.youtube.com/playlist?list=PL-Ogd76BhmcB9OjPucsnc2-piEE96jJDQ) `Video` - `Español`
 
@@ -301,13 +357,33 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Visión por computador
 
-- [Clasificación de imágenes con TensorFlow](https://www.tensorflow.org/tutorials/images/classification?hl=es-419) `Sitio` - `Español`
+- [OpenCV Course — freeCodeCamp](https://www.youtube.com/watch?v=oXlwWbU8l2o) `Video` - `Inglés`
 
-  Cuaderno público sobre clasificación y aumentación de imágenes, con opción para ejecutarlo en Colab.
+  Taller con código de manipulación, bordes, dibujos, máscaras y vídeo. Incluye repositorio para seguir la práctica.
 
-- [Tutoriales de OpenCV](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) `Sitio` - `Inglés`
+- [OpenCV — tutoriales de imagen y vídeo — Proyecto OpenCV](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) `Sitio` - `Inglés`
 
-  Guías abiertas sobre imágenes, video, procesamiento clásico y uso de OpenCV desde Python.
+  Documentación con ejemplos de Python para leer imágenes, transformar color, filtrar, interpolar y aplicar operadores morfológicos.
+
+  - [OpenCV-Python: recorrido de tutoriales](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html) `Sitio` - `Inglés`
+
+    Índice formativo de ejemplos Python sobre carga, transformaciones, filtros y operaciones sobre imágenes.
+
+  - [OpenCV: conversiones de espacio de color](https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html) `Sitio` - `Inglés`
+
+    Convierte entre BGR, gris y HSV y usa umbrales de color en un ejemplo.
+
+  - [OpenCV: suavizado y filtros](https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html) `Sitio` - `Inglés`
+
+    Compara promedio, gaussiano, mediana y bilateral con imágenes y código reproducible.
+
+  - [OpenCV: transformaciones geométricas](https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html) `Sitio` - `Inglés`
+
+    Aplica escalado, rotación, transformación afín y perspectiva y explora interpolación con ejemplos.
+
+  - [OpenCV: morfología matemática](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html) `Sitio` - `Inglés`
+
+    Muestra erosión, dilatación, apertura y cierre para limpiar máscaras y detectar estructuras.
 
 - [Python y OpenCV — Universidad Miguel Hernández](https://umh1782.umh.es/python/) `Curso` - `Español`
 
@@ -321,9 +397,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Procesamiento de lenguaje natural
 
-- [Curso de LLM — Hugging Face](https://huggingface.co/learn/llm-course/es/chapter1/1) `Curso` - `Español`
+- [Curso de spaCy (español)](https://course.spacy.io/es/) `Curso` - `Español`
 
-  Lecciones y cuadernos gratuitos sobre tokenización, transformers y ajuste para tareas. La cobertura de la traducción varía por capítulo.
+  Curso en español con ejercicios interactivos de tokenización, reglas, entidades y pipelines.
 
 - [Características lingüísticas — spaCy](https://spacy.io/usage/linguistic-features) `Sitio` - `Inglés`
 
@@ -333,6 +409,10 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Libro gratuito para trabajar con corpus y sentar las bases del procesamiento de texto en Python.
 
+  - [NLTK, capítulo 3: procesamiento de texto crudo](https://www.nltk.org/book/ch03.html) `Libro` - `Inglés`
+
+    Practica Unicode, expresiones regulares, limpieza y segmentación sobre texto.
+
 [Ver más material](material-adicional/procesamiento-de-lenguaje-natural.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
@@ -341,17 +421,49 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Sistemas de recomendación
 
-- [Curso de sistemas de recomendación — Google](https://developers.google.com/machine-learning/recommendation?hl=es-419) `Curso` - `Español`
+- [Curso de sistemas de recomendación — Google for Developers](https://developers.google.com/machine-learning/recommendation?hl=es-419) `Curso` - `Español` - `Inglés`
 
-  Fundamentos de candidatos, filtrado, puntuación y reclasificación.
+  Curso de fundamentos de filtrado, factorización y arquitectura en etapas. La portada está en español y los enlaces seleccionados abren las unidades verificadas en inglés.
 
-- [TensorFlow Recommenders — Inicio rápido](https://www.tensorflow.org/recommenders/examples/quickstart?hl=es-419) `Sitio` - `Español`
+  - [Introducción al curso en inglés — Google](https://developers.google.com/machine-learning/recommendation) `Curso` - `Inglés`
 
-  Cuaderno público en español con código en Python para entrenar un recomendador de películas.
+    Portada inglesa del itinerario, con objetivos y requisitos.
 
-- [Recuperación de candidatos con TensorFlow Recommenders](https://www.tensorflow.org/recommenders/examples/basic_retrieval) `Sitio` - `Inglés`
+  - [Tipos de sistemas de recomendación](https://developers.google.com/machine-learning/recommendation/overview/types) `Curso` - `Inglés`
 
-  Ejercicio práctico que aprende representaciones de usuarios e ítems y evalúa la recuperación.
+    Describe señales de interacción, tipos de filtrado y el papel de las representaciones de usuario e ítem.
+
+  - [Google — Content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics) `Curso` - `Inglés`
+
+    Ejemplo de similitud basada en rasgos mediante producto punto.
+
+  - [Filtrado colaborativo](https://developers.google.com/machine-learning/recommendation/collaborative/basics) `Curso` - `Inglés`
+
+    Desarrolla afinidad a partir de interacciones entre usuarios e ítems y explica qué señales faltan con datos escasos.
+
+  - [Factorización matricial](https://developers.google.com/machine-learning/recommendation/collaborative/matrix) `Curso` - `Inglés`
+
+    Descompone una matriz de preferencias en embeddings y explica el objetivo sobre observaciones conocidas.
+
+  - [Recuperación de candidatos](https://developers.google.com/machine-learning/recommendation/dnn/retrieval) `Curso` - `Inglés`
+
+    Explica cómo seleccionar candidatos de un catálogo grande para reducir el trabajo de ranking.
+
+  - [Scoring de candidatos](https://developers.google.com/machine-learning/recommendation/dnn/scoring) `Curso` - `Inglés`
+
+    Distingue el objetivo de ranking y cómo combinar señales para ordenar los resultados.
+
+  - [Reordenación, diversidad y frescura](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking) `Curso` - `Inglés`
+
+    Explica restricciones, diversidad y frescura en la etapa final y sus compromisos con la relevancia.
+
+- [Volver a evaluar la referencia de popularidad — Yitong Ji, Aixin Sun, Jie Zhang y Chenliang Li](https://arxiv.org/abs/2005.13829) `Paper` - `Inglés`
+
+  Analiza cuándo un ranking por frecuencia es una referencia fuerte y cómo afectan los cambios temporales a la comparación.
+
+- [Fugas temporales en la evaluación de recomendadores — Yitong Ji, Aixin Sun, Jie Zhang y Chenliang Li](https://arxiv.org/abs/2010.11060) `Paper` - `Inglés`
+
+  Compara particiones que respetan o cruzan la cronología global y mide el efecto de usar ítems e interacciones futuras.
 
 [Ver más material](material-adicional/sistemas-de-recomendacion.md)
 
@@ -361,17 +473,65 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Evaluación y despliegue de modelos
 
-- [Dividir el conjunto de datos — Google](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419) `Sitio` - `Español`
+- [Crear una aplicación de datos en Streamlit — Proyecto Streamlit](https://docs.streamlit.io/get-started/tutorials/create-an-app) `Sitio` - `Inglés`
 
-  Explicación abierta de las particiones de entrenamiento, validación y prueba, y del riesgo de fugas de datos.
+  Tutorial con código para ejecutar una aplicación de datos y convertir resultados reproducibles en una interfaz.
 
-- [Precisión, exhaustividad y métricas de clasificación — Google for Developers](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419) `Sitio` - `Español`
+- [scikit-learn — guía de usuario y ejemplos](https://scikit-learn.org/stable/user_guide.html) `Sitio` - `Inglés`
 
-  Introductorio. Ejercicios para interpretar una matriz de confusión, elegir umbrales y razonar sobre clases desbalanceadas.
+  Documentación oficial con una guía temática y ejemplos ejecutables de preparación, evaluación, calibración y selección de modelos.
 
-- [Validación cruzada — scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html) `Sitio` - `Inglés`
+  - [Prevenir fugas y preprocesamiento inconsistente — Proyecto scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) `Sitio` - `Inglés`
 
-  Referencia oficial para validar estimadores con particiones estratificadas, por grupos y temporales.
+    Ejemplos ejecutables de preprocesamiento inconsistente y fuga de datos. Compara código correcto e incorrecto y aplica un pipeline.
+
+  - [Construir variables con un ColumnTransformer y un pipeline — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html) `Sitio` - `Inglés`
+
+    Ejemplo ejecutable con Titanic. Imputa y escala variables numéricas, codifica variables categóricas y ajusta el flujo completo sin mezclar entrenamiento y prueba.
+
+  - [Validación cruzada — scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html) `Sitio` - `Inglés`
+
+    Referencia oficial para validar estimadores con particiones estratificadas, por grupos y temporales.
+
+  - [Visualizar las particiones de validación cruzada — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html) `Sitio` - `Inglés`
+
+    Ejemplo reproducible que visualiza qué observaciones entran en cada partición al separar muestras por grupos, clases o tiempo.
+
+  - [Comparar validación cruzada anidada y no anidada — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) `Sitio` - `Inglés`
+
+    Ejecuta y compara validación cruzada anidada y no anidada para observar el sesgo al utilizar los mismos datos para seleccionar y evaluar.
+
+  - [Métricas y puntuación — scikit-learn](https://scikit-learn.org/stable/modules/model_evaluation.html) `Sitio` - `Inglés`
+
+    Referencia abierta para elegir métricas y funciones de puntuación según la tarea.
+
+  - [Graficar y evaluar calibración de probabilidades — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_curve.html) `Sitio` - `Inglés`
+
+    Ejemplo reproducible que compara curvas de calibración antes y después de ajustar probabilidades y estudia el efecto sobre Brier y log loss.
+
+  - [Ajustar el umbral de clasificación según costos — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html) `Sitio` - `Inglés`
+
+    Ejemplo de ajuste del umbral con costos de error y validación. Contrasta el umbral por defecto con un umbral que cambia la decisión de negocio.
+
+  - [scikit-learn: calibración de probabilidades](https://scikit-learn.org/stable/modules/calibration.html) `Sitio` - `Inglés`
+
+    Explica diagramas de confiabilidad, calibradores y separación de datos al ajustar probabilidades.
+
+  - [scikit-learn: F1, macro, micro y por clase](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html) `Sitio` - `Inglés`
+
+    Explica la fórmula y el efecto de los promedios con ejemplos multiclase y multietiqueta.
+
+  - [scikit-learn: conteos y TF-IDF para texto](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) `Sitio` - `Inglés`
+
+    Desarrolla la vectorización de documentos, n-gramas, pesos TF-IDF y normalización con código.
+
+  - [scikit-learn: clasificación de texto con rasgos dispersos](https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html) `Sitio` - `Inglés`
+
+    Vectoriza documentos, entrena clasificadores con rasgos dispersos y compara calidad y costo.
+
+- [Optimum ONNX: cuantización de modelos de texto — Hugging Face](https://huggingface.co/docs/optimum-onnx/onnxruntime/usage_guides/quantization) `Sitio` - `Inglés`
+
+  Recorre cuantización estática y dinámica de un modelo Transformer con ONNX Runtime. Compara la calidad y latencia en el entorno objetivo.
 
 [Ver más material](material-adicional/evaluacion-y-despliegue-de-modelos.md)
 
@@ -463,13 +623,13 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Módulo gratuito sobre modelos de servicio y responsabilidad compartida. La lectura no requiere una suscripción.
 
+- [Snowflake in 20 minutes — Snowflake](https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes) `Curso` - `Inglés`
+
+  Tutorial con datos de muestra que crea un warehouse, carga archivos, consulta tablas y limpia recursos. Para ejecutar los pasos se necesita una cuenta Snowflake o una prueba.
+
 - [Inicio rápido de PySpark — Apache Spark](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) `Sitio` - `Inglés`
 
   Material abierto con cuadernos sobre DataFrames de Spark, agrupaciones y SQL distribuido.
-
-- [Tutoriales de Apache Airflow](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html) `Sitio` - `Inglés`
-
-  Guías oficiales y gratuitas para definir dependencias y ejecutar flujos de trabajo con DAGs.
 
 [Ver más material](material-adicional/ingenieria-de-datos.md)
 
@@ -713,6 +873,14 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
   Libro abierto con ejemplos en Python sobre exploración, modelos de referencia, predicción y evaluación temporal.
 
+  - [Forecasting en Python, capítulo de gráficos temporales — Rob J. Hyndman y colaboradores](https://otexts.com/fpppy/02-graphics.html) `Libro` - `Inglés`
+
+    Capítulo 2 de Forecasting: Principles and Practice, the Pythonic Way. Explora la tendencia, estacionalidad y autocorrelación con series y ejercicios en Python.
+
+  - [Forecasting en Python, capítulo de métodos base y evaluación — Rob J. Hyndman y colaboradores](https://otexts.com/fpppy/05-toolbox.html) `Libro` - `Inglés`
+
+    Capítulo 5 de Forecasting: Principles and Practice, the Pythonic Way. Construye pronósticos de referencia, revisa residuos y puntúa modelos con origen móvil.
+
 - [Econometría de series temporales — Jesús Gonzalo, UC3M](https://economia.uc3m.es/jgonzalo/teaching/TecnicasEconometricas.html) `Curso` - `Español`
 
   Material de clase sobre series temporales. Incluye modelos dinámicos y lecturas complementarias en inglés.
@@ -868,8 +1036,25 @@ Registra el nivel, el acceso y la prioridad de la URL en [`assets/recursos.json`
 - **Nivel.** Usa `principiante` para fundamentos, `intermedio` cuando se requieren bases y `avanzado` para especialización o investigación.
 - **Acceso.** Usa `gratuito` si el material principal está disponible sin pagar, incluso si requiere una cuenta o cobra por un certificado opcional. Usa `parcial` si solo una parte educativa está abierta o el acceso depende de una prueba. Usa `pago` si el recurso principal del enlace requiere compra o suscripción. Comprueba los términos antes de etiquetar.
 - **Prioridad.** Usa `esencial` para el recorrido principal y `complementario` para práctica, refuerzo o profundización.
+- **Uso.** Registra `formacion` para cursos o libros con una progresión, `practica` para ejercicios y proyectos, `consulta` para referencias y `datos` para datasets o catálogos. La procedencia del semillero se indica por separado.
 
 Cuando una ruta cite la misma URL, la ficha se reutiliza automáticamente. Si el mismo recurso ya está registrado con una variante de URL, añade esa variante como clave y usa la URL de la ficha como valor. El alias apunta directamente a una ficha y conserva el enlace original del Markdown.
+
+### Agrupar capítulos, módulos y laboratorios
+
+Reserva una ficha principal para el curso, libro o unidad formativa. Escribe cada parte debajo de esa ficha con dos espacios antes del guion y, si tiene descripción, cuatro espacios antes del texto. Este ejemplo muestra la semana de consultas del curso CS50 SQL.
+
+```markdown
+- [CS50 SQL — Harvard](https://cs50.harvard.edu/sql/) `Curso` - `Inglés`
+
+  Curso abierto con clases, ejercicios y proyecto final.
+
+  - [Semana 0: consultas](https://cs50.harvard.edu/sql/weeks/0/) `Curso` - `Inglés`
+
+    Practica filtros y agregaciones en SQLite.
+```
+
+En la ficha de `assets/recursos.json`, agrega un objeto `partes` indexado por las URLs de esas lecciones. Cada entrada conserva sus atributos de nivel, acceso, prioridad, uso y autor cuando corresponda. Los roadmaps pueden usar `ref:` con la URL exacta de la parte. El sitio muestra el contenido agrupado dentro de la ficha principal.
 
 Para una aportación interna, usa `"procedencia": "semillero"` en la ficha JSON. Si forma parte de una serie, agrega `serie`, `sesion` con el número de clase y `duracion` en formato `H:MM:SS` cuando se pueda comprobar. Si hay ejercicio y solución, usa el ejercicio como URL de la ficha, registra `solucion` con la segunda URL e incluye ambos enlaces en la descripción Markdown.
 
@@ -879,7 +1064,7 @@ Si ninguna temática existente cubre la necesidad, añade un título `##` en el 
 
 Ordena por nivel y prioridad. Coloca los tres primeros recursos en el README y los demás en un archivo de `material-adicional/` enlazado con `[Ver más material](material-adicional/nombre.md)`. Mantén los identificadores de las temáticas que ya existen. Consulta la [guía de rutas y especializaciones](roadmaps/README.md#cómo-agregar-rutas-y-categorías-al-árbol).
 
-Comprueba el acceso y el idioma real del recurso antes de incorporarlo. Prioriza material abierto, fuentes oficiales y ejercicios. Conserva las charlas del semillero y las atribuciones de quienes recomiendan los recursos.
+Abre el material y comprueba la profundidad, la práctica, el acceso y el idioma real. Prioriza recursos abiertos que permitan aprender de forma autónoma. Las referencias técnicas sirven para consulta y ampliación. Asocia capítulos, lecciones o ejercicios con el conocimiento que enseñan. Conserva las aportaciones del semillero y las atribuciones de quienes recomiendan los recursos.
 
 ### Validar y previsualizar
 
