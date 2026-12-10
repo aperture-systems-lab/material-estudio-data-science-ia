@@ -18,40 +18,40 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
 
 - Ciclo de un modelo `#aprendizaje-automático`
   entrenar, validar y reentrenar
-- MLflow `clave`
+- MLflow `clave` `#operaciones-de-aprendizaje-automático`
   experimentos y registro de modelos
-- DVC
+- DVC `#operaciones-de-aprendizaje-automático`
   versionar datos
 
 ## Despliegue
 
-- Código con tests `clave`
+- Código con tests `clave` `#servicios-web`
   del notebook al paquete
   - [Made With ML](https://madewithml.com/) `Curso` - `Inglés`
-- API del modelo `clave`
+- API del modelo `clave` `#servicios-web`
   FastAPI con baja latencia
   - [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
-- Docker `clave`
+- Docker `clave` `#entrega-de-software`
   imágenes pequeñas
   - [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
 
 ## Automatización
 
-- GitHub Actions `clave`
+- GitHub Actions `clave` `#entrega-de-software`
   probar y desplegar en cada PR
   - [GitHub Actions Tutorial — TechWorld with Nana](https://www.youtube.com/watch?v=R8_veQiYBjI) `Video` - `Inglés`
-- AWS `clave`
+- AWS `clave` `#entrega-de-software`
   S3, ECR y SageMaker
   - [AWS Skill Builder](https://skillbuilder.aws/) `Curso` - `Inglés`
-- Kubernetes
+- Kubernetes `#operaciones-de-aprendizaje-automático`
   desplegar y autoescalar
   - [Kubernetes Tutorial for Beginners — TechWorld with Nana](https://www.youtube.com/watch?v=X48VuDVv0do) `Video` - `Inglés`
 
 ## Monitoreo
 
-- Métricas y alertas `clave`
+- Métricas y alertas `clave` `#operaciones-de-aprendizaje-automático`
   Prometheus y Grafana
-- Drift `clave`
+- Drift `clave` `#operaciones-de-aprendizaje-automático`
   cuando los datos cambian
   - [ML Observability Course — Evidently](https://www.evidentlyai.com/ml-observability-course) `Curso` - `Inglés`
 

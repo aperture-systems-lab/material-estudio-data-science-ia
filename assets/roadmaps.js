@@ -59,7 +59,8 @@ function leerRoadmap(md, id) {
     if (mt) {
       const marcas = tags(mt[1]);
       const titulo = mt[1].replace(/`[^`]+`/g, '').trim();
-      let base = slug(titulo) || 'tema';
+      const idFijo = marcas.find((x) => /^id:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x))?.slice(3);
+      const base = idFijo || slug(titulo) || 'tema';
       let clave = base;
       for (let n = 2; usados.has(clave); n++) clave = `${base}-${n}`;
       usados.add(clave);

@@ -10,7 +10,6 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 
 - Álgebra lineal y cálculo `clave` `#matemáticas-y-estadística`
   matrices, gradientes y descenso
-  - [Mathematics for Machine Learning (libro)](https://mml-book.github.io/) `Libro` - `Inglés`
 - Probabilidad `clave`
   verosimilitud, entropía y KL
   - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
@@ -24,13 +23,12 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 - PyTorch `clave` `#redes-neuronales`
   tu propio bucle de entrenamiento
   - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
-- Zero to Hero `clave`
+- Zero to Hero `clave` `#modelos-de-lenguaje`
   de backprop a GPT con Karpathy
-  - [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
 
 ## Modelos de lenguaje
 
-- CS224N NLP `clave`
+- CS224N NLP `clave` `#procesamiento-de-lenguaje-natural`
   el curso de NLP de referencia
   - [Stanford CS224N: NLP with Deep Learning (2023)](https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4) `Video` - `Inglés`
 - CS336 LLM desde cero `clave` `#modelos-de-lenguaje`
@@ -43,7 +41,7 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 
 ## Post-entrenamiento
 
-- Fine-tuning `clave`
+- Fine-tuning `clave` `#modelos-de-lenguaje`
   enseñar a seguir instrucciones
   - [Hugging Face — LLM Course](https://huggingface.co/learn/llm-course) `Curso` - `Inglés`
 - RL y RLHF `clave`
@@ -55,8 +53,7 @@ Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
 
 - Leer papers `clave` `#investigación`
   en tres pasadas
-  - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) `Paper` - `Inglés`
-- Evaluar bien `clave`
+- Evaluar bien `clave` `#aplicaciones-de-ia`
   semillas, ablations y benchmarks
   - [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) `Repo` - `Inglés`
 - Más cursos de Stanford `opcional`

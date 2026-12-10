@@ -10,7 +10,7 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 - Python `clave` `#programación`
   tipos, clases y async
-- FastAPI `clave`
+- FastAPI `clave` `#servicios-web`
   tu app como API
   - [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
 - Git `#control-de-versiones`
@@ -20,7 +20,6 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 - Cómo funciona un LLM `#modelos-de-lenguaje`
   tokens, contexto y costo
-  - [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
 - Prompting `clave`
   instrucciones claras y con ejemplos
   - [Prompt Engineering Interactive Tutorial — Anthropic](https://github.com/anthropics/prompt-eng-interactive-tutorial) `Curso` - `Inglés`
@@ -30,23 +29,23 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 ## Búsqueda
 
-- Embeddings `clave`
+- Embeddings `clave` `#aplicaciones-de-ia`
   texto convertido en vectores
   - [The Illustrated Word2vec — Jay Alammar](https://jalammar.github.io/illustrated-word2vec/) `Sitio` - `Inglés`
 - Base vectorial `clave`
   pgvector en el Postgres que ya tienes
   - [Vector Databases: from Embeddings to Applications — DeepLearning.AI](https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/) `Curso` - `Inglés`
-- Chunking
+- Chunking `#aplicaciones-de-ia`
   partir documentos en trozos útiles
   - [Pinecone — Chunking Strategies for LLM Applications](https://www.pinecone.io/learn/chunking-strategies/) `Sitio` - `Inglés`
 
 ## Agentes
 
-- Patrones de agentes `clave`
+- Patrones de agentes `clave` `#aplicaciones-de-ia`
   cadena, router y orquestador
   - [Anthropic — Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) `Sitio` - `Inglés`
   - [An Illustrated Guide to AI Agents (código del libro)](https://github.com/HandsOnLLM/An-Illustrated-Guide-To-AI-Agents) `Repo` - `Inglés`
-- MCP `clave`
+- MCP `clave` `#aplicaciones-de-ia`
   herramientas que cualquier agente usa
   - [MCP Course — Hugging Face](https://huggingface.co/learn/mcp-course) `Curso` - `Inglés`
 - LangGraph
@@ -55,19 +54,19 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 ## Despliegue
 
-- Evals `clave`
+- Evals `clave` `#aplicaciones-de-ia`
   medir antes de cambiar un prompt
   - [Your AI Product Needs Evals — Hamel Husain](https://hamel.dev/blog/posts/evals/) `Sitio` - `Inglés`
 - Guardrails
   frenar prompt injection
   - [OWASP Top 10 para aplicaciones LLM](https://genai.owasp.org/llm-top-10/) `Sitio` - `Inglés`
-- Docker y CI/CD
+- Docker y CI/CD `#entrega-de-software`
   desplegar con tests y evals
   - [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
 
 ## Proyecto
 
-- Asistente con RAG `clave`
+- Asistente con RAG `clave` `#aplicaciones-de-ia`
   sobre documentos reales y con evals
   - [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español`
 - Agente con MCP

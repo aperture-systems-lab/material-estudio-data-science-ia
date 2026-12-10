@@ -1,15 +1,5 @@
 # Matemáticas y estadística — Material adicional
 
-- [Mathematics for Machine Learning and Data Science](https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science) `Curso` - `Inglés`
-
-- [Khan Academy — Estadística y probabilidad](https://www.khanacademy.org/math/statistics-probability) `Curso` - `Inglés`
-
-  Ideal para complementar con ejercicios prácticos y afianzar conceptos. *Recomendado por Datogami.*
-
-- [Harvard STAT110 — Videos](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo) `Video` - `Inglés`
-
-  El mejor curso universitario gratuito de probabilidad (Joe Blitzstein). 34 clases completas en YouTube. *Recomendado por Datogami.*
-
 - [Introduction to Probability — Blitzstein & Hwang](https://probabilitybook.net/) `Libro` - `Inglés`
 
   El libro del curso STAT110 de Harvard, disponible gratis en PDF. *Recomendado por Datogami.*
@@ -18,28 +8,22 @@
 
   Estadística explicada desde Python, gratuito. Muy práctico para programadores. *Recomendado por Datogami.*
 
-- [Practical Statistics for Data Scientists](https://www.oreilly.com/library/view/practical-statistics-for/9781492072935/) `Libro` - `Inglés`
+- [Estadística y probabilidad — Khan Academy](https://es.khanacademy.org/math/statistics-probability) `Curso` - `Español`
 
-  El libro más usado en la industria para estadística aplicada a ciencia de datos. Con ejemplos en R y Python. *Recomendado por Datogami.*
+  Lecciones y práctica de estadística descriptiva, distribuciones e inferencia. El material se puede consultar gratis.
 
-- [All of Statistics — Wasserman](https://www.stat.cmu.edu/~larry/all-of-statistics/) `Libro` - `Inglés`
+- [OpenIntro Statistics](https://www.openintro.org/book/os/) `Libro` - `Inglés`
 
-  Referencia rigurosa para inferencia estadística. PDF gratuito disponible online. *Recomendado por Datogami.*
+  Libro abierto con problemas, datos y laboratorios para inferencia y regresión.
 
-- [Seeing Theory](https://seeing-theory.brown.edu/) `Sitio` - `Inglés`
+- [STAT110 — Harvard](https://stat110.hsites.harvard.edu/) `Curso` - `Inglés`
 
-  Visualizaciones interactivas de los conceptos clave de probabilidad y estadística. *Recomendado por Datogami.*
+  Intermedio. Joe Blitzstein reúne clases, materiales y conexiones con el libro del curso sobre probabilidad condicional, distribuciones y esperanza.
 
-- [CrashCourse Statistics](https://www.youtube.com/playlist?list=PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr) `Video` - `Inglés`
+- [Álgebra lineal — Khan Academy](https://es.khanacademy.org/math/linear-algebra) `Curso` - `Español`
 
-  Serie divulgativa de videos cortos sobre estadística aplicada a la vida real. *Recomendado por Datogami.*
+  Introductorio. Introduce vectores, matrices y transformaciones lineales antes de estudiar sus aplicaciones al modelado.
 
-- [Linear Algebra — Notas de clase de Terence Tao](https://terrytao.wordpress.com/wp-content/uploads/2016/12/linear-algebra-notes.pdf) `Libro` - `Inglés`
+- [Seeing Theory — Universidad de Brown](https://seeing-theory.brown.edu/es.html) `Sitio` - `Español`
 
-  Notas del curso de **álgebra lineal** de Terence Tao en UCLA (Math 115A), gratis en PDF. Van desde espacios vectoriales y transformaciones lineales hasta valores propios, diagonalización, ortogonalidad (Gram-Schmidt) y operadores adjuntos. Es un enfoque riguroso, con demostraciones, para quien quiera entender la teoría a fondo.
-
-- [Abakcus — Free Math Textbooks](https://abakcus.com/book-lists/free-math-textbooks) `Libro` - `Inglés`
-
-  Lista de libros de texto de matemáticas gratuitos escritos por matemáticos universitarios: álgebra lineal, cálculo, probabilidad, análisis y mucho más.
-
-[Volver al README](../README.md#matemáticas-y-estadística)
+  Introductorio e intermedio. Visualizaciones interactivas de probabilidad, distribuciones e inferencia. *Recomendado por Datogami.*

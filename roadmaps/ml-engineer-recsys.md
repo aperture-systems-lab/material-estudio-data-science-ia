@@ -17,21 +17,21 @@ Construye los sistemas que deciden qué ve cada usuario
 
 - Álgebra lineal `clave` `#matemáticas-y-estadística`
   producto punto y factorización
-- El problema `clave`
+- El problema `clave` `#sistemas-de-recomendación`
   feedback y arranque en frío
   - [Google — Recommendation Systems](https://developers.google.com/machine-learning/recommendation) `Curso` - `Inglés`
-- Filtrado colaborativo `clave`
+- Filtrado colaborativo `clave` `#sistemas-de-recomendación`
   usuarios parecidos y ALS
-- Por contenido
+- Por contenido `#sistemas-de-recomendación`
   ítems parecidos
   - [Google — Content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics) `Curso` - `Inglés`
 
 ## Evaluación
 
-- Métricas offline `clave`
+- Métricas offline `clave` `#sistemas-de-recomendación`
   Recall@K y NDCG con split temporal
   - [Evidently — NDCG y métricas de ranking](https://www.evidentlyai.com/ranking-metrics/ndcg-metric) `Sitio` - `Inglés`
-- A/B testing `clave`
+- A/B testing `clave` `#matemáticas-y-estadística`
   la prueba de verdad
   - [Trustworthy Online Controlled Experiments](https://experimentguide.com/) `Libro` - `Inglés`
 
@@ -40,7 +40,7 @@ Construye los sistemas que deciden qué ve cada usuario
 - PyTorch `clave` `#redes-neuronales`
   el estándar para redes
   - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
-- Two-Tower `clave`
+- Two-Tower `clave` `#sistemas-de-recomendación`
   una torre por usuario y otra por ítem
   - [Deep Neural Networks for YouTube Recommendations](https://research.google/pubs/deep-neural-networks-for-youtube-recommendations/) `Paper` - `Inglés`
 - Ranking
@@ -49,13 +49,13 @@ Construye los sistemas que deciden qué ve cada usuario
 
 ## Despliegue
 
-- Candidatos y ranking `clave`
+- Candidatos y ranking `clave` `#sistemas-de-recomendación`
   rápido primero, preciso después
   - [System Design for Recommendations and Search — Eugene Yan](https://eugeneyan.com/writing/system-design-for-discovery/) `Sitio` - `Inglés`
 - Búsqueda vectorial `clave`
   vecinos aproximados con Faiss
   - [Faiss: The Missing Manual — Pinecone](https://www.pinecone.io/learn/series/faiss/) `Sitio` - `Inglés`
-- Serving
+- Serving `#evaluación-y-despliegue-de-modelos`
   responder en milisegundos
 
 ## Proyecto

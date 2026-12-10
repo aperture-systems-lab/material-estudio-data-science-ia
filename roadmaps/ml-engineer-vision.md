@@ -14,7 +14,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   imágenes como matrices y operaciones vectorizadas
 - Git `#control-de-versiones`
   versionar el código y trabajar en equipo
-- OpenCV `clave`
+- OpenCV `clave` `#visión-por-computador`
   leer, transformar y procesar imágenes y video
   - [OpenCV — Get Started](https://opencv.org/get-started/) `Sitio` - `Inglés`
   - [OpenCV Course — freeCodeCamp](https://www.youtube.com/watch?v=oXlwWbU8l2o) `Video` - `Inglés`
@@ -23,7 +23,6 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 
 - Álgebra lineal `clave` `#matemáticas-y-estadística`
   matrices, tensores y transformaciones
-  - [Mathematics for Machine Learning](https://mml-book.github.io/) `Libro` - `Inglés`
 - Cálculo y optimización `clave`
   gradientes, regla de la cadena y descenso de gradiente
 - Aprendizaje automático `clave` `#aprendizaje-automático`
@@ -34,7 +33,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 
 - Representación de imágenes `clave`
   píxeles, canales RGB, HSV y escala de grises
-- Filtros y transformaciones `clave`
+- Filtros y transformaciones `clave` `#visión-por-computador`
   convoluciones, bordes, interpolación y cambios geométricos
 - Visión clásica
   umbralización, operaciones morfológicas y descriptores
@@ -48,19 +47,19 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 - CNN y ResNet `clave`
   convoluciones, pooling y conexiones residuales
   - [Stanford CS231n: Deep Learning for Computer Vision](https://cs231n.stanford.edu/schedule.html) `Curso` - `Inglés`
-- Transfer learning `clave`
+- Transfer learning `clave` `#visión-por-computador`
   ajustar modelos preentrenados a nuevos datos
   - [Transfer Learning for Computer Vision — PyTorch](https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial) `Sitio` - `Inglés`
 
 ## Visión por computador
 
-- Clasificación `clave`
+- Clasificación `clave` `#visión-por-computador`
   identificar qué aparece en una imagen
   - [Community Computer Vision Course — Hugging Face](https://huggingface.co/learn/computer-vision-course/en/unit0/welcome/welcome) `Curso` - `Inglés`
-- Detección de objetos `clave`
+- Detección de objetos `clave` `#visión-por-computador`
   localizar objetos con YOLO, Faster R-CNN o DETR; cajas y NMS cuando corresponda
   - [Ultralytics — Guías de YOLO](https://docs.ultralytics.com/es/guides) `Sitio` - `Español`
-- Segmentación `clave`
+- Segmentación `clave` `#visión-por-computador`
   máscaras semánticas y por instancia; U-Net y Mask R-CNN
   - [TorchVision Object Detection Finetuning Tutorial — PyTorch](https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial) `Sitio` - `Inglés`
 
@@ -69,9 +68,9 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 - Etiquetado y calidad `clave`
   cajas, máscaras, clases desbalanceadas y formatos COCO y YOLO
   - [CVAT — Documentación](https://docs.cvat.ai/docs/) `Sitio` - `Inglés`
-- Partición y aumentación `clave`
+- Partición y aumentación `clave` `#evaluación-y-despliegue-de-modelos`
   separar entrenamiento, validación y prueba por origen cuando corresponda; aumentar solo entrenamiento y transformar las etiquetas junto a las imágenes
-- Métricas `clave`
+- Métricas `clave` `#evaluación-y-despliegue-de-modelos`
   F1 para clasificación, IoU y mAP para detección, mIoU y Dice para segmentación
   - [Ultralytics — Guías de evaluación de modelos](https://docs.ultralytics.com/guides) `Sitio` - `Inglés`
 - Análisis de errores `clave`
@@ -92,13 +91,13 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 
 ## Despliegue
 
-- ONNX y ONNX Runtime `clave`
+- ONNX y ONNX Runtime `clave` `#evaluación-y-despliegue-de-modelos`
   exportar modelos y comprobar que sus predicciones se conservan
   - [ONNX Runtime — Get Started with Python](https://onnxruntime.ai/docs/get-started/with-python.html) `Sitio` - `Inglés`
-- Optimización de inferencia `clave`
+- Optimización de inferencia `clave` `#evaluación-y-despliegue-de-modelos`
   medir latencia, FPS, memoria y calidad antes y después de optimizar; FP16 e INT8
   - [ONNX Runtime — Quantize ONNX models](https://onnxruntime.ai/docs/how-to/quantization.html) `Sitio` - `Inglés`
-- FastAPI y Docker `clave`
+- FastAPI y Docker `clave` `#entrega-de-software`
   servir imágenes por API, validar entradas y empaquetar el modelo con su preprocesamiento
   - [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
   - [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
@@ -108,11 +107,10 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 
 ## MLOps
 
-- MLflow y DVC
+- MLflow y DVC `#operaciones-de-aprendizaje-automático`
   registrar experimentos, versiones de datos y modelos reproducibles
-  - [MLflow — Experiment Tracking](https://mlflow.org/docs/latest/ml/tracking/) `Sitio` - `Inglés`
   - [DVC — Get Started](https://dvc.org/doc/start) `Sitio` - `Inglés`
-- Tests y monitoreo `clave`
+- Tests y monitoreo `clave` `#operaciones-de-aprendizaje-automático`
   probar el pipeline de inferencia, vigilar latencia y detectar cambios de iluminación, cámaras o distribución de imágenes
   - [Full Stack Deep Learning (2022)](https://fullstackdeeplearning.com/course/2022/) `Curso` - `Inglés`
 

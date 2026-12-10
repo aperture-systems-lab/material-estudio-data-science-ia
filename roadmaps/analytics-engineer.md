@@ -10,14 +10,12 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 
 - SQL `clave` `#bases-de-datos`
   ventanas, CTEs y SQL modular
-  - [Mode Analytics — SQL Tutorial](https://mode.com/sql-tutorial/) `Sitio` - `Inglés`
-- Rendimiento
+- Rendimiento `#bases-de-datos`
   consultas rápidas y baratas
-  - [Use The Index, Luke (español)](https://use-the-index-luke.com/es) `Libro` - `Español`
 
 ## Modelado
 
-- Modelo dimensional `clave`
+- Modelo dimensional `clave` `#ingeniería-de-datos`
   hechos, dimensiones y estrella
   - [Kimball — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) `Sitio` - `Inglés`
 - Capas
@@ -28,24 +26,24 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 - Snowflake `clave`
   roles, stages y costos
   - [Snowflake — Guías para desarrolladores (Quickstarts)](https://www.snowflake.com/en/developers/guides/) `Curso` - `Inglés`
-- BigQuery `alternativa`
+- BigQuery `alternativa` `#ingeniería-de-datos`
   la opción de Google
   - [Kaggle Learn — Intro to SQL (con BigQuery)](https://www.kaggle.com/learn/intro-to-sql) `Curso` - `Inglés`
 
 ## Transformación
 
-- Modelos `clave`
+- Modelos `clave` `#ingeniería-de-datos`
   SQL versionado y encadenado
   - [dbt Fundamentals — dbt Learn](https://learn.getdbt.com/courses/dbt-fundamentals) `Curso` - `Inglés`
-- Tests y docs `clave`
+- Tests y docs `clave` `#ingeniería-de-datos`
   cada tabla probada y explicada
-- Git y CI `clave` `#control-de-versiones`
+- Git y CI `clave` `#entrega-de-software`
   dbt corre en cada PR
   - [GitHub Actions Tutorial — TechWorld with Nana](https://www.youtube.com/watch?v=R8_veQiYBjI) `Video` - `Inglés`
 
 ## Visualización
 
-- Power BI `clave` `#visualización-de-datos`
+- Power BI `clave` `#inteligencia-de-negocios`
   modelo semántico y DAX
   - [Power BI — Rutas de aprendizaje (español)](https://learn.microsoft.com/es-es/training/powerplatform/power-bi) `Curso` - `Español`
 - Hablar con el negocio

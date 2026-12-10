@@ -55,6 +55,8 @@ Las etapas se nombran por disciplina (`Programación`, `Estadística`, `Limpieza
 
 Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enlaza a una sección de la web del material
 
+Al renombrar un tema, conserva su enlace y el progreso con la marca `id:identificador-anterior`. Usa minúsculas ASCII, números y guiones y comprueba que el identificador sea único dentro de la ruta.
+
 El robot lleva oficios (`casco`, `gafas`, `grafica`, `corbatin`, `lapiz`, `audifonos`, `lupa`, `llave`, `birrete`) y un objeto al lado (`barras`, `campana`, `tuberia`, `computador`, `contenedores`, `papers`, `estante`, `camara`, `robotito`)
 
 Si agregas un canal o una playlist de YouTube, corre `python scripts/imagenes.py` para guardar su miniatura

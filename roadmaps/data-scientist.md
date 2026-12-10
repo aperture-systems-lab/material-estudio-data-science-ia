@@ -18,7 +18,6 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 
 - pandas `clave` `#programación-científica`
   unir, limpiar y agrupar
-  - [Python for Data Analysis — Wes McKinney](https://wesmckinney.com/book/) `Libro` - `Inglés`
 - Datos faltantes y atípicos `#limpieza-de-datos`
   decidir qué hacer con ellos
 
@@ -27,11 +26,10 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 - Inferencia `clave` `#matemáticas-y-estadística`
   intervalos y pruebas de hipótesis
   - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
-- Regresión `clave`
+- Regresión `clave` `#aprendizaje-automático`
   interpretar coeficientes
   - [An Introduction to Statistical Learning](https://www.statlearning.com) `Libro` - `Inglés`
-  - [Statistical Learning with R (Stanford)](https://www.youtube.com/playlist?list=PLoROMvodv4rOzrYsAxzQyHb8n_RWNuS1e) `Video` - `Inglés`
-- A/B testing `clave`
+- A/B testing `clave` `#matemáticas-y-estadística`
   tamaño de muestra y poder
   - [Trustworthy Online Controlled Experiments](https://experimentguide.com/) `Libro` - `Inglés`
 
@@ -42,7 +40,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - [CS229 Cheatsheets — Shervine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
 - Gradient boosting `clave`
   XGBoost y LightGBM
-- Interpretabilidad
+- Interpretabilidad `#evaluación-y-despliegue-de-modelos`
   explicar el modelo con SHAP
   - [Interpretable Machine Learning — Christoph Molnar](https://christophm.github.io/interpretable-ml-book/) `Libro` - `Inglés`
 
@@ -50,8 +48,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 
 - Storytelling `clave` `#visualización-de-datos`
   una gráfica, un mensaje
-  - [Storytelling con datos — Cole Nussbaumer Knaflic](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321) `Libro` - `Español`
-- Entregar el modelo
+- Entregar el modelo `#evaluación-y-despliegue-de-modelos`
   tabla, API o dashboard
   - [MLOps for Data Scientists](https://github.com/Future-Proof-DS/mlops-for-data-scientists) `Repo` - `Inglés`
 

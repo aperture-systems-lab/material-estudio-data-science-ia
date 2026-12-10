@@ -47,5 +47,3 @@
 - [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) `Paper` - `Inglés`
 
   Zheng et al., 2023. Un LLM como juez coincide con humanos más del 80 % de las veces, y tiene sesgos medibles.
-
-[Volver al README](../README.md#investigación)

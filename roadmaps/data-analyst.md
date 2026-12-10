@@ -18,13 +18,13 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 ## Excel
 
-- Fórmulas y tablas `clave`
+- Fórmulas y tablas `clave` `#inteligencia-de-negocios`
   BUSCARX, SUMAR.SI.CONJUNTO, fechas, filtros y referencias
   - [Análisis de datos en Excel — Microsoft](https://support.microsoft.com/es-es/excel/analyze-data-in-excel) `Sitio` - `Español`
-- Tablas dinámicas `clave`
+- Tablas dinámicas `clave` `#inteligencia-de-negocios`
   resumir y comparar datos sin programar
   - [Tablas dinámicas y gráficos dinámicos — Microsoft](https://support.microsoft.com/es-es/excel/overview-of-pivottables-and-pivotcharts) `Sitio` - `Español`
-- Power Query `clave`
+- Power Query `clave` `#inteligencia-de-negocios`
   importar, unir y transformar datos de forma repetible
   - [Power Query y Power Pivot en Excel — Microsoft](https://support.microsoft.com/es-es/excel/learn-to-use-power-query-and-power-pivot-in-excel) `Sitio` - `Español`
 
@@ -33,10 +33,9 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 - Consultas básicas `clave` `#bases-de-datos`
   SELECT, WHERE, GROUP BY, HAVING y agregaciones
   - [Kaggle Learn — Intro to SQL](https://www.kaggle.com/learn/intro-to-sql) `Curso` - `Inglés`
-- Consultas entre tablas `clave`
+- Consultas entre tablas `clave` `#bases-de-datos`
   JOINs, subconsultas, CTEs y control de duplicados
-  - [Mode Analytics — SQL Tutorial](https://mode.com/sql-tutorial/) `Sitio` - `Inglés`
-- Funciones de ventana `clave`
+- Funciones de ventana `clave` `#bases-de-datos`
   rankings, acumulados y comparaciones entre periodos
   - [Kaggle Learn — Advanced SQL](https://www.kaggle.com/learn/advanced-sql) `Curso` - `Inglés`
 
@@ -45,9 +44,9 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 - Estadística descriptiva `clave` `#matemáticas-y-estadística`
   media, mediana, varianza, cuantiles y distribuciones
   - [OpenIntro Statistics](https://www.openintro.org/book/os/) `Libro` - `Inglés`
-- Probabilidad y muestreo `clave`
+- Probabilidad y muestreo `clave` `#matemáticas-y-estadística`
   representatividad, sesgos y variabilidad muestral
-- Inferencia estadística `clave`
+- Inferencia estadística `clave` `#matemáticas-y-estadística`
   intervalos de confianza, pruebas de hipótesis y tamaño del efecto
   - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
 - Correlación y regresión
@@ -60,16 +59,13 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 - Python `clave` `#programación`
   funciones, estructuras de datos y notebooks
-  - [Python for Everybody — Dr. Chuck](https://www.py4e.com/) `Curso` - `Inglés`
 - NumPy y pandas `clave` `#programación-científica`
   transformar, agrupar y combinar tablas
-  - [Python for Data Analysis — Wes McKinney](https://wesmckinney.com/book/) `Libro` - `Inglés`
   - [Kaggle Learn — Pandas](https://www.kaggle.com/learn/pandas) `Curso` - `Inglés`
 - Git `#control-de-versiones`
   versionar análisis y documentar cambios
-- R `alternativa`
-  tidyverse para análisis estadístico y visualización
-  - [R for Data Science — Hadley Wickham y otros](https://r4ds.hadley.nz/) `Libro` - `Inglés`
+- Práctica de análisis en Python `alternativa` `id:r` `#programación-científica`
+  integra importación, transformación y resumen en un cuaderno reproducible
 
 ## Limpieza de datos
 
@@ -95,13 +91,13 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 ## Business Intelligence
 
-- Power BI `clave` `#visualización-de-datos`
+- Power BI `clave` `#inteligencia-de-negocios`
   conectar y transformar fuentes de datos
   - [Preparación de datos para el análisis con Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/prepare-data-power-bi/) `Curso` - `Español`
-- Modelado dimensional `clave`
+- Modelado dimensional `clave` `#ingeniería-de-datos`
   tablas de hechos y dimensiones, relaciones y esquema estrella
   - [Modelar datos con Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/model-data-power-bi/) `Curso` - `Español`
-- DAX `clave`
+- DAX `clave` `#inteligencia-de-negocios`
   medidas, CALCULATE, contexto de filtro e inteligencia de tiempo
   - [Uso de DAX en los modelos semánticos de Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/training/paths/dax-power-bi/) `Curso` - `Español`
 - Dashboards `clave`
@@ -124,12 +120,10 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 ## Proyecto
 
-- Análisis de ventas `clave`
+- Análisis de ventas `clave` `#conjuntos-de-datos`
   limpiar en Excel o Python, consultar con SQL y construir un dashboard de ventas, margen y crecimiento
-  - [Kaggle — Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés`
 - Análisis de datos abiertos de Colombia `clave` `#conjuntos-de-datos`
   plantear una pregunta sobre empleo, educación o salud, hacer un EDA y publicar un informe reproducible con limitaciones
-  - [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español`
 
 ## A postularse
 

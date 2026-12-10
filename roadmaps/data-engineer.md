@@ -18,38 +18,38 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
 
 ## Almacenamiento
 
-- Modelo dimensional `clave`
+- Modelo dimensional `clave` `#ingeniería-de-datos`
   hechos y dimensiones
   - [Kimball — Dimensional Modeling Techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/) `Sitio` - `Inglés`
-- Warehouse y lakehouse `clave`
+- Warehouse y lakehouse `clave` `#ingeniería-de-datos`
   Snowflake, BigQuery o Delta
   - [Data Engineering Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-engineering) `Curso` - `Inglés`
 
 ## Procesamiento
 
-- Spark `clave`
+- Spark `clave` `#ingeniería-de-datos`
   datos que no caben en una máquina
   - [PySpark Tutorial — freeCodeCamp](https://www.youtube.com/watch?v=_C8kWso4ne4) `Video` - `Inglés`
-- dbt
+- dbt `#ingeniería-de-datos`
   transformar dentro del warehouse
   - [dbt Learn](https://learn.getdbt.com/) `Curso` - `Inglés`
 
 ## Orquestación
 
-- Airflow `clave`
+- Airflow `clave` `#ingeniería-de-datos`
   DAGs que se recuperan solos
   - [Astronomer Academy (cursos gratis de Airflow)](https://academy.astronomer.io/) `Curso` - `Inglés`
 - Ingesta
   APIs, bases y archivos, sin duplicar
-- Tests de datos `clave`
+- Tests de datos `clave` `#ingeniería-de-datos`
   nulos, duplicados y frescura
 
 ## Despliegue
 
-- Un proveedor `clave`
+- Un proveedor `clave` `#entrega-de-software`
   AWS, GCP o Azure
   - [AWS Skill Builder](https://skillbuilder.aws/) `Curso` - `Inglés`
-- Docker y CI/CD
+- Docker y CI/CD `#entrega-de-software`
   entornos iguales y tests en cada PR
   - [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
 

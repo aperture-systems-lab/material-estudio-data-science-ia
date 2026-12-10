@@ -8,50 +8,47 @@ Hace aplicaciones web completas con IA adentro
 
 ## Programación
 
-- HTML, CSS y HTTP `clave`
+- HTML, CSS y HTTP `clave` `#desarrollo-web`
   la base de toda página
   - [MDN — Aprende desarrollo web](https://developer.mozilla.org/es/docs/Learn) `Sitio` - `Español`
-- JavaScript `clave`
+- JavaScript `clave` `#javascript`
   promesas y async
-  - [El Tutorial de JavaScript Moderno](https://es.javascript.info/) `Sitio` - `Español`
 - Git `#control-de-versiones`
   ramas y PRs
 
 ## Interfaz
 
-- TypeScript `clave`
+- TypeScript `clave` `#typescript`
   tipos para no romper nada
-  - [Beginner's TypeScript — Total TypeScript](https://www.totaltypescript.com/tutorials/beginners-typescript) `Curso` - `Inglés`
-- React `clave`
+- React `clave` `#react`
   componentes y hooks
-  - [Full Stack Open (español)](https://fullstackopen.com/es/) `Curso` - `Español`
 
 ## Servidor
 
-- FastAPI `clave` `#programación`
+- FastAPI `clave` `#servicios-web`
   rutas y validación
-  - [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
 - PostgreSQL `clave` `#bases-de-datos`
   esquemas, índices y migraciones
   - [Learn PostgreSQL — freeCodeCamp](https://www.youtube.com/watch?v=qw--VYLpxG4) `Video` - `Inglés`
-- Autenticación
+- Autenticación `#autenticación-y-seguridad`
   sesiones, JWT y OAuth
+- Diseño de APIs REST `clave` `#apis-rest`
+  modelar recursos, acordar contratos HTTP y definir respuestas de error consistentes
 
 ## Despliegue
 
-- Tests `clave`
+- Tests `clave` `#pruebas-de-software`
   pytest atrás, Playwright adelante
   - [Effective Python Testing With pytest — Real Python](https://realpython.com/pytest-python-testing/) `Sitio` - `Inglés`
-- Docker y CI/CD `clave`
+- Docker y CI/CD `clave` `#entrega-de-software`
   empaquetar y desplegar solo
-  - [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
-- Nube
+- Nube `#ingeniería-de-datos`
   S3, ECS y RDS
   - [AWS Cloud Practitioner — freeCodeCamp](https://www.youtube.com/watch?v=NhDYbskXRgc) `Video` - `Inglés`
 
 ## Inteligencia artificial
 
-- APIs de LLMs `clave` `#modelos-de-lenguaje`
+- APIs de LLMs `clave` `#aplicaciones-de-ia`
   respuestas con streaming
   - [Cursos de Anthropic (API, streaming y tool use)](https://github.com/anthropics/courses) `Curso` - `Inglés`
 - Asistentes de código `clave`
@@ -60,9 +57,8 @@ Hace aplicaciones web completas con IA adentro
 
 ## Proyecto
 
-- App con IA `clave`
+- App con IA `clave` `#servicios-web`
   React, FastAPI y un chat propio
-  - [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) `Repo` - `Inglés`
 
 ## A postularse
 

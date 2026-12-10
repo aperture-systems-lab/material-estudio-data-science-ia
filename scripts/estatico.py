@@ -22,10 +22,7 @@ def limpiar(texto):
 
 
 def slug(titulo):
-    t = unicodedata.normalize('NFD', titulo.strip().lower())
-    t = ''.join(c for c in t if not unicodedata.combining(c))
-    t = re.sub(r'[^\w _-]', '', t).strip()
-    return re.sub(r'\s+', '-', t)
+    return re.sub(r'[^\w _-]', '', titulo.strip().lower()).replace(' ', '-')
 
 
 def secciones(md):
@@ -50,7 +47,10 @@ def armar(md):
     e = lambda s: html.escape(s, quote=True)
     partes = ['<div class="estatico">']
     for s in list(secciones(md)):
-        partes.append(f'<section><h2 id="{e(slug(s["titulo"]))}">{e(s["titulo"])}</h2><ul>')
+        id_seccion = slug(s['titulo'])
+        id_anterior = ''.join(c for c in unicodedata.normalize('NFD', id_seccion) if not unicodedata.combining(c))
+        ancla = f'<span id="{e(id_anterior)}"></span>' if id_anterior != id_seccion else ''
+        partes.append(f'<section>{ancla}<h2 id="{e(id_seccion)}">{e(s["titulo"])}</h2><ul>')
         partes += [f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in s['items']]
         partes.append('</ul>')
         if s['mas']:
