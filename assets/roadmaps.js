@@ -1,7 +1,6 @@
 // Rutas por cargo · Aperture
-// Viven dentro de la página del material: arriba los robots de cada cargo, y al abrir uno su ruta
-// reemplaza al material. Cada tema enlaza su sección del material y cada sección dice en qué
-// rutas aparece. Cada ruta es un Markdown en roadmaps/ (formato en roadmaps/README.md).
+// El árbol de familias se define en roadmaps/jerarquia.json y cada ruta se lee de su Markdown.
+// Cada tema enlaza su sección del material y cada sección dice en qué rutas aparece.
 
 (() => {
 
@@ -20,6 +19,7 @@ const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().rep
 // ---------- Lectura del Markdown ----------
 
 const RE_RECURSO = /^\s+- \[(.+?)\]\((\S+?)\)(.*)$/;
+const RE_REFERENCIA = /^\s+- ref: (https?:\/\/\S+)$/;
 const RE_TEMA = /^- (.+)$/;
 
 function leerRoadmap(md, id) {
@@ -60,7 +60,8 @@ function leerRoadmap(md, id) {
     if (mt) {
       const marcas = tags(mt[1]);
       const titulo = mt[1].replace(/`[^`]+`/g, '').trim();
-      let base = slug(titulo) || 'tema';
+      const idFijo = marcas.find((x) => /^id:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x))?.slice(3);
+      const base = idFijo || slug(titulo) || 'tema';
       let clave = base;
       for (let n = 2; usados.has(clave); n++) clave = `${base}-${n}`;
       usados.add(clave);
@@ -71,6 +72,7 @@ function leerRoadmap(md, id) {
         seccion: marcas.find((x) => x.startsWith('#')) || '',
         desc: [],
         recursos: [],
+        referencias: [],
         etapa,
       };
       etapa.temas.push(tema);
@@ -79,7 +81,9 @@ function leerRoadmap(md, id) {
 
     if (tema && /^\s{2,}/.test(linea)) {
       const mr = linea.match(RE_RECURSO);
-      if (mr) tema.recursos.push({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) });
+      const ref = linea.match(RE_REFERENCIA);
+      if (mr) tema.recursos.push(Comun.clasificar({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) }));
+      else if (ref) tema.referencias.push(ref[1]);
       else tema.desc.push(t);
       continue;
     }
@@ -95,9 +99,7 @@ function leerRoadmap(md, id) {
   return rm;
 }
 
-function leerIndice(md) {
-  return [...md.matchAll(/^- \[(.+?)\]\(([\w.-]+\.md)\)/gm)].map((m) => ({ titulo: m[1], archivo: m[2] }));
-}
+const idsDeRutas = (nodos) => nodos.flatMap((nodo) => nodo.hijos ? idsDeRutas(nodo.hijos) : [nodo.ruta]);
 
 
 // ---------- Imágenes de recursos ----------
@@ -165,7 +167,7 @@ function actualizarAvance(rm) {
   const hechos = leerAvance(rm);
   const { hechos: n, total } = cuentaAvance(rm);
 
-  const tarjeta = document.querySelector(`.tarjeta-ruta[data-ruta="${rm.id}"]`);
+  const tarjeta = rm.enlaceArbol;
   if (tarjeta) {
     tarjeta.classList.toggle('con-avance', n > 0);
     tarjeta.querySelector('.pct').innerHTML = htmlAvanceTarjeta(rm);
@@ -229,24 +231,54 @@ function prepararReinicio(rm, boton) {
 
 // ---------- Las rutas arriba del material ----------
 
-function pintarCarrusel() {
-  const cont = document.getElementById('carrusel');
-  cont.innerHTML = '';
-  ROADMAPS.forEach((rm, i) => {
+function pintarNodos(nodos, rutas) {
+  const lista = document.createElement('ul');
+  lista.className = 'nodos-rutas';
+  lista.setAttribute('role', 'list');
+  for (const nodo of nodos) {
+    const fila = document.createElement('li');
+    if (nodo.hijos) {
+      const hijos = pintarNodos(nodo.hijos, rutas);
+      if (!hijos.childElementCount) continue;
+      const rama = document.createElement('details');
+      const resumen = document.createElement('summary');
+      resumen.textContent = nodo.titulo;
+      rama.append(resumen, hijos);
+      if (nodo.color) fila.style.setProperty('--familia', nodo.color);
+      fila.appendChild(rama);
+      lista.appendChild(fila);
+      continue;
+    }
+
+    const rm = rutas.get(nodo.ruta);
+    if (!rm) continue;
     const a = document.createElement('a');
     a.className = 'tarjeta-ruta';
     a.href = enlaceRuta(rm);
     a.dataset.ruta = rm.id;
     a.style.setProperty('--acento', rm.color);
-    a.style.animationDelay = `${i * 40}ms`;
-    if (rm === actual) { a.classList.add('actual'); a.setAttribute('aria-current', 'page'); }
     a.innerHTML =
-      `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
-      `<h3>${escapar(rm.titulo)}</h3>` +
+      `<span class="escenario" aria-hidden="true">${robotDe(rm, 0.35)}</span>` +
+      `<span class="nombre-ruta">${escapar(nodo.titulo ?? rm.titulo)}</span>` +
       `<span class="pct">${htmlAvanceTarjeta(rm)}</span>`;
     a.classList.toggle('con-avance', cuentaAvance(rm).hechos > 0);
-    cont.appendChild(a);
-  });
+    rm.enlaceArbol = a;
+    fila.className = 'nodo-ruta';
+    fila.appendChild(a);
+    lista.appendChild(fila);
+  }
+  return lista;
+}
+
+function seleccionarRuta(rm) {
+  actual?.enlaceArbol.removeAttribute('aria-current');
+  actual = rm;
+  if (!rm) return;
+  const enlace = rm.enlaceArbol;
+  enlace.setAttribute('aria-current', 'page');
+  for (let rama = enlace.closest('details'); rama; rama = rama.parentElement.closest('details')) {
+    rama.open = true;
+  }
 }
 
 // Cada sección del material dice en qué rutas aparece, con un enlace al tema.
@@ -277,7 +309,7 @@ function anotarMaterial() {
 // ---------- Vista: una ruta ----------
 
 function pintarRoadmap(rm) {
-  actual = rm;
+  seleccionarRuta(rm);
   document.title = `${rm.titulo} | Material de estudio | Aperture`;
   const app = document.getElementById('vistaRuta');
   app.innerHTML = '';
@@ -287,8 +319,8 @@ function pintarRoadmap(rm) {
   cabeza.className = 'roadmap-cabeza';
   cabeza.innerHTML =
     '<div class="cabeza-texto">' +
-      '<a class="volver" href="#rutas">Volver al material</a>' +
-      `<h2>${escapar(rm.titulo)}</h2>` +
+      '<a class="volver" href="#rutas">Volver a las categorías</a>' +
+      `<h2 tabindex="-1">${escapar(rm.titulo)}</h2>` +
       rm.intro.map((p) => `<p class="desc-roadmap">${enLinea(p)}</p>`).join('') +
       rm.referencia.map((p) => `<p class="referencia">${enLinea(p)}</p>`).join('') +
       htmlAvanceCabeza(rm) +
@@ -350,7 +382,6 @@ function pintarRoadmap(rm) {
   pie.className = 'editar-ruta';
   pie.innerHTML = `¿falta algo en esta ruta? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">edítala en GitHub</a>`;
   app.appendChild(pie);
-  pintarCarrusel();
   actualizarAvance(rm);
 
   // El tronco de cada lado va justo del centro del primer tema al del último; se vuelve a medir
@@ -414,28 +445,74 @@ function botonTema(rm, t) {
 
 function filaRecurso(r) {
   const a = document.createElement('a');
-  a.className = 'recurso';
+  a.className = Comun.esCharla(r) ? 'recurso tarjeta-charla' : 'recurso';
   a.href = r.url;
   a.target = '_blank';
   a.rel = 'noopener';
   a.appendChild(miniatura(r));
   const info = document.createElement('div');
   info.className = 'recurso-info';
+  const atributos = Comun.atributos(r);
+  const serie = Comun.serieRecurso(r);
   info.innerHTML =
     `<span class="recurso-titulo">${escapar(r.titulo)}</span>` +
-    `<span class="etiquetas">${etiquetas(r)}</span>`;
+    `<span class="etiquetas">${etiquetas(r)}</span>` +
+    (atributos ? `<span class="atributos-recurso">${atributos}</span>` : '') +
+    (serie ? `<span class="serie-recurso">${escapar(serie)}</span>` : '') +
+    (r.autor ? `<span class="serie-recurso">${escapar(r.autor)}</span>` : '') +
+    (r.solucion ? '<span class="serie-recurso">Sin solución</span>' : '');
   a.appendChild(info);
-  return a;
+  if (!r.solucion) return a;
+  const fila = document.createElement('div');
+  const solucion = Object.assign(document.createElement('a'), {
+    href: r.solucion, target: '_blank', rel: 'noopener', className: 'recurso-solucion', textContent: 'Con solución',
+  });
+  fila.append(a, solucion);
+  return fila;
 }
 
-function bloqueRecursos(cont, titulo, recursos) {
+function bloqueRecursos(cont, titulo, recursos, limite = Infinity) {
+  const bloque = cont.appendChild(document.createElement('section'));
   const h = document.createElement('h3');
   h.textContent = titulo;
-  cont.appendChild(h);
+  bloque.appendChild(h);
   const lista = document.createElement('div');
   lista.className = 'recursos';
-  recursos.forEach((r) => lista.appendChild(filaRecurso(r)));
-  cont.appendChild(lista);
+  const filas = Comun.ordenarRecursos(recursos).map((r) => [r, lista.appendChild(filaRecurso(r))]);
+  bloque.appendChild(lista);
+  return { bloque, filas, limite };
+}
+
+function filtrarRecursosTema(cont, bloques) {
+  const recursos = bloques.flatMap(({ filas }) => filas.map(([r]) => r));
+  if (!recursos.length) return;
+  const panel = document.createElement('details');
+  panel.className = 'filtros-del-tema';
+  const titulo = panel.appendChild(document.createElement('summary'));
+  const opciones = panel.appendChild(document.createElement('div'));
+  opciones.className = 'filtros-recursos';
+  cont.insertBefore(panel, bloques[0].bloque);
+  const filtros = Comun.controlesRecursos(opciones, recursos, actualizar);
+
+  function actualizar() {
+    const activo = filtros.activo();
+    let coincidencias = 0;
+    let visibles = 0;
+    for (const { bloque, filas, limite } of bloques) {
+      let n = 0;
+      filas.forEach(([r, fila], i) => {
+        const coincide = filtros.coincide(r);
+        fila.hidden = !coincide || (!activo && i >= limite);
+        coincidencias += Number(coincide);
+        n += Number(!fila.hidden);
+      });
+      bloque.hidden = !n;
+      visibles += n;
+    }
+    filtros.mostrar(coincidencias, false, visibles);
+    titulo.textContent = `Filtrar recursos (${visibles})`;
+  }
+  actualizar();
 }
 
 function abrirTema(t) {
@@ -459,14 +536,17 @@ function abrirTema(t) {
     cont.appendChild(marcar);
   }
 
-  if (t.recursos.length) bloqueRecursos(cont, 'Para este tema', t.recursos);
+  const bloques = [];
+  const fichas = window.MATERIAL?.porUrl;
+  const compartidos = t.referencias.map((url) => fichas?.get(Comun.claveRecurso(url))).filter(Boolean);
+  const seleccion = new Map([...t.recursos, ...compartidos].map((r) => [Comun.claveRecurso(r.url), r]));
+  if (seleccion.size) bloques.push(bloqueRecursos(cont, 'Para este tema', [...seleccion.values()]));
 
   // El material de la web para este tema, aquí mismo.
   const seccion = t.seccion && window.MATERIAL?.secciones.find((s) => `#${s.id}` === t.seccion);
   if (seccion) {
-    const vistos = new Set(t.recursos.map((r) => r.url));
-    const todos = [...seccion.items, ...seccion.extra].filter((r) => !vistos.has(r.url));
-    if (todos.length) bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos.slice(0, 4));
+    const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
+    if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;
@@ -474,8 +554,9 @@ function abrirTema(t) {
       `<span class="cuenta">${seccion.items.length + seccion.extra.length} recursos</span>`;
     cont.appendChild(a);
   }
+  filtrarRecursosTema(cont, bloques);
 
-  if (!t.recursos.length && !seccion) {
+  if (!seleccion.size && !t.referencias.length && !seccion) {
     const p = document.createElement('p');
     p.className = 'tenue-texto sin-recursos';
     p.innerHTML = `¿conoces un buen recurso? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">agrégalo aquí</a>`;
@@ -522,10 +603,12 @@ function navegar() {
     if (rm) {
       document.body.classList.add('modo-ruta');
       vista.hidden = false;
-      if (actual !== rm) pintarRoadmap(rm);
+      const cambioRuta = actual !== rm;
+      if (cambioRuta) pintarRoadmap(rm);
       window.scrollTo({ top: vista.offsetTop - 16, behavior: 'instant' });
       const t = tid && rm.temas.find((x) => x.id === tid);
       if (t) abrirTema(t);
+      else if (cambioRuta) vista.querySelector('h2').focus({ preventScroll: true });
       return;
     }
   }
@@ -534,8 +617,9 @@ function navegar() {
   const veniaDeRuta = document.body.classList.contains('modo-ruta');
   document.body.classList.remove('modo-ruta');
   vista.hidden = true;
-  actual = null;
+  seleccionarRuta(null);
   document.title = 'Material de estudio | Aperture';
+  if (veniaDeRuta && hash === 'rutas') document.getElementById('rutasTitulo').focus({ preventScroll: true });
   if (veniaDeRuta || hash) {
     const destino = hash && document.getElementById(hash);
     requestAnimationFrame(() => destino?.scrollIntoView({ block: 'start' }));
@@ -544,69 +628,17 @@ function navegar() {
 
 // ---------- Test: ¿qué cargo es para ti? ----------
 
-// Cada respuesta suma puntos a las rutas que más se le parecen.
-const PREGUNTAS = [
-  { p: '¿Qué te gusta más?', o: [
-    ['La estadística y los números', { 'data-scientist': 3, 'ai-researcher': 2, 'analytics-engineer': 1 }],
-    ['Entender el negocio y ayudar a decidir', { 'analytics-engineer': 3, 'data-scientist': 2 }],
-    ['Construir apps y productos', { 'full-stack': 3, 'ai-engineer': 2 }],
-    ['Que todo funcione solo y no se caiga', { mlops: 3, 'data-engineer': 2 }],
-  ] },
-  { p: '¿Con qué te gustaría trabajar?', o: [
-    ['Texto e idiomas', { 'ml-engineer-nlp': 3, 'ai-engineer': 1 }],
-    ['Tablas y bases de datos', { 'data-engineer': 2, 'analytics-engineer': 2, 'data-scientist': 1 }],
-    ['Gustos de las personas: qué ver, qué comprar', { 'ml-engineer-recsys': 3, 'data-scientist': 1 }],
-    ['Chatbots y agentes de IA', { 'ai-engineer': 3, 'full-stack': 1 }],
-    ['Fotos, cámaras y video', { 'ml-engineer-vision': 3, 'ai-researcher': 1 }],
-  ] },
-  { p: '¿Y las matemáticas?', o: [
-    ['Me encantan', { 'ai-researcher': 3, 'data-scientist': 1, 'ml-engineer-nlp': 1 }],
-    ['Lo justo para entender los modelos', { 'ml-engineer-recsys': 1, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1, 'ai-engineer': 1 }],
-    ['Prefiero programar', { 'full-stack': 2, 'data-engineer': 1, mlops: 1 }],
-  ] },
-  { p: 'Tu día ideal es…', o: [
-    ['Leer papers y probar ideas nuevas', { 'ai-researcher': 3 }],
-    ['Hacer un dashboard que todos usen', { 'analytics-engineer': 3 }],
-    ['Mover y limpiar millones de datos', { 'data-engineer': 3 }],
-    ['Poner un modelo en producción', { mlops: 2, 'ml-engineer-nlp': 1, 'ml-engineer-recsys': 1, 'ml-engineer-vision': 1 }],
-  ] },
-  { p: '¿Qué te emociona más?', o: [
-    ['Descubrir algo escondido en los datos', { 'data-scientist': 3, 'analytics-engineer': 1 }],
-    ['Que mucha gente use lo que hice', { 'full-stack': 2, 'ml-engineer-recsys': 2 }],
-    ['Entrenar un modelo desde cero', { 'ai-researcher': 2, 'ml-engineer-nlp': 2, 'ml-engineer-vision': 2 }],
-    ['Automatizar algo aburrido', { mlops: 2, 'ai-engineer': 2, 'data-engineer': 1 }],
-  ] },
-  { p: '¿Hablar con gente del negocio?', o: [
-    ['Me encanta', { 'analytics-engineer': 2, 'data-scientist': 2 }],
-    ['A veces, está bien', { 'ai-engineer': 1, 'full-stack': 1, 'ml-engineer-recsys': 1 }],
-    ['Prefiero estar con el código', { 'data-engineer': 1, mlops: 1, 'ai-researcher': 1, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1 }],
-  ] },
-  { p: '¿Qué herramienta te llama más?', o: [
-    ['SQL y Excel', { 'analytics-engineer': 3, 'data-engineer': 1 }],
-    ['Python y notebooks', { 'data-scientist': 2, 'ml-engineer-nlp': 1, 'ml-engineer-vision': 1, 'ai-researcher': 1 }],
-    ['Docker y la nube', { mlops: 3, 'data-engineer': 1 }],
-    ['React y APIs', { 'full-stack': 3, 'ai-engineer': 1 }],
-  ] },
-  { p: '¿Qué proyecto harías primero?', o: [
-    ['Un detector de sentimiento en reseñas', { 'ml-engineer-nlp': 3 }],
-    ['Un recomendador de películas', { 'ml-engineer-recsys': 3 }],
-    ['Un detector de objetos en una cámara', { 'ml-engineer-vision': 3 }],
-    ['Un asistente que responde con tus documentos', { 'ai-engineer': 3 }],
-    ['Un pipeline que junta datos de muchas fuentes', { 'data-engineer': 3 }],
-  ] },
-];
-
 const COLOR_ESCENA = { cian: '#33c9d6', lila: '#c79bff', amarillo: '#ffd166', naranja: '#f5b94d', verde: '#4fd6a0', rosa: '#ff8fab', rojo: '#ff5a61', azul: '#5fb0ff', lima: '#7dd87a' };
-// Una escena distinta arriba de cada pregunta (misma posición que en PREGUNTAS).
+// Se reutilizan las escenas originales en las últimas preguntas.
 const ESCENAS = [
-  // 1. ¿Qué te gusta más? Cada robot presume lo suyo.
+  // Cada robot presume lo suyo.
   [
     { objeto: 'campana', x: -1.45, escala: 0.85 },
     { robot: COLOR_ESCENA.lila, oficios: ['gafas'], saluda: 2.7 },
     { robot: COLOR_ESCENA.amarillo, oficios: ['corbatin'], x: 1.55, giro: -0.35 },
     { objeto: 'barras', x: 2.85, escala: 0.85 },
   ],
-  // 2. ¿Con qué trabajar? Un robotito leyendo sobre los papers.
+  // Un robotito leyendo sobre los papers.
   [
     { robot: COLOR_ESCENA.rojo, oficios: ['lapiz'] },
     { objeto: 'papers', x: 1.25 },
@@ -614,41 +646,41 @@ const ESCENAS = [
     { robot: COLOR_ESCENA.azul, oficios: ['audifonos'], x: 2.6, giro: -0.3 },
     { objeto: 'estante', x: 4.0, escala: 0.8 },
   ],
-  // 3. ¿Y las matemáticas? Un robot diminuto celebra en lo alto de la barra.
+  // Un robot diminuto celebra en lo alto de la barra.
   [
     { robot: COLOR_ESCENA.lila, oficios: ['birrete'], escala: 1.15 },
     { objeto: 'barras', x: 1.55 },
     { robot: COLOR_ESCENA.amarillo, x: 1.85, y: 1.21, escala: 0.34, saluda: 2.8 },
     { robot: COLOR_ESCENA.cian, oficios: ['gafas'], x: 3.0, escala: 0.6, giro: -0.5 },
   ],
-  // 4. Tu día ideal: uno investiga con lupa, otro arregla la tubería.
+  // Uno investiga con lupa, otro arregla la tubería.
   [
     { objeto: 'papers', x: -1.15, escala: 0.9 },
     { robot: COLOR_ESCENA.amarillo, oficios: ['lupa'], saluda: 1.9 },
     { robot: COLOR_ESCENA.cian, oficios: ['casco', 'llave'], x: 1.6 },
     { objeto: 'tuberia', x: 2.6 },
   ],
-  // 5. ¿Qué te emociona? Un robot y su robotito, saludando igual.
+  // Un robot y su robotito, saludando igual.
   [
     { robot: COLOR_ESCENA.verde, oficios: ['audifonos'], saluda: 2.7 },
     { robot: COLOR_ESCENA.verde, x: 1.15, escala: 0.5, saluda: 2.7 },
     { objeto: 'contenedores', x: 2.35 },
     { robot: COLOR_ESCENA.cian, x: 2.35, y: 0.84, escala: 0.38 },
   ],
-  // 6. ¿Hablar con el negocio? Dos robots conversando frente a una gráfica.
+  // Dos robots conversando frente a una gráfica.
   [
     { objeto: 'barras', x: 1.0, z: -1.0, escala: 0.95 },
     { robot: COLOR_ESCENA.amarillo, oficios: ['corbatin'], x: -0.3, giro: 0.45, saluda: 2.2 },
     { robot: COLOR_ESCENA.azul, oficios: ['gafas'], x: 2.2, giro: -0.7 },
   ],
-  // 7. ¿Qué herramienta? Un robotito sentado en el teclado.
+  // Un robotito sentado en el teclado.
   [
     { objeto: 'computador', escala: 0.9 },
     { robot: COLOR_ESCENA.rosa, x: 0.25, y: 0.08, z: 0.55, escala: 0.36, saluda: 2.6 },
     { objeto: 'contenedores', x: 1.95 },
     { robot: COLOR_ESCENA.cian, oficios: ['casco'], x: 3.25, giro: -0.4 },
   ],
-  // 8. ¿Qué proyecto? Una torre de robots.
+  // Una torre de robots.
   [
     { objeto: 'estante', x: -1.5, escala: 0.8 },
     { robot: COLOR_ESCENA.rojo },
@@ -658,71 +690,77 @@ const ESCENAS = [
   ],
 ];
 
-// Lo máximo que puede sumar cada ruta, para comparar en porcentaje.
-const MAXIMO = {};
-for (const { o } of PREGUNTAS) {
-  const mejor = {};
-  for (const [, pts] of o) for (const [id, n] of Object.entries(pts)) mejor[id] = Math.max(mejor[id] || 0, n);
-  for (const [id, n] of Object.entries(mejor)) MAXIMO[id] = (MAXIMO[id] || 0) + n;
-}
-
+let testVocacional;
 let respuestas = [];
 
-function pintarPregunta() {
+function pintarPregunta(anterior) {
+  const { preguntas, neutral } = testVocacional;
   const cuerpo = document.getElementById('testCuerpo');
   const i = respuestas.length;
-  if (i === PREGUNTAS.length) return pintarResultado();
-  const q = PREGUNTAS[i];
+  if (i === preguntas.length) return pintarResultado();
+  const q = preguntas[i];
+  const opciones = [...q.opciones, { id: null, texto: neutral }];
+  const escena = ESCENAS[i % ESCENAS.length];
   cuerpo.innerHTML =
-    `<div class="test-pasos" role="progressbar" aria-label="pregunta" aria-valuemin="1" aria-valuemax="${PREGUNTAS.length}" ` +
-    `aria-valuenow="${i + 1}" aria-valuetext="pregunta ${i + 1} de ${PREGUNTAS.length}">${PREGUNTAS.map((_, k) =>
+    `<div class="test-pasos" role="progressbar" aria-label="pregunta" aria-valuemin="1" aria-valuemax="${preguntas.length}" ` +
+    `aria-valuenow="${i + 1}" aria-valuetext="pregunta ${i + 1} de ${preguntas.length}">${preguntas.map((_, k) =>
       `<i class="${k < i ? 'hecho' : k === i ? 'ahora' : ''}"></i>`).join('')}</div>` +
-    (typeof Robots !== 'undefined' && ESCENAS[i] ? `<div class="test-escena">${Robots.escena(ESCENAS[i], { titulo: 'Robots' })}</div>` : '') +
-    `<h2 id="testTitulo">${escapar(q.p)}</h2>` +
-    `<div class="test-opciones">${q.o.map(([texto], k) =>
-      `<button type="button" data-k="${k}">${escapar(texto)}</button>`).join('')}</div>` +
-    (i ? '<button type="button" class="test-atras">atrás</button>' : '');
-  cuerpo.querySelectorAll('.test-opciones button').forEach((b) => b.addEventListener('click', () => {
-    respuestas.push(Number(b.dataset.k));
+    (typeof Robots !== 'undefined' ? `<div class="test-escena">${Robots.escena(escena, { titulo: 'Robots' })}</div>` : '') +
+    `<h2 id="testTitulo" tabindex="-1">${escapar(q.texto)}</h2>` +
+    `<div class="test-opciones">${opciones.map(({ id, texto }, k) =>
+      `<button type="button" data-k="${k}"${id === null ? ' class="test-neutral"' : ''}>${escapar(texto)}</button>`).join('')}</div>` +
+    (i ? '<button type="button" class="test-atras">Atrás</button>' : '');
+  const botones = cuerpo.querySelectorAll('.test-opciones button');
+  botones.forEach((boton, k) => boton.addEventListener('click', () => {
+    respuestas.push(opciones[k].id);
     pintarPregunta();
   }));
-  cuerpo.querySelector('.test-atras')?.addEventListener('click', () => { respuestas.pop(); pintarPregunta(); });
-  cuerpo.querySelector('.test-opciones button').focus();
+  cuerpo.querySelector('.test-atras')?.addEventListener('click', () => pintarPregunta(respuestas.pop()));
+  cuerpo.closest('dialog').scrollTop = 0;
+  (botones[opciones.findIndex(({ id }) => id === anterior)] ?? cuerpo.querySelector('#testTitulo')).focus();
 }
 
 function pintarResultado() {
-  const puntos = {};
-  respuestas.forEach((k, i) => {
-    for (const [id, n] of Object.entries(PREGUNTAS[i].o[k][1])) puntos[id] = (puntos[id] || 0) + n;
-  });
-  const top = ROADMAPS
-    .map((rm) => ({ rm, pct: Math.round(((puntos[rm.id] || 0) / (MAXIMO[rm.id] || 1)) * 100), n: puntos[rm.id] || 0 }))
-    .sort((a, b) => b.pct - a.pct || b.n - a.n)
-    .slice(0, 3);
+  const { rutas, mixto, respondidas } = testVocacional.puntuar(respuestas);
+  const top = rutas.slice(0, 3);
+  const principal = top[0] && testVocacional.rutas.get(top[0].id);
+  const aviso = !principal ? 'Puedes explorar las familias o volver a responder cuando algún escenario te interese.'
+    : mixto ? 'Perfil mixto. Las tres afinidades son cercanas. Explora las alternativas para comparar sus proyectos.'
+    : top[1]?.puesto === 1 ? 'Las dos primeras rutas comparten la mayor afinidad.' : '';
   const cuerpo = document.getElementById('testCuerpo');
   cuerpo.innerHTML =
-    '<h2 id="testTitulo" tabindex="-1">Tu top 3</h2>' +
-    `<div class="test-top">${top.map(({ rm, pct }, k) =>
-      `<a class="test-cargo${k === 0 ? ' primero' : ''}" href="${enlaceRuta(rm)}" style="--acento:${rm.color}">` +
-        `<span class="puesto">${k + 1}</span>` +
+    `<h2 id="testTitulo" tabindex="-1">${principal ? 'Tus rutas con mayor afinidad' : 'Aún no hay una recomendación'}</h2>` +
+    (aviso ? `<p class="test-aviso">${aviso}</p>` : '') +
+    (principal && respondidas < 3 ? '<p class="test-aviso">Pocas respuestas con una preferencia concreta. La orientación es provisional.</p>' : '') +
+    `<div class="test-top">${top.map(({ id, afinidad, puesto, razones, ejemplo }, k) => {
+      const rm = testVocacional.rutas.get(id);
+      const intereses = razones.map((razon) => testVocacional.dimensiones[razon]).join(' y ');
+      const pct = Math.round(afinidad);
+      return `<a class="test-cargo${puesto === 1 ? ' primero' : ''}" href="${enlaceRuta(rm)}" style="--acento:${rm.color}">` +
+        `<span class="puesto">${puesto}</span>` +
         `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
         `<div class="test-info"><h3>${escapar(rm.titulo)}</h3>` +
-        (rm.intro[0] ? `<p>${enLinea(rm.intro[0])}</p>` : '') +
-        `<div class="afinidad"><i style="width:${pct}%"></i></div><span class="pct-test">${pct}% afín</span></div>` +
+        (intereses ? `<p>Coincide con tu interés por ${escapar(intereses)}.</p>` : '') +
+        (k === 0 && ejemplo ? `<p>Una de tus elecciones fue <q>${escapar(ejemplo)}</q></p>` : '') +
+        `<div class="afinidad" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="pct-test">${pct}/100 de afinidad</span></div>` +
         '<span class="ver">Ver la ruta</span>' +
-      '</a>').join('')}</div>` +
+      '</a>';
+    }).join('')}</div>` +
+    '<p class="test-aviso test-alcance">Test orientativo. Sus puntuaciones expresan afinidad con tus respuestas. El test carece de validación psicométrica.</p>' +
     '<div class="test-acciones">' +
-      (top[0] ? `<button type="button" class="test-compartir" style="--acento:${top[0].rm.color}" ` +
-        `aria-label="Copiar enlace a la ruta ${escapar(top[0].rm.titulo)}">` +
-        `<span class="icono" aria-hidden="true">${ICONO_ENLACE}</span><span class="compartir-texto">Copiar enlace</span></button>` : '') +
-      '<button type="button" class="test-otra">Hacerlo otra vez</button>' +
+      (principal ? `<button type="button" class="test-compartir" style="--acento:${principal.color}" ` +
+        `aria-label="Copiar enlace a la ruta ${escapar(principal.titulo)}">` +
+        `<span class="icono" aria-hidden="true">${ICONO_ENLACE}</span><span class="compartir-texto">Copiar enlace</span></button>`
+        : '<a class="test-otra" href="#rutas">Explorar las familias</a>') +
+      '<button type="button" class="test-otra" data-repetir>Hacerlo otra vez</button>' +
+      '<button type="button" class="test-otra" data-revisar>Cambiar última respuesta</button>' +
     '</div>' +
     '<p class="solo-lector" aria-live="polite"></p>';
-  cuerpo.querySelectorAll('.test-cargo').forEach((a) => a.addEventListener('click', () => document.getElementById('test').close()));
-  cuerpo.querySelector('.test-otra').addEventListener('click', () => { respuestas = []; pintarPregunta(); });
-  const compartir = cuerpo.querySelector('.test-compartir');
-  if (compartir) compartir.addEventListener('click', () => copiarEnlace(compartir, top[0].rm));
-  // El botón que se pulsó ya no existe: el foco va al título para no perderse.
+  cuerpo.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => document.getElementById('test').close()));
+  cuerpo.querySelector('[data-repetir]').addEventListener('click', () => { respuestas = []; pintarPregunta(); });
+  cuerpo.querySelector('[data-revisar]').addEventListener('click', () => pintarPregunta(respuestas.pop()));
+  cuerpo.querySelector('.test-compartir')?.addEventListener('click', (e) => copiarEnlace(e.currentTarget, principal));
+  cuerpo.closest('dialog').scrollTop = 0;
   cuerpo.querySelector('#testTitulo').focus();
 }
 
@@ -767,10 +805,30 @@ async function copiarEnlace(boton, rm) {
 
 function abrirTest() {
   const d = document.getElementById('test');
+  if (!testVocacional) return;
   respuestas = [];
-  pintarPregunta();
   d.showModal();
-  d.querySelector('.test-opciones button')?.focus();
+  pintarPregunta();
+}
+
+async function prepararTest(rutas) {
+  const boton = document.getElementById('abrirTest');
+  try {
+    const [contenido, { crearPuntuador }] = await Promise.all([
+      texto('assets/test-vocacional.json'),
+      import('./test-vocacional.mjs'),
+    ]);
+    const config = JSON.parse(contenido);
+    const perfiles = Object.keys(config.perfiles);
+    if (perfiles.length !== rutas.size || perfiles.some((id) => !rutas.has(id))) {
+      throw new Error('Los perfiles del test deben coincidir con las rutas del árbol.');
+    }
+    testVocacional = { ...config, rutas, puntuar: crearPuntuador(config) };
+    boton.disabled = false;
+  } catch (error) {
+    console.error(error);
+    boton.title = 'El test vocacional no está disponible en este momento.';
+  }
 }
 
 {
@@ -784,12 +842,16 @@ function abrirTest() {
 
 async function iniciar() {
   try {
-    const [indice] = await Promise.all([texto('roadmaps/README.md'), Comun.imagenes]);
-    const leidos = await Promise.all(leerIndice(indice).map(async ({ archivo }) => {
-      try { return leerRoadmap(await texto(`roadmaps/${archivo}`), archivo.replace(/\.md$/, '')); } catch { return null; }
+    const [indice] = await Promise.all([texto('roadmaps/jerarquia.json'), Comun.clasificacion]);
+    const jerarquia = JSON.parse(indice);
+    const leidos = await Promise.all(idsDeRutas(jerarquia).map(async (id) => {
+      try { return leerRoadmap(await texto(`roadmaps/${id}.md`), id); } catch (e) { console.error(e); return null; }
     }));
     ROADMAPS = leidos.filter(Boolean);
-    pintarCarrusel();
+    const rutas = new Map(ROADMAPS.map((rm) => [rm.id, rm]));
+    document.getElementById('arbolRutas').appendChild(pintarNodos(jerarquia, rutas));
+    prepararTest(rutas);
+    await Comun.imagenes;
     anotarMaterial();
     if (location.hash.startsWith('#ruta/')) navegar();
   } catch (e) {
@@ -812,7 +874,7 @@ document.addEventListener('keydown', (e) => {
   // El panel es modal: el tabulador da la vuelta dentro de él en vez de irse a la página de atrás.
   if (e.key !== 'Tab') return;
   const panel = cajon.querySelector('.cajon-panel');
-  const focos = [...panel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+  const focos = [...panel.querySelectorAll('a[href], button:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')]
     .filter((el) => el.offsetParent !== null);
   if (!focos.length) return;
   const primero = focos[0], ultimo = focos[focos.length - 1];

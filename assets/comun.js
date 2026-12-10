@@ -3,7 +3,14 @@
 
 const Comun = (() => {
   const REPO = 'https://github.com/aperture-systems-lab/material-estudio-data-science-ia';
-  const TIPOS = { Curso: '#33c9d6', Video: '#ff5a61', Libro: '#f5b94d', Repo: '#c79bff', Sitio: '#5fb0ff', Paper: '#4fd6a0' };
+  const TIPOS = { Curso: '#33c9d6', Video: '#ff5a61', Libro: '#f5b94d', Repo: '#c79bff', Sitio: '#5fb0ff', Paper: '#4fd6a0', Charla: '#33c9d6' };
+  const ATRIBUTOS = {
+    nivel: { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' },
+    acceso: { gratuito: 'Gratuito', parcial: 'Parcialmente gratuito', pago: 'De pago' },
+    prioridad: { esencial: 'Esencial', complementario: 'Complementario' },
+  };
+  const NIVELES = Object.keys(ATRIBUTOS.nivel);
+  const FILTROS = { tipo: 'Tipo', idioma: 'Idioma', nivel: 'Nivel', acceso: 'Acceso', prioridad: 'Prioridad' };
 
   const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -26,9 +33,68 @@ const Comun = (() => {
     return { tipo: t.find((x) => x in TIPOS) || '', idiomas: t.filter((x) => !(x in TIPOS)) };
   };
 
+  const esCharla = (r) => r.tipo === 'Charla' || /^Charla\s*:/i.test(r.titulo);
+
   const etiquetas = (r) =>
-    (r.tipo ? `<span class="etiqueta" style="--c:${TIPOS[r.tipo]}">${escapar(r.tipo)}</span>` : '') +
+    (esCharla(r) ? '<span class="etiqueta etiqueta-charla" style="--c:var(--cian)">Charla</span>' : '') +
+    (r.tipo && r.tipo !== 'Charla' ? `<span class="etiqueta" style="--c:${TIPOS[r.tipo]}">${escapar(r.tipo)}</span>` : '') +
+    (r.procedencia === 'semillero' ? '<span class="etiqueta etiqueta-semillero">Semillero</span>' : '') +
     r.idiomas.map((i) => `<span class="etiqueta idioma">${escapar(i)}</span>`).join('');
+
+  const serieRecurso = (r) => r.serie ? [r.serie, `Clase ${r.sesion}`, r.duracion].filter(Boolean).join(' · ') : '';
+
+  const nombreAtributo = (clave, valor) => ATRIBUTOS[clave]?.[valor] || valor;
+  const atributos = (r) => Object.keys(ATRIBUTOS).flatMap((clave) => {
+    const nombre = ATRIBUTOS[clave][r[clave]];
+    return nombre ? [`<span>${nombre}</span>`] : [];
+  }).join('');
+
+  const valoresDe = (r, clave) => {
+    if (clave === 'idioma') return r.idiomas;
+    if (clave === 'tipo' && esCharla(r) && r.tipo !== 'Charla') return [r.tipo, 'Charla'];
+    return r[clave] ? [r[clave]] : [];
+  };
+
+  function controlesRecursos(cont, recursos, actualizar, alRestablecer) {
+    const opciones = cont.appendChild(document.createElement('div'));
+    opciones.className = 'opciones-filtros';
+    const campos = Object.entries(FILTROS).map(([clave, nombre]) => {
+      const etiqueta = document.createElement('label');
+      etiqueta.textContent = nombre;
+      const campo = etiqueta.appendChild(document.createElement('select'));
+      campo.add(new Option('Todos', ''));
+      const valores = new Set(recursos.flatMap((r) => valoresDe(r, clave)));
+      const orden = Object.keys(ATRIBUTOS[clave] || (clave === 'tipo' ? TIPOS : {}));
+      for (const valor of (orden.length ? orden.filter((v) => valores.has(v)) : [...valores].sort())) {
+        campo.add(new Option(nombreAtributo(clave, valor), valor));
+      }
+      campo.disabled = !valores.size;
+      opciones.appendChild(etiqueta);
+      campo.addEventListener('change', actualizar);
+      return [clave, campo];
+    });
+    const acciones = cont.appendChild(document.createElement('div'));
+    acciones.className = 'acciones-filtros';
+    const total = acciones.appendChild(document.createElement('span'));
+    total.setAttribute('role', 'status');
+    const boton = acciones.appendChild(document.createElement('button'));
+    boton.type = 'button';
+    boton.textContent = 'Restablecer';
+    boton.addEventListener('click', () => {
+      for (const [, campo] of campos) campo.value = '';
+      alRestablecer?.();
+      actualizar();
+    });
+    const activo = () => campos.some(([, campo]) => campo.value);
+    return {
+      activo,
+      coincide: (r) => campos.every(([clave, campo]) => !campo.value || valoresDe(r, clave).includes(campo.value)),
+      mostrar: (n, busqueda = false, visibles = n) => {
+        total.textContent = visibles < n ? `${visibles} de ${n} recursos` : `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
+        boton.disabled = !busqueda && !activo();
+      },
+    };
+  }
 
   async function texto(url) {
     const r = await fetch(url, { cache: 'no-cache' });
@@ -36,6 +102,14 @@ const Comun = (() => {
     return r.text();
   }
   const json = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  let CLASIFICACION = {};
+  const clasificacion = json('assets/recursos.json').then((datos) => { CLASIFICACION = datos; });
+
+  const claveRecurso = (url) => typeof CLASIFICACION[url] === 'string' ? CLASIFICACION[url] : url;
+  const clasificar = (r) => Object.assign(r, CLASIFICACION[claveRecurso(r.url)] || {});
+  const nivelDe = (r) => NIVELES.includes(r.nivel) ? NIVELES.indexOf(r.nivel) : NIVELES.length;
+  const ordenarRecursos = (recursos) => [...recursos].sort((a, b) =>
+    nivelDe(a) - nivelDe(b) || Number(b.prioridad === 'esencial') - Number(a.prioridad === 'esencial'));
 
   // Portadas encontradas por scripts/imagenes.py, más las fijas de canales y playlists de
   // YouTube (desde GitHub Actions YouTube no responde).
@@ -70,5 +144,6 @@ const Comun = (() => {
     return div;
   }
 
-  return { REPO, TIPOS, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenes, imagenDe, foto };
+  return { REPO, TIPOS, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenes, imagenDe, foto,
+    atributos, esCharla, serieRecurso, clasificacion, clasificar, claveRecurso, ordenarRecursos, controlesRecursos };
 })();

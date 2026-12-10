@@ -1,41 +1,35 @@
 # Redes neuronales — Material adicional
 
-- [Neural Networks from Scratch](https://nnfs.io) `Libro` - `Inglés`
+- [Charla: Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
 
-- [PyTorch for Deep Learning — DeepLearning.AI](https://www.deeplearning.ai/specializations/pytorch-for-deep-learning-professional-certificate) `Curso` - `Inglés`
+  Charla del semillero con un playground; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-redes-neuronales). *Del canal de Aperture.*
 
-  Construir, optimizar y desplegar modelos con PyTorch.
+- [Aprendizaje profundo — IIMAS, UNAM](https://turing.iimas.unam.mx/~ricardoml/course/iap/) `Curso` - `Español`
 
-- [Classical Foundations of Artificial Neural Networks](https://bnaskrecki.faculty.wmi.amu.edu.pl/nnets/_build/html/intro.html) `Libro` - `Inglés`
+  Intermedio. Ricardo Marcelín ofrece el temario y materiales de un curso universitario de redes profundas.
 
-  Libro con notebooks que cuenta las redes neuronales desde su origen: la neurona de McCulloch-Pitts, el **perceptrón**, el problema del XOR y el camino hasta backpropagation, con la matemática y el código de cada paso.
+- [Deep Learning Specialization — Andrew Ng](https://www.coursera.org/specializations/deep-learning) `Curso` - `Inglés`
 
-- [CS312: Deep Learning Alchemy (Stanford)](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
-
-  Curso de Tatsunori Hashimoto y Suhas Kotha que trata el deep learning como una **ciencia experimental**: entender un modelo es poder predecir el resultado de un experimento antes de correrlo.
-
-- [Dot CSV — ¿Qué son las redes neuronales?](https://www.youtube.com/playlist?list=PL-Ogd76BhmcB9OjPucsnc2-piEE96jJDQ) `Video` - `Español`
-
-  serie de Carlos Santana que construye la idea desde la neurona hasta backpropagation, con una red programada en Python
-
-- [3Blue1Brown — Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) `Video` - `Inglés`
-
-  las animaciones de Grant Sanderson que hacen visible qué hace una red: capas, descenso del gradiente y backpropagation
-
-- [Neural Networks and Deep Learning — Michael Nielsen](http://neuralnetworksanddeeplearning.com/) `Libro` - `Inglés`
-
-  libro gratuito que escribe desde cero una red que reconoce dígitos y explica cada pieza: costo, backpropagation, regularización
-
-- [Understanding Deep Learning — Simon Prince](https://udlbook.github.io/udlbook/) `Libro` - `Inglés`
-
-  libro gratuito con figuras muy claras y notebooks: redes densas, convolucionales, transformers, difusión y por qué generalizan
-
-- [Dive into Deep Learning](https://d2l.ai/) `Libro` - `Inglés`
-
-  libro interactivo donde cada capítulo combina explicación, matemática y código ejecutable en PyTorch
+  Intermedio y aplicado. Serie de DeepLearning.AI sobre entrenamiento, optimización, CNN y modelos de secuencia. Las evaluaciones o el certificado pueden requerir pago en Coursera.
 
 - [Practical Deep Learning for Coders — fast.ai](https://course.fast.ai/) `Curso` - `Inglés`
 
   curso gratuito de Jeremy Howard que empieza entrenando modelos útiles y después baja a cómo funcionan por dentro
 
-[Volver al README](../README.md#redes-neuronales)
+- [Dive into Deep Learning](https://d2l.ai/) `Libro` - `Inglés`
+
+  libro interactivo donde cada capítulo combina explicación, matemática y código ejecutable en PyTorch
+
+- [EstudIA 2026 — Laboratorios de Inteligencia Artificial](https://github.com/eslopezag/estud-ia-labs) `Repo` - `Español`
+
+  Notebooks prácticos de redes neuronales, visión por computador, transformers, embeddings, ajuste de modelos, multimodalidad, RAG y agentes.
+
+  Autor: Esteban López (@eslopezag).
+
+- [Understanding Deep Learning — Simon J. D. Prince](https://udlbook.github.io/udlbook/) `Libro` - `Inglés`
+
+  Intermedio y avanzado. Libro abierto con desarrollo matemático, figuras y cuadernos para estudiar arquitecturas y entrenamiento.
+
+- [CS312 Deep Learning Alchemy — Stanford](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
+
+  Avanzado. Material académico sobre decisiones de arquitectura y métodos para entrenar e investigar modelos profundos.

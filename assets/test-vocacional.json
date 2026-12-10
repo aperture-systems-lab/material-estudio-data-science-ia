@@ -1,0 +1,150 @@
+{
+  "neutral": "Todavía no lo sé o ninguna de estas opciones me interesa",
+  "dimensiones": {
+    "analisis": "interpretar datos para responder preguntas",
+    "estadistica": "razonar con datos e incertidumbre",
+    "investigacion": "diseñar pruebas y comprobar hipótesis",
+    "software": "programar aplicaciones y servicios",
+    "infraestructura": "construir sistemas que mueven y procesan datos",
+    "aprendizaje": "entrenar y evaluar modelos que aprenden de ejemplos",
+    "vision": "trabajar con imágenes y video",
+    "lenguaje": "analizar lenguaje y documentos",
+    "recomendacion": "personalizar selecciones según el comportamiento",
+    "iaAplicada": "integrar asistentes y automatizar tareas concretas",
+    "finanzas": "estudiar el comportamiento de los mercados",
+    "decisiones": "tomar decisiones bajo presión y con información cambiante",
+    "riesgo": "medir pérdidas posibles y prepararse para escenarios adversos",
+    "rendimiento": "entender y mejorar el rendimiento del código",
+    "comunicacion": "explicar hallazgos para orientar decisiones",
+    "modelado": "organizar datos y definir métricas consistentes",
+    "operacion": "automatizar despliegues y vigilar sistemas en uso",
+    "producto": "crear herramientas que resuelven problemas de usuarios"
+  },
+  "preguntas": [
+    {
+      "texto": "Un grupo estudiantil quiere mejorar un servicio. ¿Qué encargo elegirías primero?",
+      "opciones": [
+        { "id": "entender", "texto": "Interpretar los registros y explicar por qué cayó el uso.", "pesos": { "analisis": 3, "comunicacion": 3, "producto": 1 } },
+        { "id": "probar", "texto": "Proponer dos posibles causas y buscar datos que permitan distinguirlas.", "pesos": { "investigacion": 3, "estadistica": 2, "analisis": 1 } },
+        { "id": "construir", "texto": "Crear una herramienta que simplifique la tarea más frecuente.", "pesos": { "software": 2, "producto": 3, "iaAplicada": 1 } },
+        { "id": "organizar", "texto": "Unificar las fuentes de información para que el equipo pueda usarlas cada semana.", "pesos": { "infraestructura": 3, "modelado": 3, "operacion": 1 } },
+        { "id": "anticipar", "texto": "Usar los ejemplos del semestre pasado para anticipar solicitudes.", "pesos": { "aprendizaje": 3, "estadistica": 2, "analisis": 1 } },
+        { "id": "decidir", "texto": "Elegir, durante un piloto, cuándo intervenir y qué límites respetar.", "pesos": { "decisiones": 3, "riesgo": 2, "comunicacion": 1 } }
+      ]
+    },
+    {
+      "texto": "Te ofrecen varios archivos para explorar. ¿Cuál te daría más curiosidad?",
+      "opciones": [
+        { "id": "tablas", "texto": "Tablas de asistencia y encuestas que hay que relacionar.", "pesos": { "analisis": 2, "modelado": 3, "comunicacion": 1 } },
+        { "id": "imagenes", "texto": "Fotos del mismo lugar con distintas luces y perspectivas.", "pesos": { "vision": 3, "aprendizaje": 2 } },
+        { "id": "textos", "texto": "Mensajes sobre el mismo tema escritos de formas muy distintas.", "pesos": { "lenguaje": 3, "aprendizaje": 2 } },
+        { "id": "preferencias", "texto": "Registros de lo que distintas personas eligen y vuelven a elegir.", "pesos": { "recomendacion": 3, "aprendizaje": 2, "producto": 1 } },
+        { "id": "guias", "texto": "Guías dispersas que podrían ayudar a responder preguntas paso a paso.", "pesos": { "iaAplicada": 3, "lenguaje": 1, "producto": 2 } },
+        { "id": "mercados", "texto": "Historiales de precios, operaciones y noticias en distintos momentos.", "pesos": { "finanzas": 3, "estadistica": 1, "riesgo": 1 } },
+        { "id": "eventos", "texto": "Registros que llegan continuamente desde varios dispositivos.", "pesos": { "infraestructura": 3, "rendimiento": 2, "operacion": 1 } }
+      ]
+    },
+    {
+      "texto": "Dos informes llegan a conclusiones distintas con los mismos datos. ¿Qué revisarías?",
+      "opciones": [
+        { "id": "resumen", "texto": "Qué diferencias importan para la decisión y cómo explicarlas con un gráfico.", "pesos": { "analisis": 3, "comunicacion": 3 } },
+        { "id": "muestra", "texto": "Cómo eligieron las muestras y cuánto cambiaría el resultado con otros ejemplos.", "pesos": { "estadistica": 3, "investigacion": 2, "analisis": 1 } },
+        { "id": "definiciones", "texto": "Si contaron lo mismo y aplicaron las mismas reglas a cada registro.", "pesos": { "modelado": 3, "analisis": 2, "infraestructura": 1 } },
+        { "id": "cambio", "texto": "Si cada método sigue acertando cuando las condiciones cambian.", "pesos": { "aprendizaje": 3, "estadistica": 2, "investigacion": 1 } },
+        { "id": "extremos", "texto": "Qué errores serían más costosos, aunque solo aparezcan en casos raros.", "pesos": { "riesgo": 3, "estadistica": 2, "decisiones": 1 } }
+      ]
+    },
+    {
+      "texto": "Si dedicaras una tarde a programar, ¿qué mejora te daría más satisfacción?",
+      "opciones": [
+        { "id": "pantalla", "texto": "Conectar lo que la persona ve con las acciones y los datos de la aplicación.", "pesos": { "software": 3, "producto": 3 } },
+        { "id": "reglas", "texto": "Dejar reglas reutilizables para que los informes calculen igual cada indicador.", "pesos": { "modelado": 3, "software": 1, "comunicacion": 1 } },
+        { "id": "flujo", "texto": "Combinar archivos y automatizar su llegada sin perder registros.", "pesos": { "infraestructura": 3, "modelado": 1, "software": 1 } },
+        { "id": "actualizacion", "texto": "Hacer que un modelo pueda actualizarse de forma segura y con pruebas.", "pesos": { "operacion": 3, "infraestructura": 2, "aprendizaje": 1 } },
+        { "id": "velocidad", "texto": "Encontrar el fragmento lento y lograr que responda a tiempo con mucha carga.", "pesos": { "rendimiento": 3, "software": 2, "infraestructura": 1 } },
+        { "id": "experimento", "texto": "Traducir una idea a código y medir cómo se comporta con ejemplos nuevos.", "pesos": { "aprendizaje": 3, "investigacion": 2, "estadistica": 1 } }
+      ]
+    },
+    {
+      "texto": "Una idea nueva funcionó en una demostración. ¿Qué te animaría a seguir?",
+      "opciones": [
+        { "id": "metodo", "texto": "Cambiar una parte a la vez para entender qué mejora aportó cada cambio.", "pesos": { "investigacion": 3, "aprendizaje": 2, "estadistica": 1 } },
+        { "id": "evidencia", "texto": "Comparar con casos anteriores y estimar cuánto confiar en la mejora.", "pesos": { "estadistica": 3, "analisis": 2, "investigacion": 1 } },
+        { "id": "piloto", "texto": "Probarla con personas reales y adaptar el prototipo a la forma en que trabajan.", "pesos": { "producto": 3, "comunicacion": 2, "software": 1 } },
+        { "id": "repetible", "texto": "Dejar un proceso que cualquiera pueda repetir y revisar cuando falle.", "pesos": { "operacion": 3, "infraestructura": 2, "investigacion": 1 } },
+        { "id": "perdidas", "texto": "Simular cuándo fallaría y acordar qué costos o pérdidas se pueden tolerar.", "pesos": { "riesgo": 3, "decisiones": 2, "estadistica": 1 } }
+      ]
+    },
+    {
+      "texto": "El uso de un sistema se duplicó durante la noche. ¿Qué problema preferirías resolver?",
+      "opciones": [
+        { "id": "ingreso", "texto": "Los registros nuevos llegan tarde o incompletos desde varias fuentes.", "pesos": { "infraestructura": 3, "modelado": 1, "operacion": 1 } },
+        { "id": "metricas", "texto": "Dos equipos muestran totales distintos porque usan definiciones diferentes.", "pesos": { "modelado": 3, "analisis": 2, "comunicacion": 1 } },
+        { "id": "saturacion", "texto": "Las respuestas llegan tarde cuando muchas personas hacen lo mismo a la vez.", "pesos": { "rendimiento": 3, "infraestructura": 2, "software": 1 } },
+        { "id": "alertas", "texto": "Una versión nueva falla y hace falta detectarlo y volver a la anterior rápido.", "pesos": { "operacion": 3, "infraestructura": 2, "aprendizaje": 1 } },
+        { "id": "errores", "texto": "La aplicación confunde a las personas justo al completar una tarea.", "pesos": { "producto": 3, "software": 2, "comunicacion": 1 } }
+      ]
+    },
+    {
+      "texto": "Al organizar tu semana, ¿qué ritmo de trabajo te resultaría más atractivo?",
+      "opciones": [
+        { "id": "conversar", "texto": "Conversar con varias personas y traducir sus preguntas a hallazgos claros.", "pesos": { "comunicacion": 3, "analisis": 2, "producto": 1 } },
+        { "id": "indagar", "texto": "Reservar tiempo para contrastar hipótesis y revisar por qué unas funcionan.", "pesos": { "investigacion": 3, "estadistica": 2, "aprendizaje": 1 } },
+        { "id": "reaccionar", "texto": "Seguir lo que cambia durante el día y decidir cuándo ajustar el plan.", "pesos": { "decisiones": 3, "estadistica": 1, "riesgo": 1 } },
+        { "id": "anticipar", "texto": "Revisar supuestos, imaginar problemas y acordar medidas antes de que ocurran.", "pesos": { "riesgo": 3, "estadistica": 1, "comunicacion": 1 } },
+        { "id": "entregar", "texto": "Entregar mejoras pequeñas, probarlas y corregirlas con quienes las usan.", "pesos": { "producto": 3, "software": 2, "iaAplicada": 1 } },
+        { "id": "mantener", "texto": "Automatizar tareas repetitivas y revisar que los servicios sigan funcionando.", "pesos": { "operacion": 3, "infraestructura": 2, "rendimiento": 1 } }
+      ]
+    },
+    {
+      "texto": "El curso ofrece simulaciones de mercados y de servicios públicos. ¿Qué tarea elegirías?",
+      "opciones": [
+        { "id": "hipotesis", "texto": "Comprobar si una explicación de los cambios de precios se sostiene en distintas épocas.", "pesos": { "finanzas": 2, "investigacion": 3, "estadistica": 2 } },
+        { "id": "motor", "texto": "Construir el programa que procesa muchos cambios de precio sin quedarse atrás.", "pesos": { "finanzas": 2, "rendimiento": 3, "software": 2 } },
+        { "id": "ejecucion", "texto": "Decidir cuándo entrar, esperar o salir y observar el efecto de cada decisión.", "pesos": { "finanzas": 2, "decisiones": 3, "riesgo": 1 } },
+        { "id": "estres", "texto": "Estimar las pérdidas si varias cosas salen mal al mismo tiempo y proponer límites.", "pesos": { "finanzas": 2, "riesgo": 3, "estadistica": 2 } },
+        { "id": "prediccion", "texto": "Comparar predicciones de precios hechas con datos pasados y comprobar cuáles sirven en periodos nuevos.", "pesos": { "finanzas": 2, "aprendizaje": 3, "investigacion": 1, "estadistica": 1 } },
+        { "id": "transporte", "texto": "Preferiría estudiar qué cambios en el transporte público resolverían los problemas de sus usuarios.", "pesos": { "analisis": 2, "producto": 2, "comunicacion": 1, "estadistica": 1 } }
+      ]
+    },
+    {
+      "texto": "Una biblioteca prepara herramientas digitales. ¿En cuál te interesaría averiguar por qué falla?",
+      "opciones": [
+        { "id": "fotos", "texto": "En una herramienta que reconoce materiales en fotos borrosas o inclinadas.", "pesos": { "vision": 3, "aprendizaje": 2, "estadistica": 1 } },
+        { "id": "mensajes", "texto": "En una herramienta que agrupa solicitudes expresadas con palabras diferentes.", "pesos": { "lenguaje": 3, "aprendizaje": 2, "estadistica": 1 } },
+        { "id": "lecturas", "texto": "En una selección de lecturas que a veces repite lo mismo o ignora gustos nuevos.", "pesos": { "recomendacion": 3, "aprendizaje": 2, "producto": 1 } },
+        { "id": "asistente", "texto": "En un asistente que da instrucciones sin encontrar respaldo en las guías.", "pesos": { "iaAplicada": 3, "lenguaje": 1, "producto": 1, "software": 1 } }
+      ]
+    },
+    {
+      "texto": "Vas a entregar un proyecto de varias semanas. ¿Qué evidencia te dejaría más orgullo?",
+      "opciones": [
+        { "id": "decision", "texto": "El equipo entendió los resultados y cambió una decisión con esa evidencia.", "pesos": { "comunicacion": 3, "analisis": 2, "decisiones": 1 } },
+        { "id": "coherencia", "texto": "Los datos llegan completos cada día y los indicadores coinciden entre equipos.", "pesos": { "modelado": 3, "infraestructura": 2, "operacion": 1 } },
+        { "id": "hallazgo", "texto": "Otra persona pudo repetir las pruebas y llegó al mismo hallazgo.", "pesos": { "investigacion": 3, "estadistica": 2, "aprendizaje": 1 } },
+        { "id": "uso", "texto": "Personas nuevas completaron su tarea con la herramienta sin pedir ayuda.", "pesos": { "producto": 3, "software": 2, "iaAplicada": 1 } },
+        { "id": "estabilidad", "texto": "El servicio se recuperó de un fallo y siguió respondiendo dentro del tiempo esperado.", "pesos": { "operacion": 3, "rendimiento": 2, "infraestructura": 1 } },
+        { "id": "control", "texto": "El equipo reconoció los casos difíciles y supo cuándo detenerse o pedir revisión.", "pesos": { "riesgo": 3, "decisiones": 2, "estadistica": 1 } },
+        { "id": "generalizar", "texto": "El método aprendió de ejemplos previos y sigue funcionando con casos que no había visto.", "pesos": { "aprendizaje": 3, "estadistica": 2, "investigacion": 1 } }
+      ]
+    }
+  ],
+  "perfiles": {
+    "data-analyst": { "analisis": 5, "comunicacion": 5, "modelado": 1, "estadistica": 1 },
+    "data-scientist": { "analisis": 4, "estadistica": 5, "aprendizaje": 3, "investigacion": 2, "comunicacion": 1 },
+    "analytics-engineer": { "modelado": 5, "analisis": 2, "infraestructura": 2, "comunicacion": 2, "software": 1 },
+    "ml-engineer-vision": { "vision": 5, "aprendizaje": 4, "rendimiento": 1, "software": 1, "estadistica": 1 },
+    "ml-engineer-nlp": { "lenguaje": 5, "aprendizaje": 4, "estadistica": 1, "software": 1 },
+    "ml-engineer-recsys": { "recomendacion": 5, "aprendizaje": 4, "producto": 2, "estadistica": 1 },
+    "ai-engineer": { "iaAplicada": 5, "software": 3, "producto": 3, "lenguaje": 1, "operacion": 1 },
+    "ai-researcher": { "investigacion": 5, "aprendizaje": 4, "estadistica": 3, "software": 1 },
+    "data-engineer": { "infraestructura": 5, "modelado": 3, "rendimiento": 2, "software": 2, "operacion": 1 },
+    "mlops": { "operacion": 5, "infraestructura": 4, "aprendizaje": 2, "rendimiento": 1, "software": 1 },
+    "full-stack": { "software": 5, "producto": 5, "comunicacion": 1, "rendimiento": 1 },
+    "quant-researcher": { "finanzas": 5, "investigacion": 4, "estadistica": 4, "analisis": 1, "riesgo": 1 },
+    "quant-developer": { "finanzas": 4, "rendimiento": 5, "software": 4, "infraestructura": 1 },
+    "quant-trader": { "finanzas": 5, "decisiones": 5, "riesgo": 2, "estadistica": 1 },
+    "risk-quant": { "finanzas": 4, "riesgo": 5, "estadistica": 3, "comunicacion": 1 },
+    "quant-ml-researcher": { "finanzas": 5, "aprendizaje": 5, "investigacion": 2, "estadistica": 3, "rendimiento": 1 }
+  }
+}

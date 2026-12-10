@@ -1,27 +1,21 @@
 # Visualización de datos — Material adicional
 
-- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
-
-  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
-
-- [Analytics Lane — Matplotlib y Seaborn](https://www.youtube.com/@analyticslane) `Video` - `Español`
-
-  Decenas de videos cortos en español sobre Matplotlib, Seaborn y buenas prácticas. *Recomendado por Datogami.*
-
-- [Sentdex — Matplotlib](https://www.youtube.com/@sentdex) `Video` - `Inglés`
-
-  Serie práctica con proyectos reales, muy didáctica para aprender haciendo. *Recomendado por Datogami.*
-
-- [Charming Data — Plotly y Dash](https://www.youtube.com/@CharmingData) `Video` - `Inglés`
-
-  Canal especializado en Plotly y Dash, con los tutoriales más completos disponibles. *Recomendado por Datogami.*
-
-- [How Charts Lie — Alberto Cairo](https://www.amazon.com/dp/1324001569) `Libro` - `Inglés`
-
-  El libro más completo sobre gráficos engañosos y cómo detectarlos. *Recomendado por Datogami.*
-
 - [Plotly Express](https://plotly.com/python/plotly-express/) `Sitio` - `Inglés`
 
   Documentación de gráficos interactivos. Guías por tipo de gráfico: [líneas](https://plotly.com/python/line-charts/) y [treemaps](https://plotly.com/python/treemaps/). *Recomendado por Datogami.*
 
-[Volver al README](../README.md#visualización-de-datos)
+- [Guía para crear narrativas de datos — Carlos Franco, Universidad Adolfo Ibáñez](https://observatoriodedatos.uai.cl/wp-content/uploads/2023/12/storytelling-de-datos-guia-1.pdf) `Libro` - `Español`
+
+  Guía abierta para adaptar un hallazgo al público, explicar conceptos complejos y escoger entre un relato guiado y una visualización exploratoria.
+
+- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
+
+  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
+
+- [Storytelling con datos — Cole Nussbaumer Knaflic](https://www.casadellibro.com/libro-storytelling-con-datos-visualizacion-de-datos-para-profesionales/9788441539303/5897321) `Libro` - `Español`
+
+  El libro de referencia para comunicar con gráficas. *Recomendado por Datogami.*
+
+- [Communicating quality, uncertainty and change — UK Government Analysis Function](https://analysisfunction.civilservice.gov.uk/policy-store/communicating-quality-uncertainty-and-change/) `Sitio` - `Inglés`
+
+  Guía pública con ejemplos para comunicar cambios, incertidumbre y límites de los resultados a públicos técnicos y no técnicos.

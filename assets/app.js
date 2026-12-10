@@ -1,14 +1,15 @@
 // Material de estudio · Aperture
 // El material sale del README.md (y de los archivos de material-adicional que enlaza).
 // Las rutas por cargo las pinta roadmaps.js en esta misma página.
-// Para agregar material basta con editar el README. Esta página no se toca.
+// Los atributos de cada URL se comparten con el panel de las rutas.
 
 const { REPO, TIPOS, escapar, enLinea, plano, dominio, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenDe } = Comun;
 const PALETA = ['#33c9d6', '#4fd6a0', '#f5b94d', '#c79bff', '#5fb0ff', '#ff5a61'];
 const OMITIR = ['tabla de contenidos', 'cómo contribuir'];
 const PRINCIPALES = 3; // recursos visibles por sección antes de «Ver más»
 
-const estado = { q: '', tipo: '', idioma: '' };
+let consulta = '';
+let filtrosMaterial;
 let SECCIONES = [];
 
 // Mismo id que GitHub pone a los títulos, para que los enlaces #seccion sigan funcionando.
@@ -53,12 +54,13 @@ function leerItems(lineas) {
   }
 
   for (const it of items) {
+    Comun.clasificar(it);
     let d = it.desc.join(' ');
     const r = d.match(RE_RECOMIENDA);
     it.recomienda = r ? r[1].trim() : '';
     if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
     it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda].join(' '));
+    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad, it.procedencia, Comun.serieRecurso(it)].join(' '));
   }
   return { items, notas, mas };
 }
@@ -140,12 +142,16 @@ function foto(it) {
 
 function tarjeta(it) {
   const art = document.createElement('article');
-  art.className = 'tarjeta';
+  art.className = Comun.esCharla(it) ? 'tarjeta tarjeta-charla' : 'tarjeta';
   art.appendChild(foto(it));
   const tags = etiquetas(it);
+  const atributos = Comun.atributos(it);
+  const serie = Comun.serieRecurso(it);
   art.insertAdjacentHTML('beforeend', '<div class="texto">' +
     (tags ? `<div class="etiquetas">${tags}</div>` : '') +
     `<h3><a href="${escapar(it.url)}" target="_blank" rel="noopener">${enLinea(it.titulo)}</a></h3>` +
+    (atributos ? `<p class="atributos-recurso">${atributos}</p>` : '') +
+    (serie ? `<p class="serie-recurso">${escapar(serie)}</p>` : '') +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
     (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
     '</div>');
@@ -195,32 +201,10 @@ function pintarIndice() {
   }
 }
 
-function botonesFiltro(id, valores, clave, colores = {}) {
-  const cont = document.getElementById(id);
-  const todos = ['', ...valores];
-  cont.innerHTML = '';
-  for (const v of todos) {
-    const b = cont.appendChild(document.createElement('button'));
-    b.type = 'button';
-    b.textContent = v || (clave === 'tipo' ? 'Todo' : 'Cualquier idioma');
-    if (colores[v]) b.style.setProperty('--c', colores[v]);
-    b.setAttribute('aria-pressed', String(estado[clave] === v));
-    b.addEventListener('click', () => {
-      estado[clave] = estado[clave] === v ? '' : v;
-      cont.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(estado[clave] === todos[i])));
-      filtrar();
-    });
-  }
-}
-
-function coincide(it) {
-  if (estado.tipo && it.tipo !== estado.tipo) return false;
-  if (estado.idioma && !it.idiomas.includes(estado.idioma)) return false;
-  return !estado.q || plano(estado.q).split(/\s+/).every((p) => it.busqueda.includes(p));
-}
-
 function filtrar() {
-  const activo = Boolean(estado.q || estado.tipo || estado.idioma);
+  const palabras = plano(consulta).split(/\s+/).filter(Boolean);
+  const activo = palabras.length > 0 || filtrosMaterial.activo();
+  const coincide = (it) => filtrosMaterial.coincide(it) && palabras.every((p) => it.busqueda.includes(p));
   let total = 0;
   for (const s of SECCIONES) {
     for (const it of s.items) it.el.hidden = !coincide(it);
@@ -237,6 +221,7 @@ function filtrar() {
       s.boton.textContent = s.abierta ? '− Ver menos' : `+ Ver ${extraVis} más`;
     }
   }
+  filtrosMaterial.mostrar(total, palabras.length > 0);
   document.getElementById('sinResultados').hidden = total > 0;
 }
 
@@ -248,7 +233,7 @@ function pintarContribuir(sec) {
   const plantilla = ini >= 0 && fin > ini ? sec.lineas.slice(ini + 1, fin).join('\n').trim() : '';
   document.getElementById('contribuir').innerHTML =
     '<h2>¿CONOCES UN BUEN RECURSO?</h2>' +
-    '<p>Agrégalo al README con esta plantilla y abre un Pull Request.</p>' +
+    '<p>Agrega el recurso al Markdown y clasifica su URL en el archivo compartido.</p>' +
     (plantilla ? `<pre><code>${escapar(plantilla)}</code></pre>` : '') +
     `<a class="boton" href="${REPO}/edit/main/README.md" target="_blank" rel="noopener">Editar el README</a>`;
 }
@@ -268,7 +253,7 @@ function seguirIndice() {
 async function iniciar() {
   const main = document.getElementById('contenido');
   try {
-    const [md] = await Promise.all([texto('README.md'), Comun.imagenes]);
+    const [md] = await Promise.all([texto('README.md'), Comun.imagenes, Comun.clasificacion]);
     const secciones = leerReadme(md);
 
     const contenido = secciones.filter((s) => !OMITIR.includes(s.titulo.toLowerCase()));
@@ -278,8 +263,7 @@ async function iniciar() {
       if (mas) {
         try { extra = leerItems((await texto(mas)).replace(/\r/g, '').split('\n')).items; } catch { /* sin material adicional */ }
       }
-      // Se muestran los primeros del README como principales; el resto queda tras «Ver más».
-      const lista = [...items, ...extra];
+      const lista = Comun.ordenarRecursos([...items, ...extra]);
       return {
         titulo: s.titulo, id: slug(s.titulo), color: PALETA[i % PALETA.length], notas, abierta: false,
         items: lista.slice(0, PRINCIPALES), extra: lista.slice(PRINCIPALES),
@@ -292,21 +276,23 @@ async function iniciar() {
     SECCIONES.forEach((s, i) => main.appendChild(pintarSeccion(s, i)));
     main.insertAdjacentHTML('beforeend', '<p class="sin-resultados" id="sinResultados" hidden>No hay material con esos filtros. Prueba con otra búsqueda.</p>');
 
-    botonesFiltro('filtrosTipo', Object.keys(TIPOS).filter((t) => todos.some((it) => it.tipo === t)), 'tipo', TIPOS);
-    botonesFiltro('filtrosIdioma', [...new Set(todos.flatMap((it) => it.idiomas))].sort(), 'idioma');
     pintarIndice();
     pintarContribuir(secciones.find((s) => s.titulo.toLowerCase() === 'cómo contribuir'));
 
     // ?q=texto en la URL deja la búsqueda hecha, para compartir un enlace filtrado.
     const busca = document.getElementById('busca');
     busca.value = new URLSearchParams(location.search).get('q') || '';
-    estado.q = busca.value.trim();
+    consulta = busca.value.trim();
+    filtrosMaterial = Comun.controlesRecursos(document.getElementById('filtrosMaterial'), todos, filtrar, () => {
+      busca.value = '';
+      consulta = '';
+    });
     filtrar();
     seguirIndice();
-    busca.addEventListener('input', () => { estado.q = busca.value.trim(); filtrar(); });
+    busca.addEventListener('input', () => { consulta = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
-    window.MATERIAL = { secciones: SECCIONES };
+    window.MATERIAL = { secciones: SECCIONES, porUrl: new Map(todos.map((it) => [Comun.claveRecurso(it.url), it])) };
     document.dispatchEvent(new Event('material:listo'));
 
     // Un hash mal formado no debe tumbar la página entera (iría al catch de abajo).

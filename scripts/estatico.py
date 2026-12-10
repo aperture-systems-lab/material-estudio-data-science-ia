@@ -12,49 +12,59 @@ import sys
 import unicodedata
 from pathlib import Path
 
+from verificar_recursos import (ATRIBUTOS, clave_recurso, items_adicionales,
+                               leer_clasificacion, orden_recurso, secciones, slug)
+
 INICIO, FIN = '<!-- material:inicio -->', '<!-- material:fin -->'
-OMITIR = {'tabla de contenidos', 'cómo contribuir'}
-ENLACE = re.compile(r'\[([^\]]+)\]\(([^)\s]+)\)')
 
 
 def limpiar(texto):
     return re.sub(r'[*_`]', '', texto).strip()
 
 
-def slug(titulo):
-    t = unicodedata.normalize('NFD', titulo.strip().lower())
-    t = ''.join(c for c in t if not unicodedata.combining(c))
-    t = re.sub(r'[^\w _-]', '', t).strip()
-    return re.sub(r'\s+', '-', t)
-
-
-def secciones(md):
-    actual = None
-    for linea in md.splitlines():
-        if linea.startswith('## '):
-            titulo = limpiar(linea[3:])
-            actual = None if titulo.lower() in OMITIR else {'titulo': titulo, 'items': [], 'mas': None}
-            if actual:
-                yield actual
-        elif actual and linea.startswith('- '):
-            m = ENLACE.search(linea)
-            if m:
-                actual['items'].append((limpiar(m.group(1)), m.group(2)))
-        elif actual and linea.startswith('[Ver más'):
-            m = ENLACE.search(linea)
-            if m:
-                actual['mas'] = m.group(2)
-
-
-def armar(md):
+def armar(md, raiz, datos):
     e = lambda s: html.escape(s, quote=True)
+
+    def lista(items):
+        partes = ['<ul>']
+        for titulo, url, tags in items:
+            ficha = datos.get(clave_recurso(datos, url), {})
+            valores = re.findall(r'`([^`]+)`', tags)
+            if titulo.lower().startswith('charla:') and 'Charla' not in valores:
+                valores.insert(0, 'Charla')
+            valores += [opciones[ficha[campo]] for campo, opciones in ATRIBUTOS.items() if campo in ficha]
+            if ficha.get('procedencia') == 'semillero':
+                valores.append('Semillero')
+            if ficha.get('serie'):
+                valores += [ficha['serie'], f'Clase {ficha["sesion"]}']
+            valores += [ficha[campo] for campo in ('duracion', 'autor') if campo in ficha]
+            datos_html = ' · '.join(e(v) for v in valores)
+            nombre = limpiar(titulo)
+            secundario = ''
+            if solucion := ficha.get('solucion'):
+                nombre += ' (sin solución)'
+                secundario = f' · <a href="{e(solucion)}">Con solución</a>'
+            partes.append(f'<li><a href="{e(url)}">{e(nombre)}</a>{secundario} <small>{datos_html}</small></li>')
+        partes.append('</ul>')
+        return partes
+
     partes = ['<div class="estatico">']
     for s in list(secciones(md)):
-        partes.append(f'<section><h2 id="{e(slug(s["titulo"]))}">{e(s["titulo"])}</h2><ul>')
-        partes += [f'<li><a href="{e(u)}">{e(t)}</a></li>' for t, u in s['items']]
-        partes.append('</ul>')
+        id_seccion = slug(s['titulo'])
+        id_anterior = ''.join(c for c in unicodedata.normalize('NFD', id_seccion) if not unicodedata.combining(c))
+        ancla = f'<span id="{e(id_anterior)}"></span>' if id_anterior != id_seccion else ''
+        partes.append(f'<section>{ancla}<h2 id="{e(id_seccion)}">{e(limpiar(s["titulo"]))}</h2>')
+        items = s['items']
         if s['mas']:
-            partes.append(f'<p><a href="{e(s["mas"])}">Ver más material</a></p>')
+            items += items_adicionales(raiz, s['mas'])
+        items.sort(key=lambda item: orden_recurso(datos, item[1]))
+        partes.extend(lista(items[:3]))
+        if len(items) > 3:
+            partes.append(f'<details><summary>Ver {len(items) - 3} recursos más</summary>')
+            partes.extend(lista(items[3:]))
+            if s['mas']:
+                partes.append(f'<p><a href="{e(s["mas"])}">Abrir el material adicional en Markdown</a></p>')
+            partes.append('</details>')
         partes.append('</section>')
     partes.append('</div>')
     return '\n'.join(partes)
@@ -68,9 +78,9 @@ def main():
         sys.exit(f'{index}: faltan las marcas {INICIO} {FIN}')
     antes, resto = pagina.split(INICIO, 1)
     _, despues = resto.split(FIN, 1)
-    bloque = armar(readme.read_text(encoding='utf-8'))
+    bloque = armar(readme.read_text(encoding='utf-8'), readme.parent, leer_clasificacion(readme.parent))
     index.write_text(f'{antes}{INICIO}\n{bloque}\n{FIN}{despues}', encoding='utf-8', newline='\n')
-    print(f'{index}: {bloque.count("<section>")} secciones, {bloque.count("<li>")} enlaces')
+    print(f'{index}: {bloque.count("<section>")} secciones, {bloque.count("<li>")} fichas')
 
 
 if __name__ == '__main__':
