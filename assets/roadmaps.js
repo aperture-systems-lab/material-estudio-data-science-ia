@@ -1,7 +1,6 @@
 // Rutas por cargo · Aperture
-// Viven dentro de la página del material: arriba los robots de cada cargo, y al abrir uno su ruta
-// reemplaza al material. Cada tema enlaza su sección del material y cada sección dice en qué
-// rutas aparece. Cada ruta es un Markdown en roadmaps/ (formato en roadmaps/README.md).
+// El árbol de familias se define en roadmaps/jerarquia.json y cada ruta se lee de su Markdown.
+// Cada tema enlaza su sección del material y cada sección dice en qué rutas aparece.
 
 (() => {
 
@@ -95,9 +94,7 @@ function leerRoadmap(md, id) {
   return rm;
 }
 
-function leerIndice(md) {
-  return [...md.matchAll(/^- \[(.+?)\]\(([\w.-]+\.md)\)/gm)].map((m) => ({ titulo: m[1], archivo: m[2] }));
-}
+const idsDeRutas = (nodos) => nodos.flatMap((nodo) => nodo.hijos ? idsDeRutas(nodo.hijos) : [nodo.ruta]);
 
 
 // ---------- Imágenes de recursos ----------
@@ -165,7 +162,7 @@ function actualizarAvance(rm) {
   const hechos = leerAvance(rm);
   const { hechos: n, total } = cuentaAvance(rm);
 
-  const tarjeta = document.querySelector(`.tarjeta-ruta[data-ruta="${rm.id}"]`);
+  const tarjeta = rm.enlaceArbol;
   if (tarjeta) {
     tarjeta.classList.toggle('con-avance', n > 0);
     tarjeta.querySelector('.pct').innerHTML = htmlAvanceTarjeta(rm);
@@ -229,24 +226,54 @@ function prepararReinicio(rm, boton) {
 
 // ---------- Las rutas arriba del material ----------
 
-function pintarCarrusel() {
-  const cont = document.getElementById('carrusel');
-  cont.innerHTML = '';
-  ROADMAPS.forEach((rm, i) => {
+function pintarNodos(nodos, rutas) {
+  const lista = document.createElement('ul');
+  lista.className = 'nodos-rutas';
+  lista.setAttribute('role', 'list');
+  for (const nodo of nodos) {
+    const fila = document.createElement('li');
+    if (nodo.hijos) {
+      const hijos = pintarNodos(nodo.hijos, rutas);
+      if (!hijos.childElementCount) continue;
+      const rama = document.createElement('details');
+      const resumen = document.createElement('summary');
+      resumen.textContent = nodo.titulo;
+      rama.append(resumen, hijos);
+      if (nodo.color) fila.style.setProperty('--familia', nodo.color);
+      fila.appendChild(rama);
+      lista.appendChild(fila);
+      continue;
+    }
+
+    const rm = rutas.get(nodo.ruta);
+    if (!rm) continue;
     const a = document.createElement('a');
     a.className = 'tarjeta-ruta';
     a.href = enlaceRuta(rm);
     a.dataset.ruta = rm.id;
     a.style.setProperty('--acento', rm.color);
-    a.style.animationDelay = `${i * 40}ms`;
-    if (rm === actual) { a.classList.add('actual'); a.setAttribute('aria-current', 'page'); }
     a.innerHTML =
-      `<div class="escenario">${robotDe(rm, 0.35, true)}</div>` +
-      `<h3>${escapar(rm.titulo)}</h3>` +
+      `<span class="escenario" aria-hidden="true">${robotDe(rm, 0.35)}</span>` +
+      `<span class="nombre-ruta">${escapar(nodo.titulo ?? rm.titulo)}</span>` +
       `<span class="pct">${htmlAvanceTarjeta(rm)}</span>`;
     a.classList.toggle('con-avance', cuentaAvance(rm).hechos > 0);
-    cont.appendChild(a);
-  });
+    rm.enlaceArbol = a;
+    fila.className = 'nodo-ruta';
+    fila.appendChild(a);
+    lista.appendChild(fila);
+  }
+  return lista;
+}
+
+function seleccionarRuta(rm) {
+  actual?.enlaceArbol.removeAttribute('aria-current');
+  actual = rm;
+  if (!rm) return;
+  const enlace = rm.enlaceArbol;
+  enlace.setAttribute('aria-current', 'page');
+  for (let rama = enlace.closest('details'); rama; rama = rama.parentElement.closest('details')) {
+    rama.open = true;
+  }
 }
 
 // Cada sección del material dice en qué rutas aparece, con un enlace al tema.
@@ -277,7 +304,7 @@ function anotarMaterial() {
 // ---------- Vista: una ruta ----------
 
 function pintarRoadmap(rm) {
-  actual = rm;
+  seleccionarRuta(rm);
   document.title = `${rm.titulo} | Material de estudio | Aperture`;
   const app = document.getElementById('vistaRuta');
   app.innerHTML = '';
@@ -287,8 +314,8 @@ function pintarRoadmap(rm) {
   cabeza.className = 'roadmap-cabeza';
   cabeza.innerHTML =
     '<div class="cabeza-texto">' +
-      '<a class="volver" href="#rutas">Volver al material</a>' +
-      `<h2>${escapar(rm.titulo)}</h2>` +
+      '<a class="volver" href="#rutas">Volver a las categorías</a>' +
+      `<h2 tabindex="-1">${escapar(rm.titulo)}</h2>` +
       rm.intro.map((p) => `<p class="desc-roadmap">${enLinea(p)}</p>`).join('') +
       rm.referencia.map((p) => `<p class="referencia">${enLinea(p)}</p>`).join('') +
       htmlAvanceCabeza(rm) +
@@ -350,7 +377,6 @@ function pintarRoadmap(rm) {
   pie.className = 'editar-ruta';
   pie.innerHTML = `¿falta algo en esta ruta? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">edítala en GitHub</a>`;
   app.appendChild(pie);
-  pintarCarrusel();
   actualizarAvance(rm);
 
   // El tronco de cada lado va justo del centro del primer tema al del último; se vuelve a medir
@@ -522,10 +548,12 @@ function navegar() {
     if (rm) {
       document.body.classList.add('modo-ruta');
       vista.hidden = false;
-      if (actual !== rm) pintarRoadmap(rm);
+      const cambioRuta = actual !== rm;
+      if (cambioRuta) pintarRoadmap(rm);
       window.scrollTo({ top: vista.offsetTop - 16, behavior: 'instant' });
       const t = tid && rm.temas.find((x) => x.id === tid);
       if (t) abrirTema(t);
+      else if (cambioRuta) vista.querySelector('h2').focus({ preventScroll: true });
       return;
     }
   }
@@ -534,8 +562,9 @@ function navegar() {
   const veniaDeRuta = document.body.classList.contains('modo-ruta');
   document.body.classList.remove('modo-ruta');
   vista.hidden = true;
-  actual = null;
+  seleccionarRuta(null);
   document.title = 'Material de estudio | Aperture';
+  if (veniaDeRuta && hash === 'rutas') document.getElementById('rutasTitulo').focus({ preventScroll: true });
   if (veniaDeRuta || hash) {
     const destino = hash && document.getElementById(hash);
     requestAnimationFrame(() => destino?.scrollIntoView({ block: 'start' }));
@@ -543,6 +572,12 @@ function navegar() {
 }
 
 // ---------- Test: ¿qué cargo es para ti? ----------
+
+// El orden de desempate del test es independiente del orden del árbol.
+const ORDEN_EMPATES = [
+  'ai-engineer', 'ai-researcher', 'data-scientist', 'data-engineer', 'ml-engineer-nlp',
+  'ml-engineer-recsys', 'ml-engineer-vision', 'mlops', 'analytics-engineer', 'full-stack',
+];
 
 // Cada respuesta suma puntos a las rutas que más se le parecen.
 const PREGUNTAS = [
@@ -696,8 +731,13 @@ function pintarResultado() {
     for (const [id, n] of Object.entries(PREGUNTAS[i].o[k][1])) puntos[id] = (puntos[id] || 0) + n;
   });
   const top = ROADMAPS
-    .map((rm) => ({ rm, pct: Math.round(((puntos[rm.id] || 0) / (MAXIMO[rm.id] || 1)) * 100), n: puntos[rm.id] || 0 }))
-    .sort((a, b) => b.pct - a.pct || b.n - a.n)
+    .filter((rm) => MAXIMO[rm.id])
+    .map((rm) => {
+      const n = puntos[rm.id] || 0;
+      const orden = ORDEN_EMPATES.indexOf(rm.id);
+      return { rm, n, pct: Math.round(n / MAXIMO[rm.id] * 100), orden: orden === -1 ? ORDEN_EMPATES.length : orden };
+    })
+    .sort((a, b) => b.pct - a.pct || b.n - a.n || a.orden - b.orden)
     .slice(0, 3);
   const cuerpo = document.getElementById('testCuerpo');
   cuerpo.innerHTML =
@@ -784,12 +824,15 @@ function abrirTest() {
 
 async function iniciar() {
   try {
-    const [indice] = await Promise.all([texto('roadmaps/README.md'), Comun.imagenes]);
-    const leidos = await Promise.all(leerIndice(indice).map(async ({ archivo }) => {
-      try { return leerRoadmap(await texto(`roadmaps/${archivo}`), archivo.replace(/\.md$/, '')); } catch { return null; }
+    const jerarquia = JSON.parse(await texto('roadmaps/jerarquia.json'));
+    const leidos = await Promise.all(idsDeRutas(jerarquia).map(async (id) => {
+      try { return leerRoadmap(await texto(`roadmaps/${id}.md`), id); } catch (e) { console.error(e); return null; }
     }));
     ROADMAPS = leidos.filter(Boolean);
-    pintarCarrusel();
+    const rutas = new Map(ROADMAPS.map((rm) => [rm.id, rm]));
+    document.getElementById('arbolRutas').appendChild(pintarNodos(jerarquia, rutas));
+    document.getElementById('abrirTest').disabled = !ROADMAPS.length;
+    await Comun.imagenes;
     anotarMaterial();
     if (location.hash.startsWith('#ruta/')) navegar();
   } catch (e) {

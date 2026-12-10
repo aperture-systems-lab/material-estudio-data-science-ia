@@ -29,6 +29,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Verificar la jerarquía de rutas
+        run: python scripts/verificar_rutas.py
+
       - name: Buscar imágenes de portada
         run: python scripts/imagenes.py
 

@@ -1,0 +1,43 @@
+[
+  {
+    "titulo": "Data & Analytics",
+    "color": "#33c9d6",
+    "hijos": [
+      { "ruta": "data-analyst" },
+      { "ruta": "data-scientist" },
+      { "ruta": "analytics-engineer" }
+    ]
+  },
+  {
+    "titulo": "Machine Learning",
+    "color": "#c79bff",
+    "hijos": [
+      { "ruta": "ml-engineer-vision", "titulo": "ML Engineer (Computer Vision)" },
+      { "ruta": "ml-engineer-nlp" },
+      { "ruta": "ml-engineer-recsys", "titulo": "ML Engineer (Recommender Systems)" }
+    ]
+  },
+  {
+    "titulo": "Artificial Intelligence",
+    "color": "#f5b94d",
+    "hijos": [
+      { "ruta": "ai-engineer" },
+      { "ruta": "ai-researcher" }
+    ]
+  },
+  {
+    "titulo": "Data & ML Infrastructure",
+    "color": "#4fd6a0",
+    "hijos": [
+      { "ruta": "data-engineer" },
+      { "ruta": "mlops" }
+    ]
+  },
+  {
+    "titulo": "Software Engineering",
+    "color": "#5fb0ff",
+    "hijos": [
+      { "ruta": "full-stack", "titulo": "Full-Stack Engineer" }
+    ]
+  }
+]

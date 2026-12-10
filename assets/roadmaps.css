@@ -24,37 +24,86 @@
 .rutas { padding-top: 34px; padding-bottom: 8px; }
 .rutas-cabeza { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
 .rutas-cabeza p { margin: 0; font-family: 'Lexend', sans-serif; font-size: 13.5px; color: var(--gris); }
+#rutasTitulo:focus-visible, .roadmap-cabeza h2:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
-.carrusel {
-  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 12px;
-  overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin;
-  scrollbar-color: var(--lienzo-borde) transparent;
+.arbol-rutas { --sangria: 22px; max-width: 900px; padding-bottom: 10px; }
+.nodos-rutas {
+  display: grid; gap: 8px; margin: 0; padding: 0 0 0 var(--sangria); list-style: none;
+}
+.nodos-rutas .nodos-rutas { margin-left: 18px; padding-top: 8px; }
+.nodos-rutas > li {
+  --centro-nodo: 23px;
+  --conector: color-mix(in srgb, var(--familia, var(--cian)) 55%, var(--lienzo-borde));
+  position: relative; min-width: 0;
+}
+.nodos-rutas > .nodo-ruta { --centro-nodo: 29px; }
+.nodos-rutas > li::before, .nodos-rutas > li::after {
+  content: ''; position: absolute; left: calc(-1 * var(--sangria)); background: var(--conector);
+}
+.nodos-rutas > li::before { top: -8px; bottom: 0; width: 1px; }
+.nodos-rutas > li:last-child::before { bottom: calc(100% - var(--centro-nodo)); }
+.nodos-rutas > li::after { top: var(--centro-nodo); width: var(--sangria); height: 1px; }
+.arbol-rutas > .nodos-rutas > li::before { background: var(--lienzo-borde); }
+.arbol-rutas > .nodos-rutas > li:first-child::before { top: 0; }
+.nodos-rutas summary {
+  display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 14px;
+  list-style: none; cursor: pointer; overflow-wrap: anywhere;
+  font-family: 'Lexend', sans-serif; font-weight: 600; color: var(--familia, var(--cian));
+  background: color-mix(in srgb, var(--familia, var(--cian)) 8%, var(--lienzo));
+  border: 1px solid var(--conector); border-radius: 10px;
+}
+.nodos-rutas summary::-webkit-details-marker { display: none; }
+.nodos-rutas summary::before {
+  content: ''; flex: none; width: 7px; height: 7px; border-radius: 2px; background: currentColor;
+  box-shadow: 0 0 10px color-mix(in srgb, currentColor 55%, transparent);
+}
+.nodos-rutas summary::after {
+  content: ''; flex: none; margin-left: auto; width: 8px; height: 8px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.nodos-rutas details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.nodos-rutas summary:hover, .nodos-rutas details[open] > summary { border-color: currentColor; }
+.nodos-rutas summary:focus-visible, .tarjeta-ruta:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 2px;
 }
 .tarjeta-ruta {
-  position: relative; display: flex; flex-direction: column; overflow: hidden; scroll-snap-align: start;
-  text-decoration: none; color: var(--tinta);
-  background: var(--lienzo); border: 1.5px solid var(--lienzo-borde); border-radius: 12px;
-  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
-  animation: entra .35s ease both;
+  display: grid; grid-template-columns: 69px minmax(0, 1fr) auto;
+  grid-template-areas: 'robot nombre avance'; align-items: center; gap: 0 12px;
+  min-height: 58px; padding: 0 14px 0 0; text-decoration: none; color: var(--tinta);
+  background: var(--lienzo); border: 1px solid var(--lienzo-borde); border-radius: 10px;
+  transition: border-color .18s ease, background .18s ease;
 }
-.tarjeta-ruta:hover, .tarjeta-ruta:focus-visible, .tarjeta-ruta.actual {
-  transform: translateY(-3px); border-color: var(--acento); outline: none;
-  box-shadow: 0 10px 26px -12px color-mix(in srgb, var(--acento) 60%, transparent);
+.tarjeta-ruta:hover, .tarjeta-ruta:focus-visible, .tarjeta-ruta[aria-current] {
+  border-color: var(--acento); background: color-mix(in srgb, var(--acento) 10%, var(--lienzo));
 }
-.tarjeta-ruta.actual { background: color-mix(in srgb, var(--acento) 10%, var(--lienzo)); }
 .tarjeta-ruta .escenario {
-  height: 118px; display: grid; place-items: center; padding: 12px 10px 4px;
-  background: radial-gradient(ellipse 60% 55% at 50% 60%, color-mix(in srgb, var(--acento) 18%, transparent), transparent 70%);
+  grid-area: robot; height: 54px; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 60%, color-mix(in srgb, var(--acento) 22%, transparent), transparent 70%);
 }
-.tarjeta-ruta .robot { height: 100px; width: 100%; transition: transform .25s ease; }
-.tarjeta-ruta:hover .robot { transform: translateY(-3px) scale(1.04); }
-.tarjeta-ruta h3 { margin: 4px 12px 2px; font-family: 'Lexend', sans-serif; font-weight: 600; font-size: 13.5px; line-height: 1.3; color: var(--acento); }
-.tarjeta-ruta .pct { display: flex; align-items: center; gap: 7px; margin: 0 12px 10px; font-size: 11px; color: var(--gris); }
-.mini-barra { flex: 1; max-width: 72px; height: 4px; border-radius: 2px; background: var(--lienzo-borde); overflow: hidden; }
+.tarjeta-ruta .robot { height: 51px; width: 100%; }
+.tarjeta-ruta .nombre-ruta {
+  grid-area: nombre; font-family: 'Lexend', sans-serif; font-weight: 600;
+  font-size: 13.5px; line-height: 1.35; color: var(--acento); overflow-wrap: anywhere;
+}
+.tarjeta-ruta .pct { grid-area: avance; display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--gris); }
+.mini-barra { width: 48px; max-width: 26vw; height: 4px; border-radius: 2px; background: var(--lienzo-borde); overflow: hidden; }
 .mini-barra i { display: block; height: 100%; border-radius: inherit; background: var(--acento); }
 .tarjeta-ruta.con-avance .pct { color: var(--tinta); }
 
-/* Mientras se ve una ruta, el material se esconde (los robots quedan para cambiar de cargo). */
+@media (max-width: 520px) {
+  .arbol-rutas { --sangria: 12px; }
+  .nodos-rutas .nodos-rutas { margin-left: 10px; }
+  .nodos-rutas summary { padding-inline: 9px; }
+  .tarjeta-ruta {
+    grid-template-columns: 51px minmax(0, 1fr); grid-template-rows: 1fr auto;
+    grid-template-areas: 'robot nombre' 'robot avance'; gap: 2px 8px; padding: 5px 9px 5px 0;
+  }
+  .tarjeta-ruta .escenario { height: 46px; }
+  .tarjeta-ruta .robot { height: 44px; }
+  .tarjeta-ruta .nombre-ruta { align-self: end; }
+}
+
+/* Mientras se ve una ruta, el material se esconde y el árbol sigue disponible. */
 .vista-ruta { padding-top: 26px; padding-bottom: 70px; }
 body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 
