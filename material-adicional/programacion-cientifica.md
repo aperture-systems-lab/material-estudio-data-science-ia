@@ -12,6 +12,22 @@
 
   Guía con ejemplos de arrays, dimensiones, tipo, indexación y operaciones vectorizadas.
 
+- [Manual de Python — Alfredo Sánchez Alberca](https://aprendeconalf.es/python-manual/) `Libro` - `Español`
+
+  Manual abierto con ejemplos y ejercicios de Python, NumPy, pandas y visualización. Las rutas enlazan directamente a los capítulos seleccionados.
+
+  - [Manual de Python: NumPy](https://aprendeconalf.es/python-manual/17-numpy.html) `Sitio` - `Español`
+
+    Ejemplos de arreglos, indexación, operaciones vectorizadas y manipulación de dimensiones.
+
+  - [Manual de Python: pandas](https://aprendeconalf.es/python-manual/18-pandas.html) `Sitio` - `Español`
+
+    Ejemplos de series y tablas, selección, filtrado, agregaciones y manipulación de datos.
+
+  - [Manual de Python: Matplotlib](https://aprendeconalf.es/python-manual/19-matplotlib.html) `Sitio` - `Español`
+
+    Traza gráficos básicos y practica la presentación y personalización de ejes y figuras.
+
 - [Análisis de datos con Python — freeCodeCamp](https://www.freecodecamp.org/espanol/learn/data-analysis-with-python/) `Curso` - `Español`
 
   Introductorio e intermedio. Currículo con proyectos públicos de análisis de datos. Algunos vídeos y enunciados complementarios están en inglés.

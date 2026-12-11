@@ -22,7 +22,7 @@
 
   - [Caso Yammer: investigar una caída de actividad — Mode / ThoughtSpot](https://www.thoughtspot.com/sql-tutorial/a-drop-in-user-engagement) `Curso` - `Inglés`
 
-    Caso Yammer: investiga una caída en la actividad semanal, ordena hipótesis, contrasta cuatro tablas y formula acciones a partir de una situación de negocio con datos simulados.
+    Investiga una caída de actividad semanal con cuatro tablas de un negocio simulado. Prioriza hipótesis y contrasta la actividad por segmento antes de proponer una acción.
 
   - [Caso Yammer: validar los resultados de una prueba A/B — Mode / ThoughtSpot](https://www.thoughtspot.com/sql-tutorial/validating-ab-test-results) `Curso` - `Inglés`
 
@@ -40,6 +40,14 @@
 
   Curso con notebooks prácticos de funciones de ventana y consultas avanzadas. Requiere una cuenta para trabajar en Kaggle.
 
+- [Alembic: migraciones versionadas de bases de datos](https://alembic.sqlalchemy.org/en/latest/tutorial.html) `Sitio` - `Inglés`
+
+  Laboratorio oficial para inicializar el entorno, escribir una revisión, aplicar cambios y revisar el historial. Practica con una base de datos aislada y verifica la integridad tras migrar.
+
 - [Ejercicios de entrevistas de SQL y estadística — DataLemur, Nick Singh](https://datalemur.com/questions) `Sitio` - `Inglés`
 
   Banco de problemas de entrevistas por dificultad con práctica de SQL y estadística. Hay ejercicios públicos y ejercicios o soluciones con acceso prémium.
+
+- [Amazon RDS: crear y conectar una base PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_GettingStarted.CreatingConnecting.PostgreSQL.html) `Sitio` - `Inglés`
+
+  Laboratorio de una base administrada y conexión desde un cliente mediante permisos y conectividad controlados. Su ejecución puede generar cargos en AWS.

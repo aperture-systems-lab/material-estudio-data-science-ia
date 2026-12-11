@@ -1,4 +1,4 @@
-# Roadmaps por cargo
+# Rutas profesionales
 
 Rutas de aprendizaje armadas con lo que piden vacantes reales, **[míralas en la web](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/#rutas)**, junto al material
 

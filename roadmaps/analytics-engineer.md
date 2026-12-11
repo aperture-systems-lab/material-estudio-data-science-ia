@@ -20,11 +20,10 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
 
 - Reconciliación de resultados `clave` `#bases-de-datos`
-  verifica cardinalidad, nulos, duplicados y totales antes y después de cada unión
-  En los datos de taxis, compara filas y totales por día antes y después de unir las dimensiones. Documenta relaciones no previstas y nulos.
+  Verificar cardinalidad, nulos y duplicados para conciliar filas y totales después de las uniones.
+  - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
-  - ref: https://cs50.harvard.edu/sql/weeks/1/
 
 ## Rendimiento SQL
 
@@ -34,8 +33,7 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://docs.cloud.google.com/bigquery/docs/query-plan-explanation
 
 - Costos de consulta `clave` `#ingeniería-de-datos`
-  mide datos escaneados y latencia con volúmenes representativos antes de optimizar
-  Compara en BigQuery los bytes de un dry run y la latencia observada de dos consultas equivalentes. Registra la configuración y el tamaño de la tabla.
+  Medir datos escaneados y latencia para comparar costos de consultas equivalentes.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/03-bigquery-best-practices.md
   - ref: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
 
@@ -47,7 +45,7 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 ## Modelado
 
 - Modelo dimensional `clave` `#ingeniería-de-datos`
-  hechos, dimensiones y estrella
+  Diseñar tablas de hechos y dimensiones para construir esquemas estrella.
   - ref: https://learn.microsoft.com/es-es/training/modules/design-dimensional-models-fabric/
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
 
@@ -63,30 +61,31 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 
 - Historial de dimensiones `clave` `#ingeniería-de-datos`
   elige entre sobrescribir y conservar versiones históricas según la pregunta de negocio
-  - ref: https://learn.microsoft.com/es-es/fabric/data-warehouse/dimensional-modeling-dimension-tables
   - ref: https://docs.getdbt.com/docs/build/snapshots
+  - ref: https://learn.microsoft.com/es-es/fabric/data-warehouse/dimensional-modeling-dimension-tables
+  - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
 
 ## Almacenamiento
 
 - Almacén analítico `clave` `#ingeniería-de-datos`
-  distingue carga transaccional y analítica, y elige almacenamiento, permisos y cómputo
+  Distinguir cargas transaccionales y analíticas para elegir almacenamiento, cómputo y permisos.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/01-data-warehouse-and-bigquery.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/README.md
 
 - Snowflake `alternativa`
-  roles, stages y costos
+  Configurar roles y stages, y estimar costos de almacenamiento y cómputo.
   - ref: https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes
   - ref: https://docs.snowflake.com/en/user-guide/data-load-local-file-system
 
 - BigQuery `alternativa` `#ingeniería-de-datos`
-  la opción de Google
+  Consultar un almacén analítico y controlar su rendimiento y costo mediante particiones.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/01-data-warehouse-and-bigquery.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/02-partitioning-vs-clustering.md
 
 ## Transformación
 
 - Modelos `clave` `#ingeniería-de-datos`
-  SQL versionado y encadenado
+  Versionar y encadenar transformaciones SQL para construir modelos reproducibles.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/03-sources-staging-and-data-marts.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/README.md
   - ref: https://learn.getdbt.com/courses/dbt-fundamentals
@@ -97,21 +96,20 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://docs.getdbt.com/docs/build/snapshots
 
 - Dependencias y materializaciones `clave` `#ingeniería-de-datos`
-  declara dependencias, elige tablas o vistas y valida la ejecución selectiva de modelos dbt
+  Declarar dependencias, elegir materializaciones y comprobar la ejecución selectiva en dbt.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/03-sources-staging-and-data-marts.md
   - ref: https://docs.getdbt.com/docs/build/materializations
   - ref: https://docs.getdbt.com/reference/node-selection/syntax
 
 - Git y CI `clave` `#entrega-de-software`
-  dbt corre en cada PR
-  Para practicar sin un servicio de pago, adapta el flujo de GitHub Actions a ejecutar `dbt build` con DuckDB y provoca una prueba fallida en una rama.
+  Automatizar las pruebas de dbt para revisar cambios antes de integrarlos.
   - ref: https://docs.getdbt.com/guides/set-up-ci
   - ref: https://docs.github.com/es/actions/tutorials/build-and-test-code/python
 
 ## Calidad de datos
 
 - Tests y docs `clave` `#ingeniería-de-datos`
-  cada tabla probada y explicada
+  Probar tablas y documentar sus columnas, reglas y supuestos para facilitar su uso.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
   - ref: https://docs.getdbt.com/docs/build/documentation
 
@@ -121,42 +119,39 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
 
 - Incidentes de datos `clave` `#limpieza-de-datos`
-  prioriza fallos por impacto y deja evidencia de reconciliación y recuperación
-  Provoca una carga tardía o una clave duplicada. Conserva las filas fallidas, concilia los totales tras la corrección y documenta el impacto.
+  Priorizar incidentes, reconciliar resultados y comprobar que la corrección recupera la calidad.
+  - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
   - ref: https://docs.getdbt.com/guides/debug-errors
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
-  - ref: https://github.com/Quartz/bad-data-guide
   - ref: https://docs.getdbt.com/reference/resource-configs/store_failures
 
 ## Gobernanza
 
 - Linaje y propiedad `clave` `#ingeniería-de-datos`
-  documenta fuentes, dependencias, responsables y consumidores de cada modelo
-  Documenta `owner`, fuentes y dependencias de una exposición. Usa el DAG para comprobar qué informes quedarían afectados por un cambio del mart.
+  Documentar fuentes, dependencias y responsables para identificar a los consumidores afectados por cambios.
   - ref: https://docs.getdbt.com/docs/build/exposures
   - ref: https://docs.getdbt.com/docs/build/documentation
 
 - Privacidad y permisos `clave` `#autenticación-y-seguridad`
   limita el acceso a datos sensibles y registra qué campos se pueden exponer
+  - ref: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
   - ref: https://docs.cloud.google.com/bigquery/docs/managing-row-level-security
   - ref: https://docs.cloud.google.com/bigquery/docs/column-level-security-intro
 
 - Definiciones de métricas `clave` `#inteligencia-de-negocios`
-  acuerda fórmulas, dimensiones válidas y responsables antes de publicar indicadores
-  Especifica la unidad, el filtro, la ventana y el denominador de una métrica. Reconcilia sus valores por fecha y producto con el mart.
+  Acordar fórmulas, dimensiones y responsables para publicar indicadores consistentes con el mart.
   - ref: https://docs.getdbt.com/docs/build/build-metrics-intro
   - ref: https://learn.microsoft.com/es-es/power-bi/create-reports/sample-sales-returns
 
 ## Visualización
 
 - Power BI `clave` `#inteligencia-de-negocios`
-  modelo semántico y DAX
+  Construir modelos semánticos y medidas DAX para exponer indicadores coherentes.
   - ref: https://learn.microsoft.com/es-es/training/paths/model-data-power-bi/
   - ref: https://learn.microsoft.com/es-es/training/paths/dax-power-bi/
   - ref: https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/05-modify-dax-filter-context.html
 
 - Hablar con el negocio
-  de la pregunta a la tabla
+  Traducir preguntas de negocio en tablas y métricas con definiciones compartidas.
   - ref: https://www.thoughtspot.com/sql-tutorial/a-drop-in-user-engagement
   - ref: https://observatoriodedatos.uai.cl/wp-content/uploads/2023/12/storytelling-de-datos-guia-1.pdf
 
@@ -169,13 +164,13 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 ## Proyecto
 
 - Mart de ventas comprobable `clave` `#ingeniería-de-datos`
-  Inicial. Construye un esquema estrella con SQL y publica sus consultas, diccionario y conciliación de indicadores.
+  Construir un esquema estrella con SQL y publicar consultas, diccionario de datos y conciliación de indicadores.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
   - ref: https://github.com/dbt-labs/jaffle-shop
   - ref: https://archive.ics.uci.edu/dataset/502/online+retail+ii
 
 - Proyecto dbt público `clave`
-  Integrador. Publica un repositorio dbt con cargas incrementales, pruebas, linaje, CI y un dashboard que consuma métricas acordadas.
+  Publicar un proyecto dbt con incrementales, pruebas, linaje, CI y panel de métricas.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/README.md
   - ref: https://github.com/dbt-labs/jaffle-shop
   - ref: https://docs.getdbt.com/guides/set-up-ci
@@ -183,5 +178,5 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 ## A postularse
 
 - Entrevistas `opcional`
-  SQL en vivo
+  Resolver consultas SQL en vivo y explicar su granularidad, rendimiento y controles de calidad.
   - ref: https://datalemur.com/questions

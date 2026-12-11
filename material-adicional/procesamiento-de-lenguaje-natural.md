@@ -88,6 +88,18 @@
 
     Recorre tokenización, entrenamiento y evaluación de resúmenes con ROUGE.
 
+  - [Hugging Face: tokenización Byte-Pair Encoding en español](https://huggingface.co/learn/llm-course/es/chapter6/5) `Curso` - `Español`
+
+    Construye el vocabulario mediante fusiones frecuentes y muestra cómo el tokenizador segmenta el texto antes de que lo procese el modelo.
+
+- [Similitud semántica con Sentence Transformers](https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html) `Sitio` - `Inglés`
+
+  Ejemplo en Python que codifica oraciones, calcula similitud entre pares y compara funciones de distancia. Permite observar cómo cambia la cercanía de los vectores según el significado.
+
+- [Clasificación multietiqueta de textos — Keras](https://keras.io/examples/nlp/multi_label_classification/) `Sitio` - `Inglés`
+
+  Notebook guiado que asigna varias áreas temáticas a cada resumen de arXiv mediante etiquetas binarias por categoría. Como extensión, ajusta un umbral por etiqueta con la partición de validación y evalúalo en la de prueba.
+
 - [The Illustrated Word2vec — Jay Alammar](https://jalammar.github.io/illustrated-word2vec/) `Sitio` - `Inglés`
 
   Explicación visual de embeddings y predicción de contexto. Complementa la teoría y la implementación de word2vec.

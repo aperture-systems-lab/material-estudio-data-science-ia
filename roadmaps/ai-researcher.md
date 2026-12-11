@@ -1,130 +1,193 @@
 # AI Researcher
 <!-- color: #c79bff -->
 <!-- robot: lupa birrete | papers -->
+<!-- recursos: seleccionados -->
 
-Entrena y estudia modelos, casi todo con cursos de Stanford gratis en YouTube
+Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
 
 > basado en vacantes de Research Scientist en LLMs y post-entrenamiento
 
 ## Matemáticas
 
 - Álgebra lineal y cálculo `clave` `#matemáticas-y-estadística`
-  matrices, gradientes y descenso
+  Aplicar matrices, derivadas parciales y gradientes para formular y ajustar modelos.
+  - ref: https://mml-book.github.io/
+  - ref: https://www.deeplearningbook.org/contents/linear_algebra.html
+  - ref: https://www.deeplearningbook.org/contents/numerical.html
 - Probabilidad `clave`
-  verosimilitud, entropía y KL
-  - [StatQuest — Josh Starmer](https://www.youtube.com/@statquest) `Video` - `Inglés`
+  Usar verosimilitud, entropía y divergencia KL para comparar modelos probabilísticos.
+  - ref: https://d2l.ai/chapter_preliminaries/probability.html
+  - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/36624c2682b346b07cab3da416b752a7_MIT18_650F16_Maximum_LE.pdf
 - Inferencia y simulación `clave` `#matemáticas-y-estadística`
   cuantifica variabilidad, usa simulaciones para contrastar hipótesis y revisa supuestos de inferencia
+  - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/335fd85c0a2ecffc49c781502b3d9b95_MIT18_650F16_Parametric_Inf.pdf
+  - ref: https://inferentialthinking.com/chapters/11/testing-hypotheses/index.html
 
 ## Aprendizaje automático
 
 - CS229 Machine Learning `clave` `#aprendizaje-automático`
-  el clásico de Andrew Ng
-  - [Stanford CS229: Machine Learning (Autumn 2018, Andrew Ng)](https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) `Video` - `Inglés`
-  - [CS229 Cheatsheets — Shervine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
+  Derivar modelos supervisados y no supervisados a partir de objetivos de aprendizaje.
+  - ref: https://cs229.stanford.edu/main_notes.pdf
+  - ref: https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
+  - ref: https://stanford.edu/~shervine/teaching/cs-229/
 - Generalización y regularización `clave` `#aprendizaje-automático`
   relaciona complejidad, tamaño de muestra y regularización con el desempeño fuera de muestra
+  - ref: https://cs229.stanford.edu/main_notes.pdf
+  - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
+  - ref: https://arxiv.org/abs/1611.03530
 - Referencias y selección de modelos `clave` `#evaluación-y-despliegue-de-modelos`
   define baselines comparables y separa selección, validación y prueba
+  - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
+  - ref: https://github.com/google-research/tuning_playbook
 
 ## Optimización
 
 - Gradientes y diferenciación automática `clave` `#redes-neuronales`
   verifica derivadas, escalas de gradiente y propagación en modelos pequeños
+  - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
+  - ref: https://github.com/karpathy/micrograd
+  - ref: https://doi.org/10.1038/323533a0
 - Optimizadores y estabilidad `clave` `#redes-neuronales`
   compara SGD y Adam, tasas de aprendizaje y estabilidad a través de semillas
+  - ref: https://d2l.ai/chapter_optimization/sgd.html
+  - ref: https://www.deeplearningbook.org/contents/optimization.html
+  - ref: https://arxiv.org/abs/1711.05101
 - Diagnóstico de entrenamiento `clave` `#redes-neuronales`
   interpreta curvas, gradientes, saturación y fallos numéricos antes de cambiar la arquitectura
+  - ref: https://www.deeplearningbook.org/contents/numerical.html
+  - ref: https://github.com/google-research/tuning_playbook
+  - ref: https://deep-learning-alchemy.github.io/
 
 ## Arquitecturas
 
 - PyTorch `clave` `#redes-neuronales`
-  tu propio bucle de entrenamiento
-  - [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
+  Implementar bucles de entrenamiento y validación con PyTorch para controlar experimentos.
+  - ref: https://www.learnpytorch.io/01_pytorch_workflow/
   - ref: https://github.com/eslopezag/estud-ia-labs
 - Zero to Hero `clave` `#modelos-de-lenguaje`
-  de backprop a GPT con Karpathy
+  Implementar retropropagación y modelos de lenguaje desde sus operaciones básicas.
+  - ref: https://github.com/karpathy/nn-zero-to-hero
+  - ref: https://github.com/karpathy/micrograd
 - Familias de arquitecturas `clave` `#redes-neuronales`
   compara redes convolucionales, recurrentes y atención según sus sesgos inductivos
+  - ref: https://d2l.ai/chapter_convolutional-modern/resnet.html
+  - ref: https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
+  - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
 - Más cursos de Stanford `opcional`
-  elige según tu área
-  - [Stanford CS230: Deep Learning (Autumn 2025)](https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X) `Video` - `Inglés`
-  - [Stanford CS231N: Deep Learning for Computer Vision (2025)](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) `Video` - `Inglés`
-  - [Stanford CME295: Transformers and Large Language Models (Autumn 2025)](https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy) `Video` - `Inglés`
-  - [Stanford CS25: Transformers United](https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM) `Video` - `Inglés`
-  - [Stanford CS224R: Deep Reinforcement Learning](https://www.youtube.com/playlist?list=PLoROMvodv4rPwxE0ONYRa_itZFdaKCylL) `Video` - `Inglés`
-  - [Stanford CS329H: Machine Learning from Human Preferences (2024)](https://www.youtube.com/playlist?list=PLoROMvodv4rNm525zyAObP4al43WAifZz) `Video` - `Inglés`
-  - [Stanford CME296: Diffusion & Large Vision Models](https://www.youtube.com/playlist?list=PLoROMvodv4rNdy8rt2rZ4T2xM0OjADnfu) `Video` - `Inglés`
-  - [Stanford CS224W: Machine Learning with Graphs](https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn) `Video` - `Inglés`
+  Analizar arquitecturas especializadas y sus supuestos para formular preguntas de investigación.
+  - ref: https://cme295.stanford.edu/
+  - ref: https://cs231n.stanford.edu/
+  - ref: https://cs224r.stanford.edu/
 
 ## Modelos de lenguaje
 
 - CS224N NLP `clave` `#procesamiento-de-lenguaje-natural`
-  el curso de NLP de referencia
-  - [Stanford CS224N: NLP with Deep Learning (2023)](https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4) `Video` - `Inglés`
+  Modelar lenguaje con representaciones distribuidas y atención para predicción y análisis lingüístico.
+  - ref: https://web.stanford.edu/class/cs224n/
+  - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
+  - ref: https://nlp.seas.harvard.edu/annotated-transformer/
+  - ref: https://arxiv.org/abs/1706.03762
 - CS336 LLM desde cero `clave` `#modelos-de-lenguaje`
-  tokenizador, modelo y escala
-  - [Stanford CS336: Language Modeling from Scratch (Spring 2026)](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) `Video` - `Inglés`
-  - [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) `Repo` - `Inglés`
+  Implementar tokenización, arquitectura y entrenamiento de un modelo autorregresivo desde cero.
+  - ref: https://github.com/stanford-cs336/assignment1-basics
+  - ref: https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV
+  - ref: https://github.com/karpathy/nanoGPT
 - Datos y escalamiento `clave` `#modelos-de-lenguaje`
   controla filtrado y deduplicación y compara el efecto de tokens, parámetros y cómputo
+  - ref: https://github.com/stanford-cs336/assignment3-scaling
+  - ref: https://github.com/stanford-cs336/assignment4-data
+  - ref: https://arxiv.org/abs/2203.15556
+  - ref: https://arxiv.org/abs/2001.08361
 
 ## Sistemas de entrenamiento
 
 - Entrenamiento distribuido `opcional`
-  muchas GPUs a la vez
-  - [The Ultra-Scale Playbook — Hugging Face](https://huggingface.co/spaces/nanotron/ultrascale-playbook) `Libro` - `Inglés`
+  Distribuir entrenamiento entre dispositivos y medir costos de comunicación y memoria.
+  - ref: https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html
+  - ref: https://github.com/stanford-cs336/assignment2-systems
+  - ref: https://huggingface.co/spaces/nanotron/ultrascale-playbook
 - Perfilado y memoria `clave` `#evaluación-y-despliegue-de-modelos`
   mide cuellos de cómputo y memoria y registra el rendimiento de cada configuración
+  - ref: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
+  - ref: https://github.com/stanford-cs336/assignment2-systems
+  - ref: https://arxiv.org/abs/2205.14135
 - Presupuesto experimental `clave` `#investigación`
   planifica semillas, corridas y comparaciones dentro de límites de tiempo y cómputo
+  - ref: https://github.com/google-research/tuning_playbook
+  - ref: https://github.com/stanford-cs336/assignment3-scaling
 
 ## Post-entrenamiento
 
 - Fine-tuning `clave` `#modelos-de-lenguaje`
-  enseñar a seguir instrucciones
-  - [Hugging Face — LLM Course](https://huggingface.co/learn/llm-course) `Curso` - `Inglés`
+  Ajustar modelos con supervisión o adaptadores y medir cambios frente a la línea base.
+  - ref: https://huggingface.co/learn/llm-course/chapter3/3
+  - ref: https://huggingface.co/docs/peft/en/quicktour
+  - ref: https://github.com/huggingface/smol-course
 - RL y RLHF `clave`
-  aprender de recompensas y preferencias
-  - [Stanford CS234: Reinforcement Learning (Spring 2024, Emma Brunskill)](https://www.youtube.com/playlist?list=PLoROMvodv4rN4wG6Nk6sNpTEbuOSosZdX) `Video` - `Inglés`
-  - [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
+  Optimizar políticas mediante recompensas y analizar su alineación con preferencias humanas.
+  - ref: https://web.stanford.edu/class/cs234/
+  - ref: https://cs224r.stanford.edu/
+  - ref: https://github.com/stanford-cs336/assignment5-alignment
+  - ref: https://arxiv.org/abs/2203.02155
 - Diseño de preferencias `opcional` `#modelos-de-lenguaje`
   define criterios de evaluación y comprueba la calidad y concordancia de las anotaciones
+  - ref: https://github.com/stanford-cs336/assignment5-alignment
+  - ref: https://arxiv.org/abs/2305.18290
 
 ## Investigación
 
 - Leer papers `clave` `#investigación`
-  en tres pasadas
+  Identificar hipótesis, evidencia y limitaciones para decidir qué resultados conviene reproducir.
+  - ref: https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf
 - Evaluar bien `clave` `#aplicaciones-de-ia`
-  semillas, ablations y benchmarks
-  - [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) `Repo` - `Inglés`
+  Medir desempeño y variabilidad con benchmarks comparables y controles experimentales.
+  - ref: https://github.com/EleutherAI/lm-evaluation-harness
+  - ref: https://github.com/google-research/tuning_playbook
 - Hipótesis y ablaciones `clave` `#investigación`
   formula una hipótesis falsable y aísla el aporte de datos, componentes y parámetros
+  - ref: https://github.com/google-research/tuning_playbook
+  - ref: https://arxiv.org/abs/2003.12206
 - Validez y límites `clave` `#investigación`
   separa errores de medición de diferencias reales y documenta supuestos y riesgos de sesgo
+  - ref: https://arxiv.org/abs/2003.12206
+  - ref: https://neurips.cc/public/guides/PaperChecklist
 
 ## Reproducibilidad
 
 - Artefactos y trazabilidad `clave` `#investigación`
   publica código, configuraciones, dependencias, datos y licencias o instrucciones para obtenerlos
+  - ref: https://neurips.cc/public/guides/PaperChecklist
+  - ref: https://arxiv.org/abs/2003.12206
 - Comparaciones y variabilidad `clave` `#evaluación-y-despliegue-de-modelos`
   repite con varias semillas y reporta dispersión, costo y casos donde falla la hipótesis
+  - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
+  - ref: https://github.com/google-research/tuning_playbook
+  - ref: https://arxiv.org/abs/2003.12206
 - Comunicación científica `clave` `#investigación`
   redacta métodos, resultados negativos y limitaciones en un informe con tablas replicables
+  - ref: https://neurips.cc/public/guides/PaperChecklist
+  - ref: https://arxiv.org/abs/2003.12206
 
 ## Proyecto
 
 - Reproducción de una línea base `clave` `#investigación`
-  Inicial. Replica una referencia pequeña, publica el protocolo, las semillas y una tabla comparada con el resultado original.
+  Replicar una línea base y publicar protocolo, semillas y comparación con el resultado original.
+  - ref: https://github.com/google-research/tuning_playbook
+  - ref: https://arxiv.org/abs/2003.12206
+  - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
 - Reproducir un paper `clave` `#investigación`
-  Integrador. Reproduce un resultado central y realiza una ablación con varias semillas, código ejecutable y discusión de discrepancias.
-  - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) `Sitio` - `Inglés`
+  Reproducir un resultado con ablaciones, varias semillas, código ejecutable y análisis de discrepancias.
+  - ref: https://nlp.seas.harvard.edu/annotated-transformer/
+  - ref: https://arxiv.org/abs/1706.03762
+  - ref: https://arxiv.org/abs/2003.12206
 - Post-entrenar un modelo pequeño `opcional`
-  Avanzado. Compara dos estrategias de ajuste con presupuesto fijo y publica evaluación, configuraciones y análisis de fallos.
-  - [smol-course (post-entrenar modelos pequeños)](https://github.com/huggingface/smol-course) `Curso` - `Inglés`
+  Comparar dos ajustes con presupuesto fijo y publicar configuraciones, evaluación y análisis de fallos.
+  - ref: https://github.com/huggingface/smol-course
+  - ref: https://github.com/stanford-cs336/assignment5-alignment
+  - ref: https://arxiv.org/abs/2305.18290
 
 ## A postularse
 
 - Entrevistas `opcional`
-  teoría de ML y papers
-  - [Machine Learning Interviews — Chip Huyen](https://huyenchip.com/ml-interviews-book/) `Libro` - `Inglés`
+  Defender decisiones de modelado e interpretar evidencia científica en entrevistas técnicas.
+  - ref: https://huyenchip.com/ml-interviews-book/

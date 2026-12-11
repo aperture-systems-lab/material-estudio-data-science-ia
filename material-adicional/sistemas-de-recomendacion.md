@@ -48,6 +48,10 @@
 
     Referencia abierta de métricas de ranking y predicción, con funciones Python para medir precisión, cobertura y diversidad.
 
+  - [Recommenders: vecinos de ítems con SAR](https://github.com/recommenders-team/recommenders/blob/main/examples/02_model_collaborative_filtering/sar_deep_dive.ipynb) `Sitio` - `Inglés`
+
+    Notebook que construye similitudes entre ítems a partir de coocurrencias y compara Jaccard y lift. Descompone las puntuaciones con un ejemplo ejecutable de recomendación por vecinos.
+
 - [KerasRS — ejemplos de recomendación — Proyecto Keras](https://keras.io/keras_rs/) `Sitio` - `Inglés`
 
   Colección de prácticas con Keras 3 para recuperación y ordenación. Permite comparar un modelo de dos torres y un objetivo conjunto de recuperación y ranking.

@@ -1,6 +1,6 @@
 // Material de estudio · Aperture
 // El material sale del README.md (y de los archivos de material-adicional que enlaza).
-// Las rutas por cargo las pinta roadmaps.js en esta misma página.
+// Las rutas profesionales las pinta roadmaps.js en esta misma página.
 // Los atributos de cada URL se comparten con el panel de las rutas.
 
 const { REPO, TIPOS, escapar, enLinea, plano, dominio, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenDe } = Comun;
@@ -70,8 +70,8 @@ function leerItems(lineas) {
     it.recomienda = r ? r[1].trim() : '';
     if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
     it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad,
-      it.procedencia, Comun.ATRIBUTOS.uso[it.uso], Comun.serieRecurso(it), ...(it.partes || []).map((p) => p.busqueda)].join(' '));
+    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.autor, it.recomienda, it.nivel, it.acceso, it.prioridad,
+      it.procedencia, Comun.ATRIBUTOS.uso[it.uso], Comun.serieRecurso(it)].join(' '));
   }
   return { items, notas, mas };
 }
@@ -172,6 +172,8 @@ function tarjeta(it) {
         (p.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(p.recomienda)}</b></p>` : '') + '</li>').join('') +
       '</ul></details>' : '') +
     '</div>');
+  it.detallePartes = art.querySelector('.partes-recurso');
+  it.detallePartes?.querySelectorAll('li').forEach((fila, i) => { it.partes[i].el = fila; });
   return (it.el = art);
 }
 
@@ -208,7 +210,7 @@ function pintarSeccion(s, i) {
 
 function pintarIndice() {
   const nav = document.getElementById('indice');
-  nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas por cargo</a>';
+  nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas profesionales</a>';
   for (const s of SECCIONES) {
     const a = nav.appendChild(document.createElement('a'));
     a.href = `#${s.id}`;
@@ -221,13 +223,38 @@ function pintarIndice() {
 function filtrar() {
   const palabras = plano(consulta).split(/\s+/).filter(Boolean);
   const activo = palabras.length > 0 || filtrosMaterial.activo();
-  const coincide = (it) => filtrosMaterial.coincide(it) && palabras.every((p) => it.busqueda.includes(p));
+  const coincide = (recurso, contexto = '') => filtrosMaterial.coincide(recurso) &&
+    palabras.every((palabra) => recurso.busqueda.includes(palabra) || contexto.includes(palabra));
+
+  function mostrarFicha(it, mostrar) {
+    const principal = coincide(it);
+    let algunaParte = false;
+    for (const parte of it.partes) {
+      const visible = coincide(parte, it.busqueda);
+      parte.el.hidden = !visible;
+      algunaParte ||= visible;
+    }
+    if (it.detallePartes) {
+      const soloPartes = algunaParte && !principal;
+      it.detallePartes.hidden = !algunaParte;
+      if (soloPartes && it.detallePartes.dataset.abiertoAntes === undefined) {
+        it.detallePartes.dataset.abiertoAntes = String(it.detallePartes.open);
+        it.detallePartes.open = true;
+      } else if (!soloPartes && it.detallePartes.dataset.abiertoAntes !== undefined) {
+        it.detallePartes.open = it.detallePartes.dataset.abiertoAntes === 'true';
+        delete it.detallePartes.dataset.abiertoAntes;
+      }
+    }
+    const encontrada = principal || algunaParte;
+    it.el.hidden = !(mostrar && encontrada);
+    return Number(encontrada);
+  }
+
   let total = 0;
   for (const s of SECCIONES) {
-    for (const it of s.items) it.el.hidden = !coincide(it);
-    for (const it of s.extra) it.el.hidden = !((activo || s.abierta) && coincide(it));
-    const extraVis = s.extra.filter(coincide).length;
-    const n = s.items.filter(coincide).length + extraVis;
+    const principales = s.items.reduce((n, it) => n + mostrarFicha(it, true), 0);
+    const extraVis = s.extra.reduce((n, it) => n + mostrarFicha(it, activo || s.abierta), 0);
+    const n = principales + extraVis;
     total += n;
     s.el.hidden = n === 0;
     s.cuentaEl.textContent = `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
@@ -300,7 +327,8 @@ async function iniciar() {
     const busca = document.getElementById('busca');
     busca.value = new URLSearchParams(location.search).get('q') || '';
     consulta = busca.value.trim();
-    filtrosMaterial = Comun.controlesRecursos(document.getElementById('filtrosMaterial'), todos, filtrar, () => {
+    const recursosFiltrables = todos.flatMap((it) => [it, ...it.partes]);
+    filtrosMaterial = Comun.controlesRecursos(document.getElementById('filtrosMaterial'), recursosFiltrables, filtrar, () => {
       busca.value = '';
       consulta = '';
     });

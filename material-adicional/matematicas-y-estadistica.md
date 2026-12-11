@@ -50,7 +50,7 @@
 
   - [Proyecciones, matrices y mínimos cuadrados](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/) `Curso` - `Inglés`
 
-    Explica la proyección sobre subespacios, la ecuación normal y el ajuste por mínimos cuadrados.
+    Explica proyecciones ortogonales, matrices de proyección y mínimos cuadrados. Relaciona la proyección con los residuos de un ajuste lineal.
 
 - [Practical Guide to Controlled Experiments on the Web — Ron Kohavi, Randal M. Henne y Dan Sommerfield](https://www.exp-platform.com/Documents/GuideControlledExperiments.pdf) `Paper` - `Inglés`
 
@@ -79,6 +79,22 @@
   - [Data 8: pruebas A/B por permutación — Ani Adhikari, John DeNero y David Wagner, UC Berkeley](https://inferentialthinking.com/chapters/12/1/ab-testing/index.html) `Libro` - `Inglés`
 
     Capítulo de Data 8 con un experimento de tratamientos para dolor de espalda. Compara grupos y simula la distribución nula mediante permutaciones.
+
+- [18.650 Statistics for Applications — MIT OpenCourseWare](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/) `Curso` - `Inglés`
+
+  Curso abierto de inferencia estadística con clases y ejercicios. Parte de modelos paramétricos y estimadores y desarrolla máxima verosimilitud, contrastes y regresión.
+
+  - [MIT 18.650: estimación puntual e inferencia paramétrica](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/335fd85c0a2ecffc49c781502b3d9b95_MIT18_650F16_Parametric_Inf.pdf) `Curso` - `Inglés`
+
+    Presenta modelos y estimadores, sesgo, varianza, error cuadrático medio y consistencia. Compara estimadores según sus propiedades antes de pasar a máxima verosimilitud.
+
+  - [MIT 18.650: estimación por máxima verosimilitud](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/36624c2682b346b07cab3da416b752a7_MIT18_650F16_Maximum_LE.pdf) `Curso` - `Inglés`
+
+    Deriva el estimador a partir de la verosimilitud y estudia su consistencia, normalidad asintótica e información de Fisher.
+
+  - [MIT 18.650: ejercicios de verosimilitud y consistencia](https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/88380b735d281d54980f95fa7e88014d_MIT18_650F16_PSet3.pdf) `Curso` - `Inglés`
+
+    Plantea ejercicios para derivar estimadores de máxima verosimilitud y estudiar su consistencia en modelos concretos.
 
 - [Charla: Usando la Estadística para Predicción Económica](https://github.com/vmunozu3/Charla_Usando-la-Estadistica-para-prediccion-Economica) `Repo` - `Español`
 

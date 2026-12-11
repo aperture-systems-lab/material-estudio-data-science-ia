@@ -10,13 +10,12 @@ Entrena y despliega modelos que entienden texto
 ## Programación
 
 - Python `clave` `#programación`
-  código limpio y con tests
+  Escribir y probar código Python reutilizable para procesar texto.
   - ref: https://programming-25.mooc.fi/part-7/
-  - ref: https://docs.python.org/es/3/tutorial/
-  - ref: https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/
+  - ref: https://programming-25.mooc.fi/
 
 - PyTorch `clave` `#redes-neuronales`
-  entrenar tus propias redes
+  Entrenar redes para texto con tensores, minilotes y retropropagación en PyTorch.
   - ref: https://www.learnpytorch.io/01_pytorch_workflow/
   - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
   - ref: https://github.com/eslopezag/estud-ia-labs
@@ -44,18 +43,18 @@ Entrena y despliega modelos que entienden texto
   - ref: https://spacy.io/usage/linguistic-features
 
 - ML clásico `clave` `#aprendizaje-automático`
-  TF-IDF, la línea base que hay que superar
-  Construye una referencia de bolsa de palabras y TF-IDF con un modelo lineal y evalúala con macro-F1.
+  Construir clasificadores de texto con bolsa de palabras y TF-IDF para establecer una referencia comparable.
   - ref: https://web.stanford.edu/~jurafsky/slp3/4.pdf
   - ref: https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
 
 ## Corpus y representación
 
 - Embeddings `clave`
-  buscar textos parecidos
+  Representar palabras y textos como vectores para comparar su similitud semántica.
   - ref: https://web.stanford.edu/~jurafsky/slp3/5.pdf
   - ref: https://d2l.ai/chapter_natural-language-processing-pretraining/word2vec.html
   - ref: https://web.stanford.edu/class/cs224n/assignments/a2.pdf
+  - ref: https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html
 
 - Rasgos léxicos `clave` `#procesamiento-de-lenguaje-natural`
   compara n-gramas y TF-IDF con representaciones densas en una referencia lineal
@@ -63,8 +62,7 @@ Entrena y despliega modelos que entienden texto
   - ref: https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
 
 - Diseño y partición del corpus `clave` `#evaluación-y-despliegue-de-modelos`
-  documenta anotación y licencia, y separa grupos, fechas o dominios para evitar fugas
-  Deduplica ejemplos relacionados y documenta la separación antes de entrenar tokenizadores, vectorizadores o modelos.
+  Documentar anotaciones y licencias, y separar grupos, fechas o dominios para evitar fugas.
   - ref: https://huggingface.co/learn/llm-course/chapter5/3
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html
   - ref: https://aclanthology.org/W02-2024/
@@ -72,15 +70,13 @@ Entrena y despliega modelos que entienden texto
 ## Modelos de lenguaje
 
 - Atención y transformers `clave` `#procesamiento-de-lenguaje-natural`
-  por qué funcionan tan bien
-  Estudia primero la actualización recurrente y las puertas de una LSTM. Después compara esa recurrencia con la atención y las posiciones de un Transformer.
-  - ref: https://web.stanford.edu/~jurafsky/slp3/14.pdf
-  - ref: https://www.tensorflow.org/text/tutorials/text_classification_rnn?hl=es-419
+  Comparar RNN y LSTM con mecanismos de atención para modelar dependencias en texto.
   - ref: https://web.stanford.edu/~jurafsky/slp3/7.pdf
   - ref: https://nlp.seas.harvard.edu/annotated-transformer/
+  - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
 
 - Hugging Face `clave` `#procesamiento-de-lenguaje-natural`
-  modelos listos para ajustar
+  Usar tokenizadores y modelos preentrenados de Hugging Face para entrenar y evaluar tareas de NLP.
   - ref: https://huggingface.co/learn/llm-course/chapter1/6
   - ref: https://huggingface.co/learn/llm-course/chapter3/3
   - ref: https://huggingface.co/learn/llm-course/es/chapter1/1
@@ -92,7 +88,7 @@ Entrena y despliega modelos que entienden texto
   - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
 
 - LLMs y RAG `opcional` `#aplicaciones-de-ia`
-  cada vez más pedido
+  Combinar modelos de lenguaje con recuperación de documentos para responder con contexto pertinente.
   - ref: https://github.com/eslopezag/demo-rag-agentico
 
 ## Ajuste de modelos
@@ -100,15 +96,13 @@ Entrena y despliega modelos que entienden texto
 - Ajuste supervisado `clave` `#modelos-de-lenguaje`
   ajusta un modelo preentrenado y controla pérdida, validación y parada temprana
   - ref: https://huggingface.co/learn/llm-course/chapter3/3
-  - ref: https://huggingface.co/docs/transformers/es/trainer
 
 - Adaptadores y LoRA `opcional` `#modelos-de-lenguaje`
   compara ajuste ligero y completo con el mismo protocolo de evaluación
   - ref: https://huggingface.co/docs/peft/en/quicktour
 
 - Desbalance y secuencias largas `clave` `#procesamiento-de-lenguaje-natural`
-  ajusta muestreo, truncamiento y lotes sin perder las señales de la tarea
-  Prueba ponderación y muestreo por clase. Mide por longitud el efecto de truncar y agrupar secuencias.
+  Ajustar muestreo, truncamiento y lotes para conservar señales en textos largos o clases minoritarias.
   - ref: https://www.tensorflow.org/tutorials/structured_data/imbalanced_data?hl=es-419
   - ref: https://huggingface.co/learn/llm-course/chapter2/5
   - ref: https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_curve.html
@@ -116,34 +110,34 @@ Entrena y despliega modelos que entienden texto
 ## Clasificación y entidades
 
 - Clasificación y NER `clave` `#procesamiento-de-lenguaje-natural`
-  sentimiento, intención y entidades
+  Clasificar textos por intención o sentimiento e identificar entidades en secuencias.
   - ref: https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
   - ref: https://web.stanford.edu/~jurafsky/slp3/18.pdf
   - ref: https://huggingface.co/learn/llm-course/chapter7/2
 
 - Etiquetado BIO y alineación `clave` `#procesamiento-de-lenguaje-natural`
-  alinea etiquetas de entidad con subpalabras y reconstruye spans en el texto original
-  Evalúa coincidencia exacta por entidad tras reconstruir los spans y revisa los errores de límites y tipos.
+  Alinear etiquetas BIO con subpalabras y reconstruir entidades para evaluar sus límites.
   - ref: https://huggingface.co/learn/llm-course/chapter7/2
   - ref: https://aclanthology.org/W02-2024/
 
 - Decisión y umbrales `clave` `#evaluación-y-despliegue-de-modelos`
   ajusta decisiones para clasificación multietiqueta y revisa clases con pocos casos
+  - ref: https://keras.io/examples/nlp/multi_label_classification/
+  - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
   - ref: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html
 
 ## Evaluación
 
 - Métricas `clave` `#evaluación-y-despliegue-de-modelos`
-  F1, ROUGE y BLEU
-  Escoge F1 por clase o por entidad según la unidad de evaluación. Emplea BLEU para traducción y ROUGE para resumen y explica sus límites.
+  Elegir F1, BLEU o ROUGE según se evalúen etiquetas, traducciones o resúmenes.
   - ref: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html
   - ref: https://huggingface.co/learn/llm-course/chapter7/2
   - ref: https://huggingface.co/learn/llm-course/chapter7/4
   - ref: https://huggingface.co/learn/llm-course/chapter7/5
 
 - Análisis de errores `clave`
-  mirar dónde falla
+  Identificar patrones de fallo en textos y entidades mediante pruebas y revisión por segmentos.
   - ref: https://aclanthology.org/2020.acl-main.442/
   - ref: https://huggingface.co/learn/llm-course/chapter7/2
 
@@ -156,17 +150,17 @@ Entrena y despliega modelos que entienden texto
 ## Despliegue
 
 - Cuantización `clave` `#evaluación-y-despliegue-de-modelos`
-  más rápido y más liviano
+  Reducir memoria y latencia de los modelos de texto y medir el efecto en su calidad.
   - ref: https://huggingface.co/docs/optimum-onnx/onnxruntime/usage_guides/quantization
   - ref: https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html
 
 - FastAPI y Docker `clave` `#entrega-de-software`
-  el modelo como servicio
+  Servir modelos de texto por API y empaquetar su inferencia de forma reproducible.
   - ref: https://www.youtube.com/watch?v=_y9qQZXE24A
   - ref: https://fastapi.tiangolo.com/deployment/docker/
 
 - Drift `clave` `#operaciones-de-aprendizaje-automático`
-  avisar cuando cambia el texto
+  Detectar cambios en las entradas de texto que puedan degradar las predicciones.
   - ref: https://docs.evidentlyai.com/metrics/explainer_drift
   - ref: https://fullstackdeeplearning.com/course/2022/lecture-6-continual-learning/
   - ref: https://www.evidentlyai.com/ml-observability-course
@@ -174,13 +168,13 @@ Entrena y despliega modelos que entienden texto
 ## Proyecto
 
 - Clasificador de texto con referencias comparables `clave` `#procesamiento-de-lenguaje-natural`
-  Inicial. Compara TF-IDF y un encoder en un corpus público, con macro-F1 y análisis de los errores más frecuentes.
+  Comparar TF-IDF y un encoder en un corpus público con macro-F1 y análisis de errores.
   - ref: https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
   - ref: https://huggingface.co/learn/llm-course/chapter3/3
   - ref: https://aclanthology.org/2020.acl-main.442/
 
 - NER en español `clave`
-  Integrador. Ajusta un encoder en un corpus en español, publica F1 por entidad y demuestra inferencia por lotes con una API.
+  Ajustar un encoder, medir F1 por entidad y desplegar una API por lotes.
   - ref: https://huggingface.co/datasets/BramVanroy/conll2002
   - ref: https://plantl.digital.gob.es/tecnologias-lenguaje/catalogo-TL/campanas-de-evaluacion/conll-2002
   - ref: https://aclanthology.org/W02-2024/
@@ -189,6 +183,6 @@ Entrena y despliega modelos que entienden texto
 ## A postularse
 
 - Entrevistas `opcional`
-  diseño de sistemas de ML
+  Explicar modelos de NLP y diseñar sistemas de texto con requisitos de calidad y latencia.
   - [Machine Learning Interviews — Chip Huyen](https://huyenchip.com/ml-interviews-book/) `Libro` - `Inglés`
   - [Machine Learning Interview Prep — Aced](https://www.youtube.com/playlist?list=PLrtCHHeadkHqYX7O5cjHeWHzH2jzQqWg5) `Video` - `Inglés`

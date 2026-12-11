@@ -10,12 +10,12 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Programación
 
 - Python `clave` `#programación`
-  scripts y notebooks ordenados
+  Escribir código modular en Python para procesar datos y entrenar modelos.
   - ref: https://programming-25.mooc.fi/
   - ref: https://docs.python.org/es/3/tutorial/
 
 - SQL `clave` `#bases-de-datos`
-  ventanas y CTEs
+  Consultar y resumir datos mediante CTE y funciones de ventana.
   - ref: https://cs50.harvard.edu/sql/weeks/1/
   - ref: https://www.postgresql.org/docs/current/queries-with.html
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
@@ -28,19 +28,18 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Matemáticas
 
 - Álgebra lineal `clave` `#matemáticas-y-estadística`
-  interpreta vectores, matrices, proyecciones y mínimos cuadrados en un problema de datos
-  En MIT 18.06, estudia proyecciones sobre subespacios y mínimos cuadrados. Reproduce el ajuste con una matriz de diseño pequeña.
+  Usar vectores, matrices y proyecciones para representar datos y ajustar modelos.
   - ref: https://mml-book.github.io/
   - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+  - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/
 
 - Cálculo y optimización `clave` `#matemáticas-y-estadística`
-  relaciona derivadas y gradientes con el ajuste de parámetros y la regularización
-  Usa los capítulos 5 y 7 de Mathematics for Machine Learning para relacionar gradientes y optimización con regularización.
+  Relacionar derivadas y gradientes con el ajuste de parámetros y la regularización.
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://mml-book.github.io/
 
 - Escalas y transformaciones `clave` `#programación-científica`
-  compara normalización, transformaciones logarítmicas y métodos robustos sin usar datos de prueba
+  Aplicar escalado, logaritmos y métodos robustos sin usar datos de prueba.
   - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
   - ref: https://scikit-learn.org/stable/common_pitfalls.html
 
@@ -64,13 +63,14 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Estadística
 
 - Inferencia `clave` `#matemáticas-y-estadística`
-  estima intervalos y tamaños de efecto, comprueba supuestos y comunica la incertidumbre
+  Estimar parámetros y evaluar estimadores e intervalos de confianza.
+  - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/335fd85c0a2ecffc49c781502b3d9b95_MIT18_650F16_Parametric_Inf.pdf
+  - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/88380b735d281d54980f95fa7e88014d_MIT18_650F16_PSet3.pdf
   - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
   - ref: https://phuijse.github.io/PythonBook/contents/statistics/hypothesis.html
-  - ref: https://www.openintro.org/book/ims/
 
 - A/B testing `clave` `#matemáticas-y-estadística`
-  tamaño de muestra y poder
+  Diseñar experimentos controlados con tamaño de muestra y potencia adecuados para detectar un efecto.
   - ref: https://inferentialthinking.com/chapters/12/1/ab-testing/index.html
   - ref: https://www.statsmodels.org/stable/generated/statsmodels.stats.power.NormalIndPower.solve_power.html
   - ref: https://www.exp-platform.com/Documents/GuideControlledExperiments.pdf
@@ -84,13 +84,13 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Limpieza
 
 - pandas `clave` `#programación-científica`
-  unir, limpiar y agrupar
+  Unir, limpiar y agrupar datos tabulares para preparar análisis y modelos.
   - ref: https://aprendeconalf.es/python-manual/18-pandas.html
   - ref: https://wesmckinney.com/book/data-wrangling
   - ref: https://wesmckinney.com/book/data-aggregation
 
 - Datos faltantes y atípicos `#limpieza-de-datos`
-  decidir qué hacer con ellos
+  Evaluar valores faltantes y atípicos según su efecto sobre los resultados.
   - ref: https://wesmckinney.com/book/data-cleaning
   - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
 
@@ -107,8 +107,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://allendowney.github.io/ThinkStats/chap01.html
 
 - Exploración temporal `clave` `#visualización-de-datos`
-  revisa tendencias, estacionalidad y cambios entre periodos antes de dividir los datos
-  En los gráficos de pronóstico, revisa series, gráficos estacionales y autocorrelaciones antes de aplicar la validación de origen móvil.
+  Identificar tendencias, estacionalidad y cambios antes de separar los datos por tiempo.
   - ref: https://otexts.com/fpppy/02-graphics.html
   - ref: https://otexts.com/fpppy/05-toolbox.html
 
@@ -120,29 +119,28 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Modelado
 
 - Regresión `clave` `#aprendizaje-automático`
-  compara regresión lineal y logística, revisa residuos y usa regularización cuando corresponda
+  Comparar regresión lineal y logística, diagnosticar el ajuste y aplicar regularización cuando corresponda.
   - ref: https://cienciadedatos.net/documentos/py10b-regresion-lineal-multiple-python
   - ref: https://cienciadedatos.net/documentos/py17-regresion-logistica-python
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch04-classification-lab.html
 
 - scikit-learn `clave` `#aprendizaje-automático`
-  validación y pipelines
+  Construir pipelines que integren preprocesamiento y validación de modelos.
   - ref: https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html
   - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
   - ref: https://scikit-learn.org/stable/modules/cross_validation.html
   - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
 
 - Gradient boosting `clave`
-  XGBoost y LightGBM
+  Construir modelos con XGBoost o LightGBM y controlar el sobreajuste al combinar árboles.
   - ref: https://cienciadedatos.net/documentos/py09_gradient_boosting_python
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html
   - ref: https://xgboost.readthedocs.io/en/stable/python/python_intro.html
   - ref: https://lightgbm.readthedocs.io/en/stable/Python-Intro.html
 
 - Modelos de referencia `clave` `#aprendizaje-automático`
-  establece una regla simple y compárala con árboles y modelos lineales antes de optimizar
-  En la guía de métricas, consulta Dummy estimators. Compáralos con un modelo lineal y un árbol usando la misma métrica y partición.
+  Comparar reglas simples, árboles y modelos lineales antes de optimizar.
   - ref: https://scikit-learn.org/stable/modules/model_evaluation.html
   - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
 
@@ -162,23 +160,20 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419
 
 - Validación y ajuste `clave` `#evaluación-y-despliegue-de-modelos`
-  ajusta hiperparámetros dentro de la validación y reserva una prueba independiente
-  Compara un ajuste con validación simple y otro con validación anidada. Mantén una prueba independiente para la evaluación final.
+  Ajustar hiperparámetros dentro de la validación y reservar una prueba independiente.
   - ref: https://scikit-learn.org/stable/modules/cross_validation.html
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
-  - ref: https://youtu.be/t3W9MQxB3Wc
 
 - Interpretabilidad `#evaluación-y-despliegue-de-modelos`
-  explicar el modelo con SHAP
+  Usar SHAP para explicar contribuciones de variables y revisar los límites de la explicación.
   - ref: https://christophm.github.io/interpretable-ml-book/shap.html
   - ref: https://shap.readthedocs.io/en/latest/example_notebooks/tabular_examples/tree_based_models/Census%20income%20classification%20with%20XGBoost.html
 
 ## Métodos avanzados
 
 - Reducción de dimensión y agrupamiento `clave` `#aprendizaje-automático`
-  compara PCA y agrupamiento, y verifica estabilidad y utilidad de los grupos
-  Repite el agrupamiento con distintas semillas, escalas y números de grupos. Comprueba si cambian las conclusiones.
+  Comparar PCA y técnicas de agrupamiento para identificar grupos estables y útiles.
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html
 
 - Pronóstico `opcional` `#evaluación-y-despliegue-de-modelos`
@@ -193,12 +188,12 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Comunicación
 
 - Storytelling `clave` `#visualización-de-datos`
-  una gráfica, un mensaje
+  Presentar un hallazgo con una gráfica centrada en el mensaje principal.
   - ref: https://www.storytellingwithdata.com/makeovers-1
   - ref: https://clauswilke.com/dataviz/
 
 - Entregar el modelo `#evaluación-y-despliegue-de-modelos`
-  tabla, API o dashboard
+  Entregar predicciones en una tabla, una API o un dashboard según la necesidad del usuario.
   - ref: https://github.com/Future-Proof-DS/mlops-for-data-scientists
   - ref: https://docs.streamlit.io/get-started/tutorials/create-an-app
 
@@ -211,23 +206,23 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## Proyecto
 
 - Predicción tabular reproducible `clave` `#evaluación-y-despliegue-de-modelos`
-  Inicial. Limpia un dataset público, compara una referencia y dos modelos, y publica el código y la evaluación final.
+  Limpiar datos públicos, comparar una referencia y dos modelos, y publicar código y evaluación final.
   - ref: https://coding-for-reproducible-research.github.io/CfRR_Courses/short_courses/data_science_best_practices.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
   - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
 
 - Competencia de Kaggle `opcional` `#competencias`
-  Intermedio. Documenta el EDA, la validación local y el análisis de errores de una competencia, con una prueba independiente del ranking.
-  - [Titanic: Machine Learning from Disaster — Kaggle](https://www.kaggle.com/competitions/titanic) `Sitio` - `Inglés`
+  Documentar exploración, validación y errores de una competencia con una prueba independiente del ranking.
+  - ref: https://www.kaggle.com/competitions/titanic
 
 - Análisis causal `opcional`
-  Avanzado. Estima un efecto con datos públicos, declara los supuestos y entrega un informe con análisis de sensibilidad y código reproducible.
+  Estimar un efecto con datos públicos y entregar código reproducible, supuestos y un análisis de sensibilidad.
   - ref: https://www.datos.gov.co/browse
   - ref: https://matheusfacure.github.io/python-causality-handbook/landing-page.html
 
 ## A postularse
 
 - Entrevistas `opcional`
-  estadística, SQL y casos de negocio
+  Resolver ejercicios de estadística, SQL y modelado a partir de casos de negocio.
   - [Data Science Interview Prep — Aced](https://www.youtube.com/playlist?list=PLrtCHHeadkHqFEO69UiOj9BHA7pah-0fj) `Video` - `Inglés`
   - ref: https://datalemur.com/questions

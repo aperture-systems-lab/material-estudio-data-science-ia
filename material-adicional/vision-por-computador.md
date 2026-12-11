@@ -12,6 +12,10 @@
 
     Deriva convolución y diferencias entre filtros espaciales, con ejemplos que muestran cómo cambia una imagen.
 
+  - [Foundations of Computer Vision: coordenadas y transformaciones](https://visionbook.mit.edu/homogeneous_coordinates.html) `Libro` - `Inglés`
+
+    Aplica matrices a coordenadas de imagen y desarrolla traslación, rotación, escala y composición con coordenadas homogéneas.
+
 - [PyTorch Tutorials — visión y exportación — Proyecto PyTorch](https://docs.pytorch.org/tutorials/) `Sitio` - `Inglés`
 
   Tutoriales oficiales con código para transferencia, ajuste de detectores con máscaras y exportación validada a ONNX.
@@ -27,6 +31,18 @@
   - [Exportar y verificar un modelo PyTorch en ONNX](https://docs.pytorch.org/tutorials/beginner/onnx/export_simple_model_to_onnx_tutorial.html) `Sitio` - `Inglés`
 
     Exporta un modelo y compara su salida con una sesión de ONNX Runtime sobre entradas de ejemplo.
+
+  - [PyTorch: entrenamiento distribuido con DistributedDataParallel](https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html) `Sitio` - `Inglés`
+
+    Tutorial de entrenamiento en varios procesos que muestra cómo repartir datos y sincronizar gradientes. El ejemplo habitual necesita dispositivos compatibles.
+
+  - [PyTorch: perfilado de tiempo y memoria](https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html) `Sitio` - `Inglés`
+
+    Aísla operaciones costosas mediante perfiles de CPU, GPU y memoria y contrasta cambios con tablas y trazas.
+
+  - [PyTorch: atención escalada con máscara causal](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html) `Sitio` - `Inglés`
+
+    Referencia para máscaras de atención y el parámetro causal en secuencias cronológicas.
 
 - [Tutoriales de TensorFlow Core — visión y texto — Proyecto TensorFlow](https://www.tensorflow.org/tutorials?hl=es-419) `Sitio` - `Español`
 
@@ -66,15 +82,23 @@
 
   - [CVAT: crear y configurar tareas de anotación](https://docs.cvat.ai/docs/workspace/tasks-page/) `Sitio` - `Inglés`
 
-    Guía para preparar una tarea, configurar clases y gestionar trabajos e inspección de anotaciones.
+    Explica cómo importar imágenes, asignar etiquetas y repartir tareas. CVAT Community se puede instalar en local. El servicio alojado requiere cuenta.
 
   - [CVAT: intercambio de anotaciones COCO](https://docs.cvat.ai/docs/dataset_management/formats/format-coco/) `Sitio` - `Inglés`
 
     Describe la estructura de categorías, cajas y máscaras al importar o exportar anotaciones.
 
+  - [CVAT: dibujar, editar y verificar anotaciones](https://docs.cvat.ai/docs/annotation/manual-annotation/shapes/shape-mode-basics/) `Sitio` - `Inglés`
+
+    Guía práctica para etiquetar con formas y revisar una muestra con criterios consistentes. Se puede usar una instalación local de CVAT Community.
+
+- [ByteTrack en video — Trackers, Roboflow](https://trackers.roboflow.com/latest/trackers/bytetrack/) `Sitio` - `Inglés`
+
+  Ejemplo ejecutable para seguir objetos en un video. Explica la asociación en dos etapas y muestra cómo conservar identidades al aprovechar detecciones de baja confianza.
+
 - [Evaluating Object Detections with FiftyOne](https://docs.voxel51.com/tutorials/evaluate_detections.html) `Sitio` - `Inglés`
 
-  Tutorial abierto en Python para inspeccionar falsos positivos y negativos, desglosar errores por clase y comparar umbrales de confianza.
+  Tutorial abierto en Python para inspeccionar falsos positivos y negativos, desglosar errores por clase y comparar umbrales. Usa imágenes de muestra y comprueba su licencia antes de redistribuirlas.
 
 - [Roboflow Notebooks](https://github.com/roboflow/notebooks) `Repo` - `Inglés`
 
@@ -147,6 +171,10 @@
   - [CS231n, práctica 3: representaciones visuales y multimodales](https://cs231n.github.io/assignments2026/assignment3/) `Curso` - `Inglés`
 
     Incluye notebooks de descripción de imágenes, representaciones autosupervisadas, CLIP y DINO.
+
+  - [CS231n: clases grabadas de visión por computador, 2025](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) `Video` - `Inglés`
+
+    Grabaciones sobre arquitecturas, entrenamiento y visión por computador que acompañan ejercicios y notas del curso.
 
 - [Ultralytics — Multi-Object Tracking](https://docs.ultralytics.com/modes/track/) `Sitio` - `Inglés`
 

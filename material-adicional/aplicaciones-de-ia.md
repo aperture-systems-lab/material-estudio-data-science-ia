@@ -11,10 +11,14 @@
   Autor: Esteban López (@eslopezag).
   [Sin solución](https://github.com/eslopezag/demo-rag-agentico) · [Con solución](https://github.com/eslopezag/demo-rag-agentico-solucion). Consultar el código es gratuito. La ejecución de la demostración puede requerir saldo en OpenRouter.
 
-- [Arquitectura de MCP — Model Context Protocol](https://modelcontextprotocol.io/docs/learn/architecture) `Sitio` - `Inglés`
+- [Introduction to LangGraph — LangChain Academy](https://academy.langchain.com/courses/intro-to-langgraph) `Curso` - `Inglés`
 
-  Documentación abierta sobre hosts, servidores, herramientas, recursos y límites del protocolo.
+  Curso de ensamblaje de grafos con estado, persistencia e intervención humana. El programa es público y los laboratorios pueden requerir registro y una API de modelos.
 
-- [Buenas prácticas de evaluación — OpenAI](https://developers.openai.com/api/docs/guides/evaluation-best-practices) `Sitio` - `Inglés`
+- [Prompt Engineering Interactive Tutorial — Anthropic](https://github.com/anthropics/prompt-eng-interactive-tutorial) `Curso` - `Inglés`
 
-  Guía pública sobre conjuntos de prueba, criterios de evaluación y medición continua. Las llamadas a la API pueden tener costo.
+  Nueve capítulos con ejercicios para redactar instrucciones, incluir ejemplos y estructurar resultados. El código es abierto. Ejecutar los ejemplos del proveedor puede tener costo.
+
+- [Vector Databases: from Embeddings to Applications — DeepLearning.AI](https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/) `Curso` - `Inglés`
+
+  Curso sobre embeddings, índices vectoriales y aplicaciones de búsqueda. Se pudo consultar el programa público. El acceso a todas las actividades depende del registro y las condiciones de la plataforma.

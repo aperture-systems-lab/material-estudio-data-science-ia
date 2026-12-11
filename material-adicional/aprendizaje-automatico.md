@@ -72,6 +72,22 @@
 
   Tutorial oficial con carga de datos, entrenamiento, validación y continuación del aprendizaje en Python.
 
+- [Resúmenes de CS229 — Shervine y Afshine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
+
+  Hojas de referencia de aprendizaje supervisado, no supervisado, teoría y herramientas matemáticas que acompañan el estudio de CS229.
+
 - [CS4780 Machine Learning for Intelligent Systems — Cornell](https://www.cs.cornell.edu/courses/cs4780/2018fa/) `Curso` - `Inglés`
 
   Curso universitario avanzado de Cornell con notas, lecturas, tareas y proyectos. Recorre clasificación, regresión, métodos de kernel, optimización y generalización. Los materiales abiertos se pueden estudiar de forma autónoma. Los servicios de entrega y evaluación pertenecían a la edición del curso.
+
+- [CS229: Machine Learning — Stanford](https://cs229.stanford.edu/) `Curso` - `Inglés`
+
+  Notas y material docente con derivaciones de modelos supervisados y no supervisados, selección de modelos y teoría de la generalización.
+
+  - [CS229: notas de modelos y teoría del aprendizaje](https://cs229.stanford.edu/main_notes.pdf) `Curso` - `Inglés`
+
+    Deriva modelos probabilísticos, optimización y cotas de generalización. Relaciona tamaño de muestra, capacidad de la clase y error fuera de muestra.
+
+  - [CS229: clases grabadas de 2018 — Andrew Ng](https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) `Video` - `Inglés`
+
+    Grabaciones del curso con derivaciones y explicaciones de modelos supervisados y no supervisados.

@@ -92,6 +92,10 @@
 
     Compara factorización y redes en un ranking personalizado con interacciones y ejemplos negativos.
 
+- [MIT 6.S191: Introduction to Deep Learning](https://introtodeeplearning.com/) `Curso` - `Inglés`
+
+  Clases abiertas y laboratorios sobre redes profundas, modelos generativos, Transformers y entrenamiento. Los notebooks complementan las explicaciones con implementación.
+
 - [EstudIA 2026 — Laboratorios de Inteligencia Artificial](https://github.com/eslopezag/estud-ia-labs) `Repo` - `Español`
 
   Notebooks prácticos de redes neuronales, visión por computador, transformers, embeddings, ajuste de modelos, multimodalidad, RAG y agentes.
@@ -102,10 +106,26 @@
 
   Describe pérdidas por etiqueta con logits y el ajuste de pos_weight para clases desbalanceadas.
 
+- [Deep Learning — Goodfellow, Bengio y Courville](https://www.deeplearningbook.org/) `Libro` - `Inglés`
+
+  Libro abierto con fundamentos matemáticos, cálculo numérico, optimización y arquitecturas de redes profundas. Sus capítulos matemáticos complementan la implementación práctica.
+
+  - [Deep Learning: álgebra lineal y tensores](https://www.deeplearningbook.org/contents/linear_algebra.html) `Libro` - `Inglés`
+
+    Desarrolla productos matriciales, descomposiciones, normas y proyecciones utilizadas en los modelos.
+
+  - [Deep Learning: cálculo numérico y optimización por gradiente](https://www.deeplearningbook.org/contents/numerical.html) `Libro` - `Inglés`
+
+    Analiza desbordamiento, condicionamiento, gradientes, jacobianos y hessianos, con ejemplos de problemas numéricos.
+
+  - [Deep Learning: optimización para entrenar redes profundas](https://www.deeplearningbook.org/contents/optimization.html) `Libro` - `Inglés`
+
+    Explica gradientes estocásticos, momento, tasas de aprendizaje, métodos adaptativos y dificultades de la optimización no convexa.
+
 - [Understanding Deep Learning — Simon J. D. Prince](https://udlbook.github.io/udlbook/) `Libro` - `Inglés`
 
-  Intermedio y avanzado. Libro abierto con desarrollo matemático, figuras y cuadernos para estudiar arquitecturas y entrenamiento.
+  Libro abierto con derivaciones y cuadernos sobre redes profundas, atención, modelos generativos y difusión. El repositorio oficial ofrece los notebooks para reproducir los ejemplos.
 
 - [CS312 Deep Learning Alchemy — Stanford](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés`
 
-  Avanzado. Material académico sobre decisiones de arquitectura y métodos para entrenar e investigar modelos profundos.
+  Curso de Stanford sobre el diagnóstico de entrenamientos, cambios controlados en arquitecturas y validación empírica de decisiones de ajuste.

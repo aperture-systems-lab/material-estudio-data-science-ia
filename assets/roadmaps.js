@@ -1,4 +1,4 @@
-// Rutas por cargo · Aperture
+// Rutas profesionales · Aperture
 // El árbol de familias se define en roadmaps/jerarquia.json y cada ruta se lee de su Markdown.
 // Cada tema enlaza su sección del material y cada sección dice en qué rutas aparece.
 
@@ -363,7 +363,8 @@ function pintarRoadmap(rm) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'fin-boton';
-    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span><span class="fin-sub">prepara la entrevista</span>';
+    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>' +
+      `<span class="fin-sub">${rm.postular.temas.length > 1 ? 'prepara la postulación' : 'prepara la entrevista'}</span>`;
     b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
     rm.postular.temas.forEach((t) => { t.el = b; });
     fin.appendChild(b);
@@ -527,6 +528,20 @@ function abrirTema(t) {
     `<p class="cajon-etapa">${escapar(t.etapa.titulo)}${etiquetaMarca}</p>` +
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
     (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
+
+  if (t.etapa === rm.postular && rm.postular.temas.length > 1) {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Preparación profesional');
+    for (const paso of rm.postular.temas) {
+      if (paso === t) continue;
+      const enlace = document.createElement('a');
+      enlace.className = 'ir-material';
+      enlace.href = enlaceRuta(rm, paso);
+      enlace.textContent = paso.titulo;
+      nav.appendChild(enlace);
+    }
+    cont.appendChild(nav);
+  }
 
   if (pasosDe(rm).includes(t)) {
     const marcar = document.createElement('button');

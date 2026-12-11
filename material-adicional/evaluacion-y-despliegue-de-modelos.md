@@ -1,5 +1,9 @@
 # Más material de evaluación y despliegue de modelos
 
+- [Grafana k6: pruebas de carga para APIs](https://grafana.com/docs/k6/latest/testing-guides/api-load-testing/) `Sitio` - `Inglés`
+
+  Define escenarios, tasas y umbrales, y mide percentiles contra una API de prueba con k6 local.
+
 - [Exportación a ONNX — Ultralytics](https://docs.ultralytics.com/es/integrations/onnx) `Sitio` - `Español`
 
   Intermedio. Ejemplo práctico de exportar un detector y reutilizarlo con un motor de inferencia local. Las opciones de licencia dependen del uso elegido.
@@ -58,4 +62,4 @@
 
 - [NVIDIA TensorRT — Best Practices](https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html) `Sitio` - `Inglés`
 
-  Referencia para perfilar y optimizar la inferencia en hardware NVIDIA. Las funciones dependen de la versión y el equipo.
+  Referencia de perfilado e inferencia. Para realizar las mediciones necesitas una GPU NVIDIA compatible y versiones compatibles del controlador, CUDA y TensorRT.
