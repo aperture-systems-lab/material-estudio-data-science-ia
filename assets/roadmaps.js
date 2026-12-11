@@ -1,4 +1,4 @@
-// Rutas por cargo · Aperture
+// Rutas profesionales · Aperture
 // El árbol de familias se define en roadmaps/jerarquia.json y cada ruta se lee de su Markdown.
 // Cada tema enlaza su sección del material y cada sección dice en qué rutas aparece.
 
@@ -41,6 +41,7 @@ function leerRoadmap(md, id) {
       rm.robot = { oficios: robot[1].split(/\s+/).filter(Boolean), objeto: robot[2] || '' };
       continue;
     }
+    if (t === '<!-- recursos: seleccionados -->') { rm.recursosSeleccionados = true; continue; }
     if (t.startsWith('<!--')) continue;
 
     if (linea.startsWith('# ')) { rm.titulo = linea.slice(2).trim(); continue; }
@@ -362,7 +363,8 @@ function pintarRoadmap(rm) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'fin-boton';
-    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span><span class="fin-sub">prepara la entrevista</span>';
+    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>' +
+      `<span class="fin-sub">${rm.postular.temas.length > 1 ? 'prepara la postulación' : 'prepara la entrevista'}</span>`;
     b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
     rm.postular.temas.forEach((t) => { t.el = b; });
     fin.appendChild(b);
@@ -527,6 +529,20 @@ function abrirTema(t) {
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
     (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
 
+  if (t.etapa === rm.postular && rm.postular.temas.length > 1) {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Preparación profesional');
+    for (const paso of rm.postular.temas) {
+      if (paso === t) continue;
+      const enlace = document.createElement('a');
+      enlace.className = 'ir-material';
+      enlace.href = enlaceRuta(rm, paso);
+      enlace.textContent = paso.titulo;
+      nav.appendChild(enlace);
+    }
+    cont.appendChild(nav);
+  }
+
   if (pasosDe(rm).includes(t)) {
     const marcar = document.createElement('button');
     marcar.type = 'button';
@@ -545,8 +561,10 @@ function abrirTema(t) {
   // El material de la web para este tema, aquí mismo.
   const seccion = t.seccion && window.MATERIAL?.secciones.find((s) => `#${s.id}` === t.seccion);
   if (seccion) {
-    const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
-    if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+    if (!rm.recursosSeleccionados) {
+      const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
+      if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+    }
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;

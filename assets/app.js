@@ -1,6 +1,6 @@
 // Material de estudio · Aperture
 // El material sale del README.md (y de los archivos de material-adicional que enlaza).
-// Las rutas por cargo las pinta roadmaps.js en esta misma página.
+// Las rutas profesionales las pinta roadmaps.js en esta misma página.
 // Los atributos de cada URL se comparten con el panel de las rutas.
 
 const { REPO, TIPOS, escapar, enLinea, plano, dominio, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenDe } = Comun;
@@ -17,7 +17,7 @@ const slug = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').rep
 
 // ---------- Lectura del README ----------
 
-const RE_ITEM = /^\s*- \[(.+?)\]\((\S+?)\)(.*)$/;
+const RE_ITEM = /^( {2})?- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_MAS = /^\[Ver más[^\]]*\]\(([^)]+)\)/i;
 const RE_IMAGEN = /<!--\s*imagen:\s*(\S+?)\s*-->/i;
 const RE_RECOMIENDA = /\s*\*Recomendado por ([^*]+?)\.?\*\s*/i;
@@ -27,40 +27,51 @@ function leerItems(lineas) {
   const notas = [];
   let mas = null;
   let actual = null;
+  let parte = null;
 
   for (const linea of lineas) {
     const m = linea.match(RE_ITEM);
     if (m) {
-      actual = { titulo: m[1], url: m[2], ...tipoEIdiomas(m[3]), imagen: (m[3].match(RE_IMAGEN) || [])[1] || '', desc: [] };
-      items.push(actual);
+      const [, sangria, titulo, url, tags] = m;
+      const it = { titulo, url, ...tipoEIdiomas(tags), imagen: (tags.match(RE_IMAGEN) || [])[1] || '', desc: [] };
+      if (sangria) {
+        actual?.partes.push(it);
+        parte = it;
+      } else {
+        it.partes = [];
+        items.push(actual = it);
+        parte = null;
+      }
       continue;
     }
     const t = linea.trim();
     if (!t || t === '---' || t.startsWith('<div') || t.startsWith('</div')) continue;
 
     const vm = t.match(RE_MAS);
-    if (vm) { mas = vm[1]; actual = null; continue; }
+    if (vm) { mas = vm[1]; actual = parte = null; continue; }
 
     if (actual && /^\s{2,}/.test(linea)) {
+      const destino = parte && /^ {4}/.test(linea) ? parte : actual;
       const img = t.match(RE_IMAGEN);
-      if (img) actual.imagen = img[1];
+      if (img) destino.imagen = img[1];
       const limpio = t.replace(RE_IMAGEN, '').trim();
-      if (limpio) actual.desc.push(limpio);
+      if (limpio) destino.desc.push(limpio);
       continue;
     }
     if (t.startsWith('#') || t.startsWith('<!--')) continue;
-    actual = null;
+    actual = parte = null;
     notas.push(t);
   }
 
-  for (const it of items) {
+  for (const it of items.flatMap((ficha) => [...ficha.partes, ficha])) {
     Comun.clasificar(it);
     let d = it.desc.join(' ');
     const r = d.match(RE_RECOMIENDA);
     it.recomienda = r ? r[1].trim() : '';
     if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
     it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.recomienda, it.nivel, it.acceso, it.prioridad, it.procedencia, Comun.serieRecurso(it)].join(' '));
+    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.autor, it.recomienda, it.nivel, it.acceso, it.prioridad,
+      it.procedencia, Comun.ATRIBUTOS.uso[it.uso], Comun.serieRecurso(it)].join(' '));
   }
   return { items, notas, mas };
 }
@@ -154,7 +165,15 @@ function tarjeta(it) {
     (serie ? `<p class="serie-recurso">${escapar(serie)}</p>` : '') +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
     (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
+    (it.partes.length ? '<details class="partes-recurso"><summary>Contenido del recurso</summary><ul>' +
+      it.partes.map((p) => `<li><a href="${escapar(p.url)}" target="_blank" rel="noopener">${enLinea(p.titulo)}</a>` +
+        `<p class="atributos-recurso">${Comun.atributos(p)}</p>` +
+        (p.desc ? `<p class="desc">${enLinea(p.desc)}</p>` : '') +
+        (p.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(p.recomienda)}</b></p>` : '') + '</li>').join('') +
+      '</ul></details>' : '') +
     '</div>');
+  it.detallePartes = art.querySelector('.partes-recurso');
+  it.detallePartes?.querySelectorAll('li').forEach((fila, i) => { it.partes[i].el = fila; });
   return (it.el = art);
 }
 
@@ -191,7 +210,7 @@ function pintarSeccion(s, i) {
 
 function pintarIndice() {
   const nav = document.getElementById('indice');
-  nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas por cargo</a>';
+  nav.innerHTML = '<a class="a-rutas" href="#rutas"><span class="punto"></span>Rutas profesionales</a>';
   for (const s of SECCIONES) {
     const a = nav.appendChild(document.createElement('a'));
     a.href = `#${s.id}`;
@@ -204,13 +223,38 @@ function pintarIndice() {
 function filtrar() {
   const palabras = plano(consulta).split(/\s+/).filter(Boolean);
   const activo = palabras.length > 0 || filtrosMaterial.activo();
-  const coincide = (it) => filtrosMaterial.coincide(it) && palabras.every((p) => it.busqueda.includes(p));
+  const coincide = (recurso, contexto = '') => filtrosMaterial.coincide(recurso) &&
+    palabras.every((palabra) => recurso.busqueda.includes(palabra) || contexto.includes(palabra));
+
+  function mostrarFicha(it, mostrar) {
+    const principal = coincide(it);
+    let algunaParte = false;
+    for (const parte of it.partes) {
+      const visible = coincide(parte, it.busqueda);
+      parte.el.hidden = !visible;
+      algunaParte ||= visible;
+    }
+    if (it.detallePartes) {
+      const soloPartes = algunaParte && !principal;
+      it.detallePartes.hidden = !algunaParte;
+      if (soloPartes && it.detallePartes.dataset.abiertoAntes === undefined) {
+        it.detallePartes.dataset.abiertoAntes = String(it.detallePartes.open);
+        it.detallePartes.open = true;
+      } else if (!soloPartes && it.detallePartes.dataset.abiertoAntes !== undefined) {
+        it.detallePartes.open = it.detallePartes.dataset.abiertoAntes === 'true';
+        delete it.detallePartes.dataset.abiertoAntes;
+      }
+    }
+    const encontrada = principal || algunaParte;
+    it.el.hidden = !(mostrar && encontrada);
+    return Number(encontrada);
+  }
+
   let total = 0;
   for (const s of SECCIONES) {
-    for (const it of s.items) it.el.hidden = !coincide(it);
-    for (const it of s.extra) it.el.hidden = !((activo || s.abierta) && coincide(it));
-    const extraVis = s.extra.filter(coincide).length;
-    const n = s.items.filter(coincide).length + extraVis;
+    const principales = s.items.reduce((n, it) => n + mostrarFicha(it, true), 0);
+    const extraVis = s.extra.reduce((n, it) => n + mostrarFicha(it, activo || s.abierta), 0);
+    const n = principales + extraVis;
     total += n;
     s.el.hidden = n === 0;
     s.cuentaEl.textContent = `${n} ${n === 1 ? 'recurso' : 'recursos'}`;
@@ -283,7 +327,8 @@ async function iniciar() {
     const busca = document.getElementById('busca');
     busca.value = new URLSearchParams(location.search).get('q') || '';
     consulta = busca.value.trim();
-    filtrosMaterial = Comun.controlesRecursos(document.getElementById('filtrosMaterial'), todos, filtrar, () => {
+    const recursosFiltrables = todos.flatMap((it) => [it, ...it.partes]);
+    filtrosMaterial = Comun.controlesRecursos(document.getElementById('filtrosMaterial'), recursosFiltrables, filtrar, () => {
       busca.value = '';
       consulta = '';
     });
@@ -292,7 +337,9 @@ async function iniciar() {
     busca.addEventListener('input', () => { consulta = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.
-    window.MATERIAL = { secciones: SECCIONES, porUrl: new Map(todos.map((it) => [Comun.claveRecurso(it.url), it])) };
+    window.MATERIAL = { secciones: SECCIONES,
+      porUrl: new Map(todos.flatMap((it) => [it, ...it.partes].map((r) => [Comun.claveRecurso(r.url), r]))),
+    };
     document.dispatchEvent(new Event('material:listo'));
 
     // Un hash mal formado no debe tumbar la página entera (iría al catch de abajo).
