@@ -32,16 +32,22 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec09_pdf/
   - ref: https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/RiskModels.html
+  - ejercicio: deep-ml-10
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 - Gradientes y regularización `clave` `#aprendizaje-automático`
   compara objetivos y penalizaciones y revisa sensibilidad al cambio de escala
   - ref: https://cs229.stanford.edu/main_notes.pdf
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
+  - ejercicio: deep-ml-15
+  - ejercicio: deep-ml-43
 - Optimización de decisiones bajo restricciones `clave` `#portafolios-y-optimización`
   relaciona el objetivo estadístico con límites de exposición, concentración y rotación
   - ref: https://web.stanford.edu/~boyd/cvxbook/
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/MeanVariance.html
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec13_pdf/
+  - ejercicio: mit-series-carteras
 
 ## Probabilidad e inferencia
 
@@ -50,6 +56,7 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://bashtage.github.io/linearmodels/panel/examples/examples.html
   - ref: https://arch.readthedocs.io/en/stable/bootstrap/timeseries-bootstraps.html
   - ref: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html
+  - ejercicio: mit-series-carteras
 - Estimación robusta `clave` `#matemáticas-y-estadística`
   compara estimadores ante extremos, errores de medida y baja relación señal-ruido
   - ref: https://arch.readthedocs.io/en/stable/bootstrap/timeseries-bootstraps.html
@@ -103,6 +110,8 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://cs229.stanford.edu/main_notes.pdf
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
+  - ejercicio: deep-ml-43
+  - ejercicio: deep-ml-20
 - Etiquetas y horizonte de decisión `clave` `#finanzas-cuantitativas-y-backtesting`
   define objetivos de retorno, volatilidad o ranking con un horizonte explícito y disponibilidad trazable
   - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
@@ -121,11 +130,13 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://d2l.ai/chapter_recurrent-neural-networks/rnn.html
   - ref: https://www.tensorflow.org/tutorials/structured_data/time_series
   - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
+  - ejercicio: deep-ml-54
 - Atención sobre series financieras `opcional` `#modelos-de-lenguaje`
   evalúa atención causal y máscaras con datos disponibles hasta el instante de predicción
   - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
   - ref: https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
   - ref: https://www.tensorflow.org/tutorials/structured_data/time_series
+  - ejercicio: deep-ml-107
 - Regularización con pocos datos `clave` `#redes-neuronales`
   controla capacidad, parada temprana y variabilidad entre semillas
   - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html

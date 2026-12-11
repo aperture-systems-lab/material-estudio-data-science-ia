@@ -19,6 +19,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://aprendeconalf.es/python-manual/17-numpy.html
   - ref: https://numpy.org/doc/stable/user/absolute_beginners.html
   - ref: https://scikit-image.org/docs/stable/user_guide/data_types.html
+  - ejercicio: deep-ml-1465
 
 - Git `#control-de-versiones`
   versionar el código y trabajar en equipo
@@ -33,18 +34,28 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/
   - ref: https://mml-book.github.io/
   - ref: https://visionbook.mit.edu/homogeneous_coordinates.html
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-9
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 
 - Cálculo y optimización `clave`
   Calcular gradientes mediante la regla de la cadena para ajustar modelos por descenso de gradiente.
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://cs231n.github.io/optimization-2/
   - ref: https://d2l.ai/chapter_optimization/sgd.html
+  - ejercicio: deep-ml-15
+  - ejercicio: deep-ml-25
+  - ejercicio: deep-ml-26
 
 - Aprendizaje automático `clave` `#aprendizaje-automático`
   Elegir pérdidas y aplicar regularización para mejorar la generalización de un clasificador.
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html
   - ref: https://scikit-learn.org/stable/common_pitfalls.html
   - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
+  - ejercicio: deep-ml-14
+  - ejercicio: deep-ml-104
+  - ejercicio: deep-ml-18
 
 ## Procesamiento de imágenes
 
@@ -59,12 +70,14 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://visionbook.mit.edu/color.html
   - ref: https://scikit-image.org/docs/stable/user_guide/data_types.html
   - ref: https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html
+  - ejercicio: deep-ml-70
 
 - Filtros y transformaciones `clave` `#visión-por-computador`
   Aplicar convoluciones, interpolación y transformaciones geométricas para procesar imágenes y detectar bordes.
   - ref: https://visionbook.mit.edu/linear_image_filtering.html
   - ref: https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html
   - ref: https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html
+  - ejercicio: deep-ml-1233
 
 - Visión clásica
   Aplicar umbrales, operaciones morfológicas y descriptores para aislar estructuras en imágenes.
@@ -78,17 +91,20 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://www.learnpytorch.io/01_pytorch_workflow/
   - ref: https://github.com/eslopezag/estud-ia-labs
   - ref: https://www.youtube.com/watch?v=HJOEDy0c3vI
+  - ejercicio: deep-ml-1220
 
 - CNN y ResNet `clave`
   Extraer patrones espaciales con convoluciones, pooling y conexiones residuales.
   - ref: https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html
   - ref: https://d2l.ai/chapter_convolutional-modern/resnet.html
   - ref: https://cs231n.github.io/assignments2026/assignment2/
+  - ejercicio: deep-ml-1233
 
 - Transfer learning `clave` `#visión-por-computador`
   adaptar un modelo preentrenado a imágenes de un dominio nuevo
   - ref: https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial
   - ref: https://www.tensorflow.org/tutorials/images/transfer_learning?hl=es-419
+  - ejercicio: deep-ml-1343
 
 ## Visión por computador
 
@@ -97,6 +113,9 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://www.learnpytorch.io/03_pytorch_computer_vision/
   - ref: https://www.tensorflow.org/tutorials/images/classification?hl=es-419
   - ref: https://d2l.ai/chapter_linear-classification/softmax-regression.html
+  - ejercicio: deep-ml-23
+  - ejercicio: deep-ml-75
+  - ejercicio: deep-ml-77
 
 - Clasificación multiclase y multietiqueta `clave` `#visión-por-computador`
   Elegir salidas y pérdidas para clases excluyentes o simultáneas, considerando su desbalance.
@@ -130,6 +149,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://d2l.ai/chapter_computer-vision/anchor.html
   - ref: https://d2l.ai/chapter_computer-vision/bounding-box.html
   - ref: https://docs.voxel51.com/tutorials/evaluate_detections.html
+  - ejercicio: deep-ml-242
 
 ## Datos y evaluación
 
@@ -144,12 +164,16 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html
   - ref: https://scikit-learn.org/stable/common_pitfalls.html
   - ref: https://d2l.ai/chapter_computer-vision/image-augmentation.html
+  - ejercicio: deep-ml-1058
 
 - Métricas `clave` `#evaluación-y-despliegue-de-modelos`
   usa F1 por clase, mAP para detección e IoU o Dice para segmentación según el objetivo
   - ref: https://docs.voxel51.com/tutorials/evaluate_detections.html
   - ref: https://d2l.ai/chapter_computer-vision/anchor.html
   - ref: https://lightning.ai/docs/torchmetrics/stable/detection/mean_average_precision.html
+  - ejercicio: deep-ml-36
+  - ejercicio: deep-ml-75
+  - ejercicio: deep-ml-77
 
 - Análisis de errores `clave`
   Analizar falsos positivos y negativos por clase, iluminación y cámara para ajustar umbrales.
@@ -180,6 +204,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
 - Vision Transformers (ViT) `opcional`
   Modelar relaciones entre parches de imagen mediante mecanismos de atención.
   - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/vision-transformer.html
+  - ejercicio: deep-ml-53
 
 - Modelos fundacionales y multimodales `opcional`
   Segmentar imágenes con SAM y relacionarlas con texto mediante representaciones de CLIP.
@@ -209,6 +234,8 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   Servir y validar imágenes mediante una API que empaquete el modelo y su preprocesamiento.
   - ref: https://www.youtube.com/watch?v=_y9qQZXE24A
   - ref: https://fastapi.tiangolo.com/deployment/docker/
+  - ejercicio: tutorials-center-fastapi-todo
+  - ejercicio: docker-compose
 
 - TensorRT y Edge `opcional`
   optimizar para GPUs NVIDIA o dispositivos con recursos limitados
@@ -221,6 +248,7 @@ Entrena, evalúa y despliega modelos que interpretan imágenes y video
   registrar experimentos, versiones de datos y modelos reproducibles
   - ref: https://mlflow.org/docs/latest/ml/tracking/
   - ref: https://doc.dvc.org/start
+  - ejercicio: dtc-mlflow
 
 - Tests y monitoreo `clave` `#operaciones-de-aprendizaje-automático`
   Probar la inferencia y vigilar latencia y cambios de iluminación o cámara.

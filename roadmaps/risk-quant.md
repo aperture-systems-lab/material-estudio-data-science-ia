@@ -32,6 +32,9 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec02_1_pdf/
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec09_pdf/
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec10_pdf/
+  - ejercicio: deep-ml-9
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 - Interpolación y solución numérica `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   calibra curvas y revisa convergencia, extrapolación y estabilidad
   - ref: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/
@@ -42,6 +45,7 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://web.stanford.edu/~boyd/cvxbook/
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/RiskModels.html
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/MeanVariance.html
+  - ejercicio: mit-series-carteras
 
 ## Probabilidad e inferencia
 
@@ -50,6 +54,8 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec04_1_pdf/
   - ref: https://www.financialriskforecasting.com/notebook/Risk/VaR.html
   - ref: https://www.financialriskforecasting.com/notebook/Risk/Simulated_VaR.html
+  - ejercicio: deep-ml-79
+  - ejercicio: mit-finance-pset2
 - Estimación y remuestreo `clave` `#matemáticas-y-estadística`
   cuantifica incertidumbre en parámetros y cuantiles con remuestreo que respete dependencia
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec09/
@@ -71,6 +77,8 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/
   - ref: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec21_pdf/
+  - ejercicio: tubinga-black-scholes
+  - ejercicio: mit-finance-pset2
 - Agregación de exposiciones `clave` `#portafolios-y-optimización`
   unifica moneda y horizonte y concilia exposiciones por producto, factor y cartera
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec13_pdf/
@@ -84,6 +92,7 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec14_1_pdf/
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec19_1_pdf/
   - ref: https://www.financialriskforecasting.com/notebook/Risk/Simulated_VaR.html
+  - ejercicio: tubinga-black-scholes
 - Regímenes y transiciones `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   modela estados de mercado o calificación e interpreta probabilidades de transición
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec05_pdf/
@@ -139,6 +148,7 @@ Cuantifica el riesgo financiero, valida modelos y comunica supuestos, incertidum
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec03/
   - ref: https://www.financialriskforecasting.com/notebook/Risk/Simulated_VaR.html
   - ref: https://www.financialriskforecasting.com/code/PythonJulia4/
+  - ejercicio: tubinga-black-scholes
 - Escenarios macro y de liquidez `clave` `#riesgo-financiero`
   aplica choques coherentes, compara bases y registra cambios en supuestos y exposiciones
   - ref: https://eba.europa.eu/sites/default/files/2026-11/2a077772-ee1f-4aac-8184-e12e70e438d3/2027%20EU-wide%20stress%20test%20-%20Methodological%20Note.pdf#page=13

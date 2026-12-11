@@ -13,17 +13,24 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   resuelve agregaciones, uniones y subconsultas, y documenta la granularidad esperada del resultado
   - ref: https://cs50.harvard.edu/sql/weeks/1/
   - ref: https://learn.microsoft.com/es-es/training/paths/get-started-querying-with-transact-sql/
+  - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: leetcode-combine-two-tables
+  - ejercicio: datalemur-sql-page-with-no-likes
 
 - CTEs y funciones de ventana `clave` `#bases-de-datos`
   deduplica registros y construye rankings, acumulados y cohortes sin perder la granularidad
   - ref: https://www.postgresql.org/docs/current/queries-with.html
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
+  - ejercicio: datalemur-rolling-average-tweets
+  - ejercicio: leetcode-rank-scores
+  - ejercicio: datalemur-yoy-growth-rate
 
 - Reconciliación de resultados `clave` `#bases-de-datos`
   Verificar cardinalidad, nulos y duplicados para conciliar filas y totales después de las uniones.
   - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
+  - ejercicio: datalemur-duplicate-job-listings
 
 ## Rendimiento SQL
 
@@ -48,6 +55,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   Diseñar tablas de hechos y dimensiones para construir esquemas estrella.
   - ref: https://learn.microsoft.com/es-es/training/modules/design-dimensional-models-fabric/
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
+  - ejercicio: power-bi-modelo
+  - ejercicio: dtc-dbt
 
 - Capas `clave`
   separa limpieza, transformaciones intermedias y marts con responsabilidades explícitas
@@ -89,6 +98,7 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/03-sources-staging-and-data-marts.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/README.md
   - ref: https://learn.getdbt.com/courses/dbt-fundamentals
+  - ejercicio: dtc-dbt
 
 - Incrementales y snapshots `clave` `#ingeniería-de-datos`
   distingue cargas incrementales e historial de cambios, y prueba reejecuciones
@@ -149,6 +159,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://learn.microsoft.com/es-es/training/paths/model-data-power-bi/
   - ref: https://learn.microsoft.com/es-es/training/paths/dax-power-bi/
   - ref: https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/05-modify-dax-filter-context.html
+  - ejercicio: power-bi-modelo
+  - ejercicio: power-bi-dax-calculate
 
 - Hablar con el negocio
   Traducir preguntas de negocio en tablas y métricas con definiciones compartidas.

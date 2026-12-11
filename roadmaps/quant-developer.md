@@ -18,6 +18,8 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   - ref: https://www.learncpp.com/
   - ref: https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/
   - ref: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+  - ejercicio: hackerrank-vector-sort
+  - ejercicio: hackerrank-deque-stl
 - Interoperabilidad `opcional` `#c-y-sistemas-de-alto-rendimiento`
   integra C++ con Python y mide el costo de convertir datos entre ambos
   - ref: https://pybind11.readthedocs.io/en/stable/basics.html
@@ -29,11 +31,18 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   - ref: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf
   - ref: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf
   - ref: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf
+  - ejercicio: leetcode-binary-search
+  - ejercicio: leetcode-design-hashmap
+  - ejercicio: leetcode-binary-tree-inorder-traversal
+  - ejercicio: leetcode-implement-queue-using-stacks
+  - ejercicio: leetcode-sort-an-array
 - Algoritmos de eventos `clave` `#c-y-sistemas-de-alto-rendimiento`
   ordena eventos con empates deterministas y reconoce duplicados o huecos
   - ref: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/09-offsets-earliest-vs-latest.md
   - ref: https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/NQTVITCHspecification.pdf
+  - ejercicio: leetcode-merge-sorted-array
+  - ejercicio: leetcode-merge-two-sorted-lists
 - Pruebas de invariantes `clave` `#pruebas-de-software`
   contrasta implementaciones con referencias simples y casos límite reproducibles
   - ref: https://docs.pytest.org/en/stable/getting-started.html
@@ -46,6 +55,7 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   distingue planificación, sincronización y costos de los cambios de contexto
   - ref: https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf
   - ref: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf
+  - ejercicio: leetcode-print-in-order
 - Memoria e I/O `clave` `#c-y-sistemas-de-alto-rendimiento`
   razona sobre memoria virtual, paginación, caché de archivos y llamadas al sistema
   - ref: https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf
@@ -98,6 +108,8 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   - ref: https://www.postgresql.org/docs/current/tutorial-sql.html
   - ref: https://www.postgresql.org/docs/current/indexes-intro.html
   - ref: https://www.postgresql.org/docs/current/ddl-partitioning.html
+  - ejercicio: datalemur-sql-bloomberg-stock-min-max-1
+  - ejercicio: datalemur-rolling-average-tweets
 - Almacenamiento histórico `clave` `#ingeniería-de-datos`
   separa datos crudos y normalizados y versiona calendarios y acciones corporativas
   - ref: https://doc.dvc.org/start
@@ -116,6 +128,8 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   - ref: https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf
   - ref: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/11-late-events-and-upserts.md
+  - ejercicio: leetcode-print-foobar-alternately
+  - ejercicio: leetcode-building-h2o
 - Protocolos y relojes `clave` `#c-y-sistemas-de-alto-rendimiento`
   distingue TCP y UDP, mide latencia y trata desconexiones, pérdidas y diferencias de tiempo
   - ref: https://beej.us/guide/bgnet/html/

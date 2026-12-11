@@ -14,10 +14,16 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://mml-book.github.io/
   - ref: https://www.deeplearningbook.org/contents/linear_algebra.html
   - ref: https://www.deeplearningbook.org/contents/numerical.html
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 - Probabilidad `clave`
   Usar verosimilitud, entropía y divergencia KL para comparar modelos probabilísticos.
   - ref: https://d2l.ai/chapter_preliminaries/probability.html
   - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/36624c2682b346b07cab3da416b752a7_MIT18_650F16_Maximum_LE.pdf
+  - ejercicio: deep-ml-336
+  - ejercicio: deep-ml-79
+  - ejercicio: euler-205
 - Inferencia y simulación `clave` `#matemáticas-y-estadística`
   cuantifica variabilidad, usa simulaciones para contrastar hipótesis y revisa supuestos de inferencia
   - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/335fd85c0a2ecffc49c781502b3d9b95_MIT18_650F16_Parametric_Inf.pdf
@@ -30,6 +36,9 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://cs229.stanford.edu/main_notes.pdf
   - ref: https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
   - ref: https://stanford.edu/~shervine/teaching/cs-229/
+  - ejercicio: deep-ml-14
+  - ejercicio: deep-ml-104
+  - ejercicio: deep-ml-17
 - Generalización y regularización `clave` `#aprendizaje-automático`
   relaciona complejidad, tamaño de muestra y regularización con el desempeño fuera de muestra
   - ref: https://cs229.stanford.edu/main_notes.pdf
@@ -39,6 +48,8 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   define baselines comparables y separa selección, validación y prueba
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
   - ref: https://github.com/google-research/tuning_playbook
+  - ejercicio: deep-ml-1058
+  - ejercicio: deep-ml-18
 
 ## Optimización
 
@@ -47,16 +58,22 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
   - ref: https://github.com/karpathy/micrograd
   - ref: https://doi.org/10.1038/323533a0
+  - ejercicio: deep-ml-25
+  - ejercicio: deep-ml-26
 - Optimizadores y estabilidad `clave` `#redes-neuronales`
   compara SGD y Adam, tasas de aprendizaje y estabilidad a través de semillas
   - ref: https://d2l.ai/chapter_optimization/sgd.html
   - ref: https://www.deeplearningbook.org/contents/optimization.html
   - ref: https://arxiv.org/abs/1711.05101
+  - ejercicio: deep-ml-15
+  - ejercicio: deep-ml-169
+  - ejercicio: deep-ml-912
 - Diagnóstico de entrenamiento `clave` `#redes-neuronales`
   interpreta curvas, gradientes, saturación y fallos numéricos antes de cambiar la arquitectura
   - ref: https://www.deeplearningbook.org/contents/numerical.html
   - ref: https://github.com/google-research/tuning_playbook
   - ref: https://deep-learning-alchemy.github.io/
+  - ejercicio: deep-ml-2275
 
 ## Arquitecturas
 
@@ -64,10 +81,15 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   Implementar bucles de entrenamiento y validación con PyTorch para controlar experimentos.
   - ref: https://www.learnpytorch.io/01_pytorch_workflow/
   - ref: https://github.com/eslopezag/estud-ia-labs
+  - ejercicio: deep-ml-1220
+  - ejercicio: deep-ml-912
 - Zero to Hero `clave` `#modelos-de-lenguaje`
   Implementar retropropagación y modelos de lenguaje desde sus operaciones básicas.
   - ref: https://github.com/karpathy/nn-zero-to-hero
   - ref: https://github.com/karpathy/micrograd
+  - ejercicio: deep-ml-24
+  - ejercicio: deep-ml-26
+  - ejercicio: deep-ml-2275
 - Familias de arquitecturas `clave` `#redes-neuronales`
   compara redes convolucionales, recurrentes y atención según sus sesgos inductivos
   - ref: https://d2l.ai/chapter_convolutional-modern/resnet.html
@@ -87,11 +109,17 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html
   - ref: https://nlp.seas.harvard.edu/annotated-transformer/
   - ref: https://arxiv.org/abs/1706.03762
+  - ejercicio: deep-ml-60
+  - ejercicio: deep-ml-53
+  - ejercicio: deep-ml-107
 - CS336 LLM desde cero `clave` `#modelos-de-lenguaje`
   Implementar tokenización, arquitectura y entrenamiento de un modelo autorregresivo desde cero.
   - ref: https://github.com/stanford-cs336/assignment1-basics
   - ref: https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV
   - ref: https://github.com/karpathy/nanoGPT
+  - ejercicio: deep-ml-948
+  - ejercicio: deep-ml-950
+  - ejercicio: deep-ml-2275
 - Datos y escalamiento `clave` `#modelos-de-lenguaje`
   controla filtrado y deduplicación y compara el efecto de tokens, parámetros y cómputo
   - ref: https://github.com/stanford-cs336/assignment3-scaling
@@ -111,6 +139,7 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
   - ref: https://github.com/stanford-cs336/assignment2-systems
   - ref: https://arxiv.org/abs/2205.14135
+  - ejercicio: deep-ml-2183
 - Presupuesto experimental `clave` `#investigación`
   planifica semillas, corridas y comparaciones dentro de límites de tiempo y cómputo
   - ref: https://github.com/google-research/tuning_playbook
@@ -123,6 +152,8 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   - ref: https://huggingface.co/learn/llm-course/chapter3/3
   - ref: https://huggingface.co/docs/peft/en/quicktour
   - ref: https://github.com/huggingface/smol-course
+  - ejercicio: deep-ml-1343
+  - ejercicio: deep-ml-2183
 - RL y RLHF `clave`
   Optimizar políticas mediante recompensas y analizar su alineación con preferencias humanas.
   - ref: https://web.stanford.edu/class/cs234/
@@ -143,6 +174,7 @@ Entrena modelos de IA y contrasta hipótesis con experimentos reproducibles.
   Medir desempeño y variabilidad con benchmarks comparables y controles experimentales.
   - ref: https://github.com/EleutherAI/lm-evaluation-harness
   - ref: https://github.com/google-research/tuning_playbook
+  - ejercicio: deep-ml-1359
 - Hipótesis y ablaciones `clave` `#investigación`
   formula una hipótesis falsable y aísla el aporte de datos, componentes y parámetros
   - ref: https://github.com/google-research/tuning_playbook

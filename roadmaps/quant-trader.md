@@ -13,10 +13,14 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   calcula resultados esperados y reconoce cuándo la incertidumbre domina una estimación
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec04_1_pdf/
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
+  - ejercicio: euler-493
+  - ejercicio: euler-121
 - Probabilidad condicional `clave` `#matemáticas-y-estadística`
   actualiza escenarios a partir de información nueva y evita confundir probabilidades inversas
   - ref: https://stat110.hsites.harvard.edu/
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
+  - ejercicio: deep-ml-336
+  - ejercicio: euler-205
 - Cálculo bajo tiempo limitado `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   practica porcentajes, puntos básicos y conversiones de unidades con revisión posterior
   - ref: https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html
@@ -84,6 +88,8 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ref: https://internet.cnmv.es/DocPortal/Publicaciones/Guias/G02_OOFF.pdf
   - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/
   - ref: https://www.optionseducation.org/advancedconcepts/volatility-the-greeks
+  - ejercicio: tubinga-black-scholes
+  - ejercicio: mit-finance-pset2
 - Superficie de volatilidad `opcional` `#derivados-financieros`
   compara volatilidades por plazo y ejercicio y revisa restricciones básicas de no arbitraje
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf#page=30

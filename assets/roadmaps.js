@@ -12,6 +12,7 @@ let ROADMAPS = [];
 let actual = null; // roadmap abierto
 let temaAbierto = null;
 let ultimoFoco = null;
+let EJERCICIOS = {};
 
 // Id de cada tema, sin tildes. Va en los enlaces #ruta/cargo/tema y en el avance guardado: no cambiarlo.
 const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-');
@@ -20,6 +21,7 @@ const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().rep
 
 const RE_RECURSO = /^\s+- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_REFERENCIA = /^\s+- ref: (https?:\/\/\S+)$/;
+const RE_EJERCICIO = /^\s+- ejercicio: ([a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const RE_TEMA = /^- (.+)$/;
 
 function leerRoadmap(md, id) {
@@ -74,6 +76,7 @@ function leerRoadmap(md, id) {
         desc: [],
         recursos: [],
         referencias: [],
+        ejercicios: [],
         etapa,
       };
       etapa.temas.push(tema);
@@ -83,8 +86,10 @@ function leerRoadmap(md, id) {
     if (tema && /^\s{2,}/.test(linea)) {
       const mr = linea.match(RE_RECURSO);
       const ref = linea.match(RE_REFERENCIA);
+      const ejercicio = linea.match(RE_EJERCICIO);
       if (mr) tema.recursos.push(Comun.clasificar({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) }));
       else if (ref) tema.referencias.push(ref[1]);
+      else if (ejercicio) tema.ejercicios.push(ejercicio[1]);
       else tema.desc.push(t);
       continue;
     }
@@ -485,6 +490,41 @@ function bloqueRecursos(cont, titulo, recursos, limite = Infinity) {
   return { bloque, filas, limite };
 }
 
+const DIFICULTADES = { facil: 'Fácil', intermedio: 'Intermedio', avanzado: 'Avanzado' };
+const ORDEN_DIFICULTAD = Object.keys(DIFICULTADES);
+
+function pintarEjercicios(cont, ids) {
+  const ejercicios = ids
+    .filter((id) => Object.hasOwn(EJERCICIOS, id))
+    .map((id) => EJERCICIOS[id])
+    .sort((a, b) => ORDEN_DIFICULTAD.indexOf(a.dificultad) - ORDEN_DIFICULTAD.indexOf(b.dificultad));
+  if (!ejercicios.length) return;
+
+  const bloque = cont.appendChild(document.createElement('section'));
+  bloque.appendChild(document.createElement('h3')).textContent = 'Ejercicios prácticos';
+  const lista = bloque.appendChild(document.createElement('ul'));
+  lista.className = 'ejercicios';
+  for (const ejercicio of ejercicios) {
+    const enlace = lista.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    enlace.className = 'ejercicio';
+    enlace.href = ejercicio.url;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    const titulo = enlace.appendChild(document.createElement('span'));
+    titulo.className = 'recurso-titulo';
+    titulo.textContent = ejercicio.titulo;
+    const datos = enlace.appendChild(document.createElement('span'));
+    datos.className = 'ejercicio-datos';
+    datos.appendChild(document.createElement('span')).textContent = ejercicio.plataforma;
+    const nivel = datos.appendChild(document.createElement('span'));
+    nivel.className = `dificultad ${ejercicio.dificultad}`;
+    nivel.textContent = DIFICULTADES[ejercicio.dificultad];
+    if (ejercicio.acceso !== 'Abierto') {
+      datos.appendChild(document.createElement('span')).textContent = ejercicio.acceso;
+    }
+  }
+}
+
 function filtrarRecursosTema(cont, bloques) {
   const recursos = bloques.flatMap(({ filas }) => filas.map(([r]) => r));
   if (!recursos.length) return;
@@ -565,6 +605,11 @@ function abrirTema(t) {
       const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
       if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
     }
+  }
+  filtrarRecursosTema(cont, bloques);
+  pintarEjercicios(cont, t.ejercicios);
+
+  if (seccion) {
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;
@@ -572,7 +617,6 @@ function abrirTema(t) {
       `<span class="cuenta">${seccion.items.length + seccion.extra.length} recursos</span>`;
     cont.appendChild(a);
   }
-  filtrarRecursosTema(cont, bloques);
 
   if (!seleccion.size && !t.referencias.length && !seccion) {
     const p = document.createElement('p');
@@ -860,7 +904,12 @@ async function prepararTest(rutas) {
 
 async function iniciar() {
   try {
-    const [indice] = await Promise.all([texto('roadmaps/jerarquia.json'), Comun.clasificacion]);
+    const catalogo = texto('assets/ejercicios.json').then(JSON.parse).catch((e) => {
+      console.error(e);
+      return {};
+    });
+    const [indice, ejercicios] = await Promise.all([texto('roadmaps/jerarquia.json'), catalogo, Comun.clasificacion]);
+    EJERCICIOS = ejercicios;
     const jerarquia = JSON.parse(indice);
     const leidos = await Promise.all(idsDeRutas(jerarquia).map(async (id) => {
       try { return leerRoadmap(await texto(`roadmaps/${id}.md`), id); } catch (e) { console.error(e); return null; }

@@ -84,6 +84,18 @@ El robot lleva oficios (`casco`, `gafas`, `grafica`, `corbatin`, `lapiz`, `audif
 
 Si agregas un canal o una playlist de YouTube, corre `python scripts/imagenes.py` para guardar su miniatura
 
+### Ejercicios prácticos
+
+Las fichas de práctica se guardan en [`assets/ejercicios.json`](../assets/ejercicios.json). Cada ficha contiene `titulo`, `url`, `plataforma`, `dificultad` (`facil`, `intermedio`, `avanzado`) y `acceso`. En el Markdown, agrega una línea indentada por ejercicio. Ejemplo de Data Scientist.
+
+```md
+- Álgebra lineal `clave` `#matemáticas-y-estadística`
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-6
+```
+
+Reutiliza los identificadores entre rutas. Enlaza a tareas concretas y comprueba sus condiciones de acceso antes de incorporarlas. El panel ordena las tarjetas por dificultad y muestra la sección cuando hay ejercicios. Sus enlaces son independientes de los filtros de formación y del botón de progreso. Ejecuta `python scripts/verificar_ejercicios.py` para validar fichas y asociaciones.
+
 ## Cómo agregar rutas y categorías al árbol
 
 La web lee la jerarquía de [`jerarquia.json`](jerarquia.json). El orden del archivo determina el orden de los nodos.

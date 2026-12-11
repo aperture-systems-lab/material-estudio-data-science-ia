@@ -392,6 +392,18 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .filtros-del-tema .filtros-recursos { margin-top: 6px; }
 .sin-recursos { font-size: 12.5px; margin-top: 14px; }
 
+.ejercicios { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ejercicio {
+  display: grid; gap: 4px; padding: 8px 10px; border-radius: 10px;
+  color: var(--tinta); background: var(--caja); border: 1.5px solid var(--lienzo-borde);
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.ejercicio:hover, .ejercicio:focus-visible { border-color: var(--acento); outline: none; }
+.ejercicio-datos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--gris); font-size: 11.5px; }
+.dificultad { padding: 1px 6px; border: 1px solid var(--lienzo-borde); border-radius: 999px; }
+.dificultad.intermedio { border-color: var(--gris-linea); }
+.dificultad.avanzado { border-color: var(--lila); color: var(--lila); }
+
 /* ---------- Celular: la línea va a la izquierda ---------- */
 
 @media (max-width: 760px) {

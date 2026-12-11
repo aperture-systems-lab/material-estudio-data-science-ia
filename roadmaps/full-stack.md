@@ -21,6 +21,11 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://es.javascript.info/introduction-browser-events
   - ref: https://es.javascript.info/async-await
   - ref: https://es.javascript.info/fetch
+  - ejercicio: leetcode-counter
+  - ejercicio: leetcode-apply-transform-over-each-element-in-array
+  - ejercicio: leetcode-filter-elements-from-array
+  - ejercicio: leetcode-array-reduce-transformation
+  - ejercicio: leetcode-promise-time-limit
 - Git `#control-de-versiones`
   Revisar cambios con ramas y pull requests desde la terminal.
   - ref: https://missing.csail.mit.edu/2026/course-shell/
@@ -44,12 +49,15 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://es.react.dev/learn/describing-the-ui
   - ref: https://es.react.dev/learn/adding-interactivity
   - ref: https://es.react.dev/learn/synchronizing-with-effects
+  - ejercicio: full-stack-open-react
+  - ejercicio: full-stack-open-formularios
 - Estado, rutas y formularios `clave` `#react`
   conecta formularios y rutas a la API y representa carga, errores y resultados
   - ref: https://es.react.dev/learn/managing-state
   - ref: https://reactrouter.com/start/declarative/routing
   - ref: https://fullstackopen.com/es/part2/formularios/
   - ref: https://fullstackopen.com/es/part2/obteniendo_datos_del_servidor/
+  - ejercicio: full-stack-open-formularios
 - Rendimiento web `opcional` `#desarrollo-web`
   mide tiempos de carga y reduce dependencias y repintados que afecten a los usuarios
   - ref: https://web.dev/learn/performance
@@ -68,6 +76,7 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://fastapi.tiangolo.com/tutorial/response-model/
   - ref: https://pydantic.dev/docs/validation/latest/concepts/models/
   - ref: https://fastapi.tiangolo.com/tutorial/handling-errors/
+  - ejercicio: tutorials-center-fastapi-todo
 - Capas de aplicación `clave` `#servicios-web`
   separa rutas, reglas de negocio y persistencia para facilitar cambios y pruebas
   - ref: https://fastapi.tiangolo.com/tutorial/bigger-applications/
@@ -82,6 +91,9 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://www.postgresql.org/docs/current/tutorial.html
   - ref: https://www.postgresql.org/docs/current/indexes-intro.html
   - ref: https://docs.sqlalchemy.org/en/20/tutorial/orm_data_manipulation.html
+  - ejercicio: leetcode-combine-two-tables
+  - ejercicio: leetcode-customers-who-never-order
+  - ejercicio: datalemur-sql-histogram-tweets
 - Transacciones y concurrencia `clave` `#bases-de-datos`
   protege consistencia con transacciones y reconoce bloqueos y fallos de concurrencia
   - ref: https://www.postgresql.org/docs/current/tutorial-transactions.html
@@ -100,6 +112,7 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
   - ref: https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview
   - ref: https://fastapi.tiangolo.com/tutorial/handling-errors/
+  - ejercicio: tutorials-center-fastapi-todo
 - Contratos y compatibilidad `clave` `#apis-rest`
   define entradas y respuestas con OpenAPI y evoluciona el contrato sin romper clientes
   - ref: https://fastapi.tiangolo.com/tutorial/response-model/
@@ -142,6 +155,7 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://fastapi.tiangolo.com/tutorial/sql-databases/
   - ref: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/README.md
+  - ejercicio: full-stack-open-pruebas
 - Pruebas de recorrido `clave` `#pruebas-de-software`
   verifica navegación, formularios y errores de usuario en el navegador con Playwright
   - ref: https://playwright.dev/docs/writing-tests
@@ -155,6 +169,7 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://docs.docker.com/compose/gettingstarted/
   - ref: https://docs.github.com/es/actions/tutorials/build-and-test-code/python
   - ref: https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs
+  - ejercicio: docker-compose
 - Nube `alternativa` `#ingeniería-de-datos`
   Conectar servicios en contenedores con bases administradas y configurar su operación en nube.
   - ref: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html

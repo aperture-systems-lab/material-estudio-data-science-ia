@@ -17,6 +17,7 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://fastapi.tiangolo.com/es/tutorial/
   - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://www.youtube.com/watch?v=_y9qQZXE24A
+  - ejercicio: tutorials-center-fastapi-todo
 - Git `#control-de-versiones`
   Organizar cambios en ramas y revisarlos antes de integrarlos.
   - ref: https://docs.github.com/es/get-started/using-github/hello-world
@@ -29,6 +30,9 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://huggingface.co/learn/llm-course/chapter1/6
   - ref: https://huggingface.co/learn/llm-course/es/chapter6/5
   - ref: https://ml-eafit.github.io/llms-done-right/
+  - ejercicio: deep-ml-948
+  - ejercicio: deep-ml-107
+  - ejercicio: deep-ml-2275
 - Prompting `clave`
   Diseñar instrucciones y ejemplos que produzcan respuestas coherentes con la tarea.
   - ref: https://github.com/anthropics/prompt-eng-interactive-tutorial
@@ -50,10 +54,13 @@ Construye productos con modelos de lenguaje y los lleva a producción
   Representar textos con vectores para recuperar documentos por similitud semántica.
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/02-vector-search
   - ref: https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html
+  - ejercicio: deep-ml-775
+  - ejercicio: deep-ml-1583
 - Base vectorial `clave`
   Indexar vectores y aplicar filtros para recuperar documentos relevantes con baja latencia.
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/02-vector-search
   - ref: https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/
+  - ejercicio: deep-ml-2159
 - Chunking `clave` `#aplicaciones-de-ia`
   Segmentar documentos y ajustar el solapamiento para conservar contexto útil.
   - ref: https://huggingface.co/learn/cookbook/en/advanced_rag
@@ -108,6 +115,8 @@ Construye productos con modelos de lenguaje y los lleva a producción
   mide cobertura de pasajes, fidelidad a las citas y resolución de tareas por separado
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/04-evaluation
   - ref: https://huggingface.co/learn/cookbook/en/rag_evaluation
+  - ejercicio: deep-ml-2191
+  - ejercicio: deep-ml-1583
 - Evaluación de herramientas `clave` `#aplicaciones-de-ia`
   prueba secuencias esperadas, errores y recuperación en un entorno de pruebas controlado
   - ref: https://developers.openai.com/api/docs/guides/evaluation-best-practices
@@ -138,6 +147,7 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://fastapi.tiangolo.com/deployment/docker/
   - ref: https://docs.github.com/es/actions/tutorials/build-and-test-code/python
   - ref: https://fullstackdeeplearning.com/course/2022/lecture-3-troubleshooting-and-testing/
+  - ejercicio: docker-compose
 - Observabilidad y presupuesto `clave` `#operaciones-de-aprendizaje-automático`
   registra latencia, errores, tokens y costo por solicitud sin guardar datos sensibles
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/05-monitoring

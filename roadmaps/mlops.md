@@ -33,6 +33,7 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   Registrar parámetros, métricas y artefactos para comparar y recuperar experimentos.
   - ref: https://mlflow.org/docs/latest/ml/tracking/quickstart/
   - ref: https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/02-experiment-tracking/README.md
+  - ejercicio: dtc-mlflow
 - Protocolo de comparación `clave` `#evaluación-y-despliegue-de-modelos`
   compara experimentos con datos y métricas fijas y registra resultados y costos
   - ref: https://mlflow.org/docs/latest/ml/tracking/quickstart/
@@ -62,10 +63,12 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   - ref: https://docs.docker.com/learn/paths/get-started-with-docker-containers/
   - ref: https://fastapi.tiangolo.com/deployment/docker/
   - ref: https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/04-deployment/README.md
+  - ejercicio: docker-compose
 - Kubernetes `#operaciones-de-aprendizaje-automático`
   Desplegar servicios de inferencia y ajustar réplicas según su carga.
   - ref: https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/
   - ref: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+  - ejercicio: kubernetes-scale
 - AWS `alternativa` `#entrega-de-software`
   Configurar almacenamiento y puntos de inferencia en servicios administrados de AWS.
   - ref: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
@@ -107,6 +110,7 @@ Lleva los modelos de un notebook a producción y los mantiene vivos
   mide percentiles de latencia y saturación con volúmenes representativos
   - ref: https://grafana.com/docs/k6/latest/testing-guides/api-load-testing/
   - ref: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/
+  - ejercicio: kubernetes-scale
 
 ## Despliegue
 

@@ -19,12 +19,17 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://cs50.harvard.edu/sql/weeks/0/
   - ref: https://cs50.harvard.edu/sql/weeks/1/
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
+  - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: datalemur-sql-page-with-no-likes
 
 - Álgebra lineal `clave` `#matemáticas-y-estadística`
   Usar productos punto y factorización para modelar afinidades entre usuarios e ítems.
   - ref: https://d2l.ai/chapter_preliminaries/linear-algebra.html
   - ref: https://mml-book.github.io/
   - ref: https://developers.google.com/machine-learning/recommendation/collaborative/matrix
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-9
+  - ejercicio: deep-ml-28
 
 ## Recomendación
 
@@ -36,6 +41,8 @@ Construye los sistemas que deciden qué ve cada usuario
 - Por contenido `clave` `#sistemas-de-recomendación`
   Recomendar ítems similares mediante la comparación de sus atributos.
   - ref: https://developers.google.com/machine-learning/recommendation/content-based/basics
+  - ejercicio: deep-ml-2159
+  - ejercicio: deep-ml-60
 
 - Datos de interacción y referencia `clave` `#sistemas-de-recomendación`
   Preparar señales explícitas e implícitas y calcular una referencia de popularidad por segmento.
@@ -51,6 +58,7 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://d2l.ai/chapter_recommender-systems/mf.html
   - ref: https://github.com/recommenders-team/recommenders/blob/main/examples/00_quick_start/als_movielens.ipynb
   - ref: https://github.com/recommenders-team/recommenders/blob/main/examples/02_model_collaborative_filtering/sar_deep_dive.ipynb
+  - ejercicio: deep-ml-1896
 
 - Factorización y vecinos `clave` `#sistemas-de-recomendación`
   compara vecinos y factores latentes con la misma partición de interacciones
@@ -58,6 +66,8 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://d2l.ai/chapter_recommender-systems/mf.html
   - ref: https://github.com/recommenders-team/recommenders/blob/main/examples/00_quick_start/als_movielens.ipynb
   - ref: https://github.com/recommenders-team/recommenders/blob/main/examples/02_model_collaborative_filtering/sar_deep_dive.ipynb
+  - ejercicio: deep-ml-1895
+  - ejercicio: deep-ml-1896
 
 - Arranque en frío `clave` `#sistemas-de-recomendación`
   usa perfiles, atributos o reglas de respaldo para usuarios e ítems con poca historia
@@ -73,6 +83,7 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
   - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
   - ref: https://github.com/eslopezag/estud-ia-labs
+  - ejercicio: deep-ml-1220
 
 - Two-Tower `clave` `#sistemas-de-recomendación`
   Aprender representaciones separadas de usuarios e ítems para recuperar candidatos por similitud.
@@ -93,11 +104,15 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://developers.google.com/machine-learning/recommendation/dnn/retrieval
   - ref: https://developers.google.com/machine-learning/recommendation/dnn/scoring
   - ref: https://eugeneyan.com/writing/system-design-for-discovery/
+  - ejercicio: deep-ml-2159
+  - ejercicio: deep-ml-1408
 
 - Búsqueda vectorial `clave`
   Usar Faiss para recuperar vecinos aproximados y controlar el costo de búsqueda.
   - ref: https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index
   - ref: https://github.com/facebookresearch/faiss/wiki/Indexing-1M-vectors
+  - ejercicio: deep-ml-2159
+  - ejercicio: deep-ml-1583
 
 - Cobertura y latencia `clave` `#sistemas-de-recomendación`
   mide Recall@K y latencia de recuperación al variar el índice y el tamaño del conjunto candidato
@@ -131,6 +146,8 @@ Construye los sistemas que deciden qué ve cada usuario
   - ref: https://recommenders-team.github.io/recommenders/evaluation.html
   - ref: https://www.dc.fi.udc.es/~parapar/files/pubs/valcarce_et_al_evaluating_metrics_recsys_irj_2020.pdf
   - ref: https://www.evidentlyai.com/ranking-metrics/ndcg-metric
+  - ejercicio: deep-ml-2191
+  - ejercicio: deep-ml-1408
 
 - A/B testing `clave` `#matemáticas-y-estadística`
   Medir el impacto de distintos recomendadores con experimentos controlados.

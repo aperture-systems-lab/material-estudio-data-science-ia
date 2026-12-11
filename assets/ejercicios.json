@@ -1,0 +1,856 @@
+{
+  "datalemur-duplicate-job-listings": {
+    "titulo": "Duplicate Job Listings",
+    "url": "https://datalemur.com/questions/duplicate-job-listings",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "datalemur-laptop-mobile-viewership": {
+    "titulo": "Laptop vs. Mobile Viewership",
+    "url": "https://datalemur.com/questions/laptop-mobile-viewership",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "datalemur-rolling-average-tweets": {
+    "titulo": "Tweets' Rolling Averages",
+    "url": "https://datalemur.com/questions/rolling-average-tweets",
+    "plataforma": "DataLemur",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-bloomberg-stock-min-max-1": {
+    "titulo": "FAANG Stock Min-Max (Part 1)",
+    "url": "https://datalemur.com/questions/sql-bloomberg-stock-min-max-1",
+    "plataforma": "DataLemur",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-histogram-tweets": {
+    "titulo": "Histogram of Tweets",
+    "url": "https://datalemur.com/questions/sql-histogram-tweets",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-page-with-no-likes": {
+    "titulo": "Page With No Likes",
+    "url": "https://datalemur.com/questions/sql-page-with-no-likes",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-third-transaction": {
+    "titulo": "User's Third Transaction",
+    "url": "https://datalemur.com/questions/sql-third-transaction",
+    "plataforma": "DataLemur",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "datalemur-yoy-growth-rate": {
+    "titulo": "Y-on-Y Growth Rate",
+    "url": "https://datalemur.com/questions/yoy-growth-rate",
+    "plataforma": "DataLemur",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1": {
+    "titulo": "Matrix-Vector Dot Product",
+    "url": "https://www.deep-ml.com/problems/1",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-10": {
+    "titulo": "Calculate Covariance Matrix",
+    "url": "https://www.deep-ml.com/problems/10",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-104": {
+    "titulo": "Binary Classification with Logistic Regression",
+    "url": "https://www.deep-ml.com/problems/104?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1058": {
+    "titulo": "Random Train/Validation/Test Split with Shuffling",
+    "url": "https://www.deep-ml.com/problems/1058",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-107": {
+    "titulo": "Implement Masked Self-Attention",
+    "url": "https://www.deep-ml.com/problems/107",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1220": {
+    "titulo": "Create and Inspect a Tensor",
+    "url": "https://www.deep-ml.com/problems/1220",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1233": {
+    "titulo": "Apply a 2D Convolution",
+    "url": "https://www.deep-ml.com/problems/1233",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1343": {
+    "titulo": "Parameter Groups and Freezing for Transfer Learning",
+    "url": "https://www.deep-ml.com/problems/1343?from=Probabilistic+Machine+Learning%3A+An+Introduction",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1359": {
+    "titulo": "Detect Target Leakage in a Feature Matrix",
+    "url": "https://www.deep-ml.com/problems/1359?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-14": {
+    "titulo": "Linear Regression Using Normal Equation",
+    "url": "https://www.deep-ml.com/problems/14",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1408": {
+    "titulo": "Ranking Metrics: NDCG@k, MRR and MAP@k",
+    "url": "https://www.deep-ml.com/problems/1408",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1465": {
+    "titulo": "Vectorized K-Means with Broadcasting",
+    "url": "https://www.deep-ml.com/problems/1465",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-15": {
+    "titulo": "Linear Regression Using Gradient Descent",
+    "url": "https://www.deep-ml.com/problems/15",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1583": {
+    "titulo": "MTEB-Style Scoring: nDCG@10 Retrieval, Mean(Task) and Mean(Type)",
+    "url": "https://www.deep-ml.com/problems/1583",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-16": {
+    "titulo": "Feature Scaling Implementation",
+    "url": "https://www.deep-ml.com/problems/16",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-169": {
+    "titulo": "Implement AdamW Optimizer Step",
+    "url": "https://www.deep-ml.com/problems/169",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-17": {
+    "titulo": "K-Means Clustering",
+    "url": "https://www.deep-ml.com/problems/17",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-18": {
+    "titulo": "Implement K-Fold Cross-Validation",
+    "url": "https://www.deep-ml.com/problems/18",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1895": {
+    "titulo": "Biased Matrix Factorization by SGD (Funk SVD)",
+    "url": "https://www.deep-ml.com/problems/1895?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-1896": {
+    "titulo": "Neighbourhood Collaborative Filtering: User-Based and Item-Based",
+    "url": "https://www.deep-ml.com/problems/1896?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-2": {
+    "titulo": "Transpose of a Matrix",
+    "url": "https://www.deep-ml.com/problems/2",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-20": {
+    "titulo": "Decision Tree Learning",
+    "url": "https://www.deep-ml.com/problems/20",
+    "plataforma": "Deep-ML",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "deep-ml-2159": {
+    "titulo": "Top-K Cosine Retrieval with Seen-Item Masking",
+    "url": "https://www.deep-ml.com/problems/2159?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-2183": {
+    "titulo": "GPU Memory Breakdown for Serving, Full Fine-Tuning and LoRA",
+    "url": "https://www.deep-ml.com/problems/2183",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-2191": {
+    "titulo": "Precision@K and Recall@K over a Batch of Queries",
+    "url": "https://www.deep-ml.com/problems/2191?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-2275": {
+    "titulo": "Fix the Bugs: A Tiny Transformer Language Model and Its Training Loop",
+    "url": "https://www.deep-ml.com/problems/2275",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-23": {
+    "titulo": "Softmax Activation Function Implementation",
+    "url": "https://www.deep-ml.com/problems/23",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-24": {
+    "titulo": "Single Neuron",
+    "url": "https://www.deep-ml.com/problems/24",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-242": {
+    "titulo": "Non-Maximum Suppression for Object Detection",
+    "url": "https://www.deep-ml.com/problems/242",
+    "plataforma": "Deep-ML",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "deep-ml-25": {
+    "titulo": "Single Neuron with Backpropagation",
+    "url": "https://www.deep-ml.com/problems/25",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-26": {
+    "titulo": "Implementing Basic Autograd Operations",
+    "url": "https://www.deep-ml.com/problems/26",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-277": {
+    "titulo": "Calculate AUC (Area Under ROC Curve)",
+    "url": "https://www.deep-ml.com/problems/277",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-28": {
+    "titulo": "SVD of a 2x2 Matrix",
+    "url": "https://www.deep-ml.com/problems/28",
+    "plataforma": "Deep-ML",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "deep-ml-336": {
+    "titulo": "Compute Posterior Probability using Bayes' Theorem",
+    "url": "https://www.deep-ml.com/problems/336?from=Probabilistic+Machine+Learning%3A+An+Introduction",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-34": {
+    "titulo": "One-Hot Encoding of Nominal Values",
+    "url": "https://www.deep-ml.com/problems/34",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-36": {
+    "titulo": "Calculate Accuracy Score",
+    "url": "https://www.deep-ml.com/problems/36",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-43": {
+    "titulo": "Implement Ridge Regression Loss Function",
+    "url": "https://www.deep-ml.com/problems/43",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-53": {
+    "titulo": "Implement Self-Attention Mechanism",
+    "url": "https://www.deep-ml.com/problems/53",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-54": {
+    "titulo": "Implementing a Simple RNN",
+    "url": "https://www.deep-ml.com/problems/54",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-6": {
+    "titulo": "Calculate Eigenvalues of a Matrix",
+    "url": "https://www.deep-ml.com/problems/6",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-60": {
+    "titulo": "Implement TF-IDF (Term Frequency-Inverse Document Frequency)",
+    "url": "https://www.deep-ml.com/problems/60?from=Probabilistic+Machine+Learning%3A+An+Introduction",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-70": {
+    "titulo": "Calculate Image Brightness",
+    "url": "https://www.deep-ml.com/problems/70",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-75": {
+    "titulo": "Generate a Confusion Matrix for Binary Classification",
+    "url": "https://www.deep-ml.com/problems/75",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-77": {
+    "titulo": "Calculate Performance Metrics for a Classification Model",
+    "url": "https://www.deep-ml.com/problems/77",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-775": {
+    "titulo": "Greedy Semantic Deduplication via Cosine Similarity",
+    "url": "https://www.deep-ml.com/problems/775",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-78": {
+    "titulo": "Descriptive Statistics Calculator",
+    "url": "https://www.deep-ml.com/problems/78",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-79": {
+    "titulo": "Binomial Distribution Probability",
+    "url": "https://www.deep-ml.com/problems/79?from=Probabilistic+Machine+Learning%3A+An+Introduction",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-9": {
+    "titulo": "Matrix times Matrix",
+    "url": "https://www.deep-ml.com/problems/9",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-912": {
+    "titulo": "Gradient Accumulation Over Micro-Batches",
+    "url": "https://www.deep-ml.com/problems/912?from=Becoming+an+ML+Engineer",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-948": {
+    "titulo": "Find Most Frequent Token Pair for BPE",
+    "url": "https://www.deep-ml.com/problems/948",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "deep-ml-950": {
+    "titulo": "BPE Encode Text Using Merge Table",
+    "url": "https://www.deep-ml.com/problems/950",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "docker-compose": {
+    "titulo": "Run a multi-container app with Compose",
+    "url": "https://docs.docker.com/learn/content/run-a-multi-container-app-with-compose/",
+    "plataforma": "Docker",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Docker con Compose"
+  },
+  "dtc-dbt": {
+    "titulo": "Module 4 Homework",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2025/04-analytics-engineering/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Requiere dbt y acceso a BigQuery y Cloud Storage"
+  },
+  "dtc-mlflow": {
+    "titulo": "Homework",
+    "url": "https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/cohorts/2025/02-experiment-tracking/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Python y MLflow"
+  },
+  "dtc-spark": {
+    "titulo": "Module 5 Homework",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2025/05-batch/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Apache Spark"
+  },
+  "dtc-streaming": {
+    "titulo": "Homework",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2025/06-streaming/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "avanzado",
+    "acceso": "Requiere Docker, Redpanda y PyFlink"
+  },
+  "euler-121": {
+    "titulo": "Disc Game Prize Fund",
+    "url": "https://projecteuler.net/problem=121",
+    "plataforma": "Project Euler",
+    "dificultad": "avanzado",
+    "acceso": "Cuenta gratuita para registrar la solución"
+  },
+  "euler-205": {
+    "titulo": "Dice Game",
+    "url": "https://projecteuler.net/problem=205",
+    "plataforma": "Project Euler",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para registrar la solución"
+  },
+  "euler-493": {
+    "titulo": "Under the Rainbow",
+    "url": "https://projecteuler.net/problem=493",
+    "plataforma": "Project Euler",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para registrar la solución"
+  },
+  "euler-84": {
+    "titulo": "Monopoly Odds",
+    "url": "https://projecteuler.net/problem=84",
+    "plataforma": "Project Euler",
+    "dificultad": "avanzado",
+    "acceso": "Cuenta gratuita para registrar la solución"
+  },
+  "full-stack-open-formularios": {
+    "titulo": "La Agenda Telefónica (pasos 1–5)",
+    "url": "https://fullstackopen.com/es/part2/formularios#ejercicios-26-210",
+    "plataforma": "Full Stack Open",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Node.js"
+  },
+  "full-stack-open-pruebas": {
+    "titulo": "Blog List Tests (steps 1–5)",
+    "url": "https://fullstackopen.com/en/part4/testing_the_backend#exercises-48-412",
+    "plataforma": "Full Stack Open",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Node.js y MongoDB de pruebas"
+  },
+  "full-stack-open-react": {
+    "titulo": "Course Information (steps 1–2)",
+    "url": "https://fullstackopen.com/en/part1/introduction_to_react#exercises-11-12",
+    "plataforma": "Full Stack Open",
+    "dificultad": "facil",
+    "acceso": "Requiere Node.js"
+  },
+  "hackerrank-collections-counter": {
+    "titulo": "collections.Counter()",
+    "url": "https://www.hackerrank.com/challenges/collections-counter/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-deque-stl": {
+    "titulo": "Deque-STL",
+    "url": "https://www.hackerrank.com/challenges/deque-stl/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-finding-the-percentage": {
+    "titulo": "Finding the percentage",
+    "url": "https://www.hackerrank.com/challenges/finding-the-percentage/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-list-comprehensions": {
+    "titulo": "List Comprehensions",
+    "url": "https://www.hackerrank.com/challenges/list-comprehensions/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-python-lists": {
+    "titulo": "Lists",
+    "url": "https://www.hackerrank.com/challenges/python-lists/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-re-split": {
+    "titulo": "Re.split()",
+    "url": "https://www.hackerrank.com/challenges/re-split/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-vector-sort": {
+    "titulo": "Vector-Sort",
+    "url": "https://www.hackerrank.com/challenges/vector-sort/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "hackerrank-write-a-function": {
+    "titulo": "Write a function",
+    "url": "https://www.hackerrank.com/challenges/write-a-function/problem",
+    "plataforma": "HackerRank",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "kaggle-grouping-and-sorting": {
+    "titulo": "Exercise: Grouping and Sorting",
+    "url": "https://www.kaggle.com/code/residentmario/exercise-grouping-and-sorting",
+    "plataforma": "Kaggle Learn",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para ejecutar el notebook"
+  },
+  "kaggle-handling-missing-values": {
+    "titulo": "Exercise: Handling Missing Values",
+    "url": "https://www.kaggle.com/code/alexisbcook/exercise-handling-missing-values",
+    "plataforma": "Kaggle Learn",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para ejecutar el notebook"
+  },
+  "kaggle-indexing-selecting-assigning": {
+    "titulo": "Exercise: Indexing, Selecting & Assigning",
+    "url": "https://www.kaggle.com/code/residentmario/exercise-indexing-selecting-assigning",
+    "plataforma": "Kaggle Learn",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para ejecutar el notebook"
+  },
+  "kaggle-renaming-and-combining": {
+    "titulo": "Exercise: Renaming and Combining",
+    "url": "https://www.kaggle.com/code/residentmario/exercise-renaming-and-combining",
+    "plataforma": "Kaggle Learn",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para ejecutar el notebook"
+  },
+  "kaggle-summary-functions-and-maps": {
+    "titulo": "Exercise: Summary Functions and Maps",
+    "url": "https://www.kaggle.com/code/residentmario/exercise-summary-functions-and-maps",
+    "plataforma": "Kaggle Learn",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para ejecutar el notebook"
+  },
+  "kubernetes-scale": {
+    "titulo": "Running Multiple Instances of Your App",
+    "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/",
+    "plataforma": "Kubernetes",
+    "dificultad": "intermedio",
+    "acceso": "Requiere un clúster de práctica y kubectl"
+  },
+  "leetcode-apply-transform-over-each-element-in-array": {
+    "titulo": "Apply Transform Over Each Element in Array",
+    "url": "https://leetcode.com/problems/apply-transform-over-each-element-in-array/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-array-reduce-transformation": {
+    "titulo": "Array Reduce Transformation",
+    "url": "https://leetcode.com/problems/array-reduce-transformation/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-binary-search": {
+    "titulo": "Binary Search",
+    "url": "https://leetcode.com/problems/binary-search/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-binary-tree-inorder-traversal": {
+    "titulo": "Binary Tree Inorder Traversal",
+    "url": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-building-h2o": {
+    "titulo": "Building H2O",
+    "url": "https://leetcode.com/problems/building-h2o/",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-combine-two-tables": {
+    "titulo": "Combine Two Tables",
+    "url": "https://leetcode.com/problems/combine-two-tables/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-counter": {
+    "titulo": "Counter",
+    "url": "https://leetcode.com/problems/counter/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-create-a-dataframe-from-list": {
+    "titulo": "Create a DataFrame from List",
+    "url": "https://leetcode.com/problems/create-a-dataframe-from-list/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-customers-who-never-order": {
+    "titulo": "Customers Who Never Order",
+    "url": "https://leetcode.com/problems/customers-who-never-order/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-design-hashmap": {
+    "titulo": "Design HashMap",
+    "url": "https://leetcode.com/problems/design-hashmap/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-drop-missing-data": {
+    "titulo": "Drop Missing Data",
+    "url": "https://leetcode.com/problems/drop-missing-data/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-fill-missing-data": {
+    "titulo": "Fill Missing Data",
+    "url": "https://leetcode.com/problems/fill-missing-data/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-filter-elements-from-array": {
+    "titulo": "Filter Elements from Array",
+    "url": "https://leetcode.com/problems/filter-elements-from-array/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-implement-queue-using-stacks": {
+    "titulo": "Implement Queue using Stacks",
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-merge-sorted-array": {
+    "titulo": "Merge Sorted Array",
+    "url": "https://leetcode.com/problems/merge-sorted-array/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-merge-two-sorted-lists": {
+    "titulo": "Merge Two Sorted Lists",
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-print-foobar-alternately": {
+    "titulo": "Print FooBar Alternately",
+    "url": "https://leetcode.com/problems/print-foobar-alternately/",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-print-in-order": {
+    "titulo": "Print in Order",
+    "url": "https://leetcode.com/problems/print-in-order/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-promise-time-limit": {
+    "titulo": "Promise Time Limit",
+    "url": "https://leetcode.com/problems/promise-time-limit/",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-rank-scores": {
+    "titulo": "Rank Scores",
+    "url": "https://leetcode.com/problems/rank-scores/",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-reshape-data-melt": {
+    "titulo": "Reshape Data: Melt",
+    "url": "https://leetcode.com/problems/reshape-data-melt/",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-sort-an-array": {
+    "titulo": "Sort an Array",
+    "url": "https://leetcode.com/problems/sort-an-array/",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "logicexcel-sumif": {
+    "titulo": "SUMIF Practice",
+    "url": "https://logicexcel.com/practice/60",
+    "plataforma": "LogicExcel",
+    "dificultad": "facil",
+    "acceso": "Hoja de cálculo disponible en la página"
+  },
+  "logicexcel-sumifs": {
+    "titulo": "SUMIFS Practice",
+    "url": "https://logicexcel.com/practice/61",
+    "plataforma": "LogicExcel",
+    "dificultad": "intermedio",
+    "acceso": "Hoja de cálculo disponible en la página"
+  },
+  "logicexcel-tablas-dinamicas": {
+    "titulo": "Pivot Tables 1",
+    "url": "https://logicexcel.com/practice/37",
+    "plataforma": "LogicExcel",
+    "dificultad": "facil",
+    "acceso": "Hoja descargable. Compatible con Excel web o Google Sheets"
+  },
+  "mit-finance-pset2": {
+    "titulo": "18.642 (F24): Problem Set 2",
+    "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/mit18_642_f24_pset2.pdf",
+    "plataforma": "MIT OpenCourseWare",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "mit-series-carteras": {
+    "titulo": "Problem Set 6: Time Series II and Portfolio Theory",
+    "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/9c3945082887de1e03b79092d8f06010_MIT18_S096F13_pset6.pdf",
+    "plataforma": "MIT OpenCourseWare",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "power-bi-carga": {
+    "titulo": "Exercise - Load data in Power BI Desktop",
+    "url": "https://learn.microsoft.com/en-us/training/modules/clean-data-power-bi/8-lab",
+    "plataforma": "Microsoft Learn",
+    "dificultad": "facil",
+    "acceso": "Laboratorio gratuito sujeto a cupo"
+  },
+  "power-bi-dashboards": {
+    "titulo": "Create dashboards in Power BI",
+    "url": "https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/12-create-power-bi-dashboard.html",
+    "plataforma": "Microsoft Learn",
+    "dificultad": "intermedio",
+    "acceso": "Requiere cuenta y licencia de Power BI Free"
+  },
+  "power-bi-dax-calculate": {
+    "titulo": "Use the CALCULATE function in DAX to apply filters to measures in Power BI Desktop.",
+    "url": "https://www.wiseowl.co.uk/power-bi/exercises/dax/filtering/5124/",
+    "plataforma": "Wise Owl",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Power BI Desktop"
+  },
+  "power-bi-dax-ytd": {
+    "titulo": "Year to date in DAX: TOTALYTD and DATESYTD",
+    "url": "https://daxpractice.com/dax/year-to-date",
+    "plataforma": "DAX Practice",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "power-bi-informes": {
+    "titulo": "Enhance Power BI report design",
+    "url": "https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/09-enhance-power-bi-reports.html",
+    "plataforma": "Microsoft Learn",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Power BI Desktop"
+  },
+  "power-bi-modelo": {
+    "titulo": "Configure a semantic model in Power BI",
+    "url": "https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/03-configure-semantic-model.html",
+    "plataforma": "Microsoft Learn",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Power BI Desktop"
+  },
+  "tubinga-black-scholes": {
+    "titulo": "Exercise Sheet: Solving Black-Scholes",
+    "url": "https://na.uni-tuebingen.de/ex/math_finance_ss25/Exercise_5th.pdf",
+    "plataforma": "Universidad de Tubinga",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
+  "tutorials-center-fastapi-todo": {
+    "titulo": "Project: To-do API",
+    "url": "https://tutorialscenter.com/fastapi/project-todo-api",
+    "plataforma": "Tutorials Center",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "workgym-airflow-dag": {
+    "titulo": "Your first Airflow Dag: with DAG and @dag",
+    "url": "https://theworkgym.com/airflow/first-dag/",
+    "plataforma": "The Work Gym",
+    "dificultad": "facil",
+    "acceso": "Unidad gratuita sin cuenta"
+  },
+  "workgym-airflow-dependencias": {
+    "titulo": "Task dependencies: >>, lists and chain",
+    "url": "https://theworkgym.com/airflow/task-dependencies/",
+    "plataforma": "The Work Gym",
+    "dificultad": "intermedio",
+    "acceso": "Unidad gratuita sin cuenta"
+  }
+}

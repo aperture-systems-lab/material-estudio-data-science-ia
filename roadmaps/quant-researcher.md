@@ -30,6 +30,10 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   usa proyecciones, covarianzas y descomposiciones para analizar exposiciones
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec02_1_pdf/
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec09_pdf/
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-9
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 - Cálculo y optimización restringida `clave` `#portafolios-y-optimización`
   interpreta gradientes, restricciones y sensibilidad de una solución
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
@@ -46,11 +50,14 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec04_1_pdf/
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec03/
+  - ejercicio: deep-ml-336
+  - ejercicio: euler-205
 - Estimación y dependencia `clave` `#econometría-y-series-temporales`
   estima efectos e intervalos respetando autocorrelación, heterocedasticidad y dependencia entre activos
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/
   - ref: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html
   - ref: https://bashtage.github.io/linearmodels/panel/examples/examples.html
+  - ejercicio: deep-ml-10
 - Pruebas múltiples `clave` `#investigación`
   declara hipótesis y controla falsas alarmas al comparar señales y variantes
   - ref: https://www.nber.org/papers/w20592
@@ -62,15 +69,18 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   distingue estados, información disponible y propiedades de martingala
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec05_pdf/
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec02/
+  - ejercicio: euler-84
 - Movimiento browniano y difusión `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   simula trayectorias y contrasta sus supuestos con propiedades observadas en retornos
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec14_1_pdf/
   - ref: https://www.matem.unam.mx/~geronimo/20201.html
+  - ejercicio: tubinga-black-scholes
 - Discretización y Monte Carlo `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   separa error numérico de incertidumbre de simulación con experimentos controlados
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec19_1_pdf/
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec03/
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/pages/assignments/
+  - ejercicio: tubinga-black-scholes
 
 ## Mercados financieros
 
@@ -98,6 +108,7 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/markov_regression.html
   - ref: https://mbujosab.github.io/Econometria-Aplicada/
+  - ejercicio: mit-series-carteras
 - Pronóstico y volatilidad `clave` `#econometría-y-series-temporales`
   compara referencias simples con modelos de media y varianza condicional en ventanas cronológicas
   - ref: https://otexts.com/fpppy/05-toolbox.html
@@ -171,11 +182,14 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/RiskModels.html
   - ref: https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html
   - ref: https://youtu.be/nRyf6z6qyVU
+  - ejercicio: deep-ml-10
+  - ejercicio: mit-series-carteras
 - Optimización con restricciones `clave` `#portafolios-y-optimización`
   compara pesos iguales con pesos optimizados bajo límites de concentración y rotación
   - ref: https://web.stanford.edu/~boyd/cvxbook/
   - ref: https://oikonomicon.udc.es/html/optimizacion-de-carteras-el-modelo-de-markowitz.html
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/MeanVariance.html
+  - ejercicio: mit-series-carteras
 - Atribución y estabilidad `clave` `#riesgo-financiero`
   descompón resultados simulados por fuentes de riesgo y verifica su estabilidad temporal
   - ref: https://www.bauer.uh.edu/rsusmel/phd/Fama-French_JFE93.pdf

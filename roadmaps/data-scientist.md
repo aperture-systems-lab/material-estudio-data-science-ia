@@ -13,12 +13,17 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   Escribir código modular en Python para procesar datos y entrenar modelos.
   - ref: https://programming-25.mooc.fi/
   - ref: https://docs.python.org/es/3/tutorial/
+  - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: hackerrank-write-a-function
 
 - SQL `clave` `#bases-de-datos`
   Consultar y resumir datos mediante CTE y funciones de ventana.
   - ref: https://cs50.harvard.edu/sql/weeks/1/
   - ref: https://www.postgresql.org/docs/current/queries-with.html
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
+  - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: datalemur-rolling-average-tweets
+  - ejercicio: datalemur-yoy-growth-rate
 
 - Cuadernos reproducibles `clave` `#control-de-versiones`
   separa exploración de código reutilizable y registra dependencias y versiones de datos
@@ -32,16 +37,24 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://mml-book.github.io/
   - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
   - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-2
+  - ejercicio: deep-ml-9
+  - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-28
 
 - Cálculo y optimización `clave` `#matemáticas-y-estadística`
   Relacionar derivadas y gradientes con el ajuste de parámetros y la regularización.
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://mml-book.github.io/
+  - ejercicio: deep-ml-15
 
 - Escalas y transformaciones `clave` `#programación-científica`
   Aplicar escalado, logaritmos y métodos robustos sin usar datos de prueba.
   - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
   - ref: https://scikit-learn.org/stable/common_pitfalls.html
+  - ejercicio: deep-ml-16
+  - ejercicio: deep-ml-34
 
 ## Probabilidad
 
@@ -49,11 +62,14 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   modela incertidumbre con variables aleatorias, distribuciones y momentos
   - ref: https://stat110.hsites.harvard.edu/
   - ref: https://probabilitybook.net/
+  - ejercicio: deep-ml-79
+  - ejercicio: euler-205
 
 - Probabilidad condicional y Bayes `clave` `#matemáticas-y-estadística`
   actualiza probabilidades con evidencia y revisa el efecto de las tasas base
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
   - ref: https://seeing-theory.brown.edu/es.html
+  - ejercicio: deep-ml-336
 
 - Muestreo y simulación `clave` `#matemáticas-y-estadística`
   estima variabilidad con simulaciones y reconoce sesgos de selección y representatividad
@@ -88,16 +104,22 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://aprendeconalf.es/python-manual/18-pandas.html
   - ref: https://wesmckinney.com/book/data-wrangling
   - ref: https://wesmckinney.com/book/data-aggregation
+  - ejercicio: kaggle-indexing-selecting-assigning
+  - ejercicio: kaggle-grouping-and-sorting
+  - ejercicio: leetcode-reshape-data-melt
 
 - Datos faltantes y atípicos `#limpieza-de-datos`
   Evaluar valores faltantes y atípicos según su efecto sobre los resultados.
   - ref: https://wesmckinney.com/book/data-cleaning
   - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
+  - ejercicio: leetcode-fill-missing-data
+  - ejercicio: kaggle-handling-missing-values
 
 - Uniones y trazabilidad `clave` `#limpieza-de-datos`
   controla cardinalidad, duplicados y unidades, y registra las transformaciones
   - ref: https://wesmckinney.com/book/data-wrangling
   - ref: https://coding-for-reproducible-research.github.io/CfRR_Courses/short_courses/data_science_best_practices.html
+  - ejercicio: kaggle-renaming-and-combining
 
 ## Análisis exploratorio
 
@@ -105,11 +127,14 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   examina variables, grupos y correlaciones con resúmenes y gráficos
   - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
   - ref: https://allendowney.github.io/ThinkStats/chap01.html
+  - ejercicio: deep-ml-78
+  - ejercicio: deep-ml-10
 
 - Exploración temporal `clave` `#visualización-de-datos`
   Identificar tendencias, estacionalidad y cambios antes de separar los datos por tiempo.
   - ref: https://otexts.com/fpppy/02-graphics.html
   - ref: https://otexts.com/fpppy/05-toolbox.html
+  - ejercicio: datalemur-rolling-average-tweets
 
 - Hipótesis exploratorias `clave` `#matemáticas-y-estadística`
   separa hallazgos exploratorios de hipótesis que requieren confirmación independiente
@@ -124,6 +149,10 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://cienciadedatos.net/documentos/py17-regresion-logistica-python
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch04-classification-lab.html
+  - ejercicio: deep-ml-14
+  - ejercicio: deep-ml-15
+  - ejercicio: deep-ml-104
+  - ejercicio: deep-ml-43
 
 - scikit-learn `clave` `#aprendizaje-automático`
   Construir pipelines que integren preprocesamiento y validación de modelos.
@@ -152,18 +181,24 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://scikit-learn.org/stable/common_pitfalls.html
   - ref: https://scikit-learn.org/stable/modules/cross_validation.html
   - ref: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419
+  - ejercicio: deep-ml-1058
+  - ejercicio: deep-ml-1359
 
 - Métricas y calibración `clave` `#evaluación-y-despliegue-de-modelos`
   ajusta métricas, umbrales y calibración a los costos y al desbalance del problema
   - ref: https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_curve.html
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html
   - ref: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419
+  - ejercicio: deep-ml-75
+  - ejercicio: deep-ml-77
+  - ejercicio: deep-ml-277
 
 - Validación y ajuste `clave` `#evaluación-y-despliegue-de-modelos`
   Ajustar hiperparámetros dentro de la validación y reservar una prueba independiente.
   - ref: https://scikit-learn.org/stable/modules/cross_validation.html
   - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
+  - ejercicio: deep-ml-18
 
 - Interpretabilidad `#evaluación-y-despliegue-de-modelos`
   Usar SHAP para explicar contribuciones de variables y revisar los límites de la explicación.
@@ -175,6 +210,9 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 - Reducción de dimensión y agrupamiento `clave` `#aprendizaje-automático`
   Comparar PCA y técnicas de agrupamiento para identificar grupos estables y útiles.
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html
+  - ejercicio: deep-ml-17
+  - ejercicio: deep-ml-1465
+  - ejercicio: deep-ml-28
 
 - Pronóstico `opcional` `#evaluación-y-despliegue-de-modelos`
   compara una referencia estacional con un modelo y valida por ventanas temporales
