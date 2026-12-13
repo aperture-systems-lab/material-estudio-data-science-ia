@@ -16,16 +16,19 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/01-docker-terraform/README.md
   - ejercicio: leetcode-combine-two-tables
   - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: datalemur-sql-page-with-no-likes
 - Python `clave` `#programación`
   Construir scripts reutilizables de ingesta y transformación con pruebas automatizadas.
   - ref: https://programming-25.mooc.fi/
   - ref: https://dlthub.com/docs/dlt-ecosystem/verified-sources/rest_api/basic
   - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: cs50p-back-to-the-bank
   - ejercicio: hackerrank-write-a-function
 - Terminal y Git `#control-de-versiones`
   Operar pipelines desde la terminal y registrar cambios mediante ramas y commits.
   - ref: https://missing.csail.mit.edu/2026/course-shell/
   - ref: https://www.youtube.com/watch?v=Ovxdwatt9bo
+  - ejercicio: github-skills-introduction-to-github
 
 ## Ingesta
 
@@ -45,15 +48,16 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
 
 ## Almacenamiento
 
+- Warehouse y lakehouse `clave` `#ingeniería-de-datos`
+  Elegir un almacén analítico o lakehouse según consultas, costos y evolución de tablas.
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/README.md
+  - ref: https://iceberg.apache.org/spark-quickstart/
+
 - Modelo dimensional `clave` `#ingeniería-de-datos`
   Definir granos, hechos y dimensiones para construir consultas analíticas consistentes.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
   - ref: https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/
   - ejercicio: dtc-dbt
-- Warehouse y lakehouse `clave` `#ingeniería-de-datos`
-  Elegir un almacén analítico o lakehouse según consultas, costos y evolución de tablas.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/README.md
-  - ref: https://iceberg.apache.org/spark-quickstart/
 - Formatos y particionado `clave` `#ingeniería-de-datos`
   usa formatos columnares y elige particiones según volumen y patrones de consulta
   - ref: https://duckdb.org/docs/stable/data/parquet/overview.html
@@ -99,7 +103,6 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
 
 - Eventos y particiones `clave` `#ingeniería-de-datos`
   diseña claves, retención y orden por partición para un flujo de eventos
-  - ref: https://developer.confluent.io/courses/apache-kafka/events/
   - ref: https://developer.confluent.io/courses/apache-kafka/partitions/
   - ref: https://kafka.apache.org/quickstart
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/README.md
@@ -125,9 +128,10 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - ejercicio: workgym-airflow-dependencias
 - Dependencias y backfills `clave` `#ingeniería-de-datos`
   programa DAGs con dependencias, reintentos y reprocesos por fecha
-  - ref: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html
   - ref: https://airflow.apache.org/docs/apache-airflow/stable/tutorial/taskflow.html
+  - ref: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/02-workflow-orchestration/README.md
+  - ejercicio: workgym-airflow-dag
   - ejercicio: workgym-airflow-dependencias
 - Observabilidad de flujos `clave` `#operaciones-de-aprendizaje-automático`
   mide duración, retrasos y frescura, y asigna alertas a responsables
@@ -141,6 +145,7 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   Detectar nulos, duplicados y retrasos antes de que afecten los datos publicados.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
   - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
+  - ejercicio: datalemur-duplicate-job-listings
 - Linaje y evolución de esquemas `clave` `#ingeniería-de-datos`
   documenta dependencias y valida la compatibilidad antes de publicar cambios de datos
   - ref: https://docs.getdbt.com/docs/build/documentation
@@ -148,16 +153,16 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
 - Acceso y retención `clave` `#autenticación-y-seguridad`
   aplica privilegios mínimos y define ciclos de retención para las tablas y sus respaldos
-  - ref: https://www.postgresql.org/docs/current/backup-dump.html
   - ref: https://www.postgresql.org/docs/current/user-manag.html
+  - ref: https://www.postgresql.org/docs/current/backup-dump.html
 
 ## Despliegue
 
 - Un proveedor `clave` `#entrega-de-software`
   Configurar almacenamiento, cómputo y permisos en nube con componentes portables.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/01-docker-terraform/12-terraform-overview.md
-  - ref: https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/README.md
+  - ref: https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build
 - Docker y CI/CD `clave` `#entrega-de-software`
   Empaquetar pipelines y ejecutar pruebas automáticas antes de publicar cambios.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/01-docker-terraform/09-docker-compose.md
@@ -180,12 +185,18 @@ Construye las tuberías que mueven los datos a tiempo y sin romperse
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/04-incremental-models-and-source-freshness.md
 - Pipeline completo `clave`
   Integrar lotes y eventos, orquestar reprocesos y publicar código, métricas y un plan de recuperación.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/projects/README.md
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/README.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/02-workflow-orchestration/README.md
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/README.md
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/projects/README.md
 
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver problemas de SQL y justificar decisiones de diseño de pipelines.
+  Defiende el diseño de un pipeline, sus garantías de calidad y su recuperación ante fallos.
+  - linkedin: Data Engineer
+  - ensayo: **Presentación.** En cinco minutos, muestra el recorrido de una fuente hasta el almacén. Explica tu aporte y presenta una medida de frescura, costo o tiempo de recuperación.
+  - ensayo: **Caso técnico.** Un proveedor reenvía archivos y publica correcciones fuera de orden. Diseña claves, un criterio para detectar cambios y una carga que se pueda repetir sin duplicar datos.
+  - ensayo: **Repregunta.** Se perdió el procesamiento de tres días. Explica cómo harías el backfill, cómo reconciliarías los totales y cómo mantendrías el servicio mientras lo recuperas.
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/04-incremental-models-and-source-freshness.md
+  - ref: https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html
   - ref: https://datalemur.com/questions

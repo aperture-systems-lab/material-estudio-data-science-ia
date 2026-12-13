@@ -22,7 +22,9 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://www.postgresql.org/docs/current/queries-with.html
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
   - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: leetcode-combine-two-tables
   - ejercicio: datalemur-rolling-average-tweets
+  - ejercicio: leetcode-rank-scores
   - ejercicio: datalemur-yoy-growth-rate
 
 - Cuadernos reproducibles `clave` `#control-de-versiones`
@@ -36,7 +38,6 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   Usar vectores, matrices y proyecciones para representar datos y ajustar modelos.
   - ref: https://mml-book.github.io/
   - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
-  - ref: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/
   - ejercicio: deep-ml-1
   - ejercicio: deep-ml-2
   - ejercicio: deep-ml-9
@@ -45,16 +46,11 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 
 - Cálculo y optimización `clave` `#matemáticas-y-estadística`
   Relacionar derivadas y gradientes con el ajuste de parámetros y la regularización.
-  - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://mml-book.github.io/
+  - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ejercicio: deep-ml-15
-
-- Escalas y transformaciones `clave` `#programación-científica`
-  Aplicar escalado, logaritmos y métodos robustos sin usar datos de prueba.
-  - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
-  - ref: https://scikit-learn.org/stable/common_pitfalls.html
-  - ejercicio: deep-ml-16
-  - ejercicio: deep-ml-34
+  - ejercicio: deep-ml-43
+  - ejercicio: deep-ml-25
 
 ## Probabilidad
 
@@ -75,8 +71,16 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   estima variabilidad con simulaciones y reconoce sesgos de selección y representatividad
   - ref: https://www.openintro.org/book/os/
   - ref: https://www.openintro.org/book/ims/
+  - ejercicio: mit-1805-intervalos-confianza
 
 ## Estadística
+
+- Distribuciones y relaciones `clave` `#visualización-de-datos`
+  examina variables, grupos y correlaciones con resúmenes y gráficos
+  - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
+  - ref: https://allendowney.github.io/ThinkStats/chap01.html
+  - ejercicio: deep-ml-78
+  - ejercicio: deep-ml-10
 
 - Inferencia `clave` `#matemáticas-y-estadística`
   Estimar parámetros y evaluar estimadores e intervalos de confianza.
@@ -84,6 +88,12 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/88380b735d281d54980f95fa7e88014d_MIT18_650F16_PSet3.pdf
   - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
   - ref: https://phuijse.github.io/PythonBook/contents/statistics/hypothesis.html
+  - ejercicio: mit-1805-intervalos-confianza
+
+- Remuestreo y robustez `clave` `#matemáticas-y-estadística`
+  usa bootstrap o permutaciones para comprobar la estabilidad de una conclusión
+  - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
+  - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
 
 - A/B testing `clave` `#matemáticas-y-estadística`
   Diseñar experimentos controlados con tamaño de muestra y potencia adecuados para detectar un efecto.
@@ -91,11 +101,6 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://www.statsmodels.org/stable/generated/statsmodels.stats.power.NormalIndPower.solve_power.html
   - ref: https://www.exp-platform.com/Documents/GuideControlledExperiments.pdf
   - ref: https://experimentguide.com/
-
-- Remuestreo y robustez `clave` `#matemáticas-y-estadística`
-  usa bootstrap o permutaciones para comprobar la estabilidad de una conclusión
-  - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
-  - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
 
 ## Limpieza
 
@@ -107,28 +112,39 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ejercicio: kaggle-indexing-selecting-assigning
   - ejercicio: kaggle-grouping-and-sorting
   - ejercicio: leetcode-reshape-data-melt
+  - ejercicio: kaggle-renaming-and-combining
 
 - Datos faltantes y atípicos `#limpieza-de-datos`
   Evaluar valores faltantes y atípicos según su efecto sobre los resultados.
   - ref: https://wesmckinney.com/book/data-cleaning
   - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
   - ejercicio: leetcode-fill-missing-data
+  - ejercicio: leetcode-drop-missing-data
   - ejercicio: kaggle-handling-missing-values
 
 - Uniones y trazabilidad `clave` `#limpieza-de-datos`
   controla cardinalidad, duplicados y unidades, y registra las transformaciones
   - ref: https://wesmckinney.com/book/data-wrangling
   - ref: https://coding-for-reproducible-research.github.io/CfRR_Courses/short_courses/data_science_best_practices.html
+  - ejercicio: datalemur-duplicate-job-listings
   - ejercicio: kaggle-renaming-and-combining
 
-## Análisis exploratorio
+- Particiones y fugas `clave` `#evaluación-y-despliegue-de-modelos`
+  separa entrenamiento y prueba por tiempo o grupo cuando el problema lo requiera
+  - ref: https://scikit-learn.org/stable/common_pitfalls.html
+  - ref: https://scikit-learn.org/stable/modules/cross_validation.html
+  - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html
+  - ref: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419
+  - ejercicio: deep-ml-1058
+  - ejercicio: deep-ml-1359
 
-- Distribuciones y relaciones `clave` `#visualización-de-datos`
-  examina variables, grupos y correlaciones con resúmenes y gráficos
-  - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
-  - ref: https://allendowney.github.io/ThinkStats/chap01.html
-  - ejercicio: deep-ml-78
-  - ejercicio: deep-ml-10
+- Escalas y transformaciones `clave` `#programación-científica`
+  Aplicar escalado, logaritmos y métodos robustos sin usar datos de prueba.
+  - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
+  - ref: https://scikit-learn.org/stable/common_pitfalls.html
+  - ejercicio: deep-ml-16
+
+## Análisis exploratorio
 
 - Exploración temporal `clave` `#visualización-de-datos`
   Identificar tendencias, estacionalidad y cambios antes de separar los datos por tiempo.
@@ -160,6 +176,17 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html
   - ref: https://scikit-learn.org/stable/modules/cross_validation.html
   - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
+  - ejercicio: deep-ml-16
+  - ejercicio: deep-ml-34
+  - ejercicio: deep-ml-18
+
+- Modelos de referencia `clave` `#aprendizaje-automático`
+  Comparar reglas simples, árboles y modelos lineales antes de optimizar.
+  - ref: https://scikit-learn.org/stable/modules/model_evaluation.html
+  - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
+  - ejercicio: deep-ml-14
+  - ejercicio: deep-ml-104
+  - ejercicio: deep-ml-20
 
 - Gradient boosting `clave`
   Construir modelos con XGBoost o LightGBM y controlar el sobreajuste al combinar árboles.
@@ -168,21 +195,7 @@ Convierte datos en decisiones con estadística, experimentos y modelos
   - ref: https://xgboost.readthedocs.io/en/stable/python/python_intro.html
   - ref: https://lightgbm.readthedocs.io/en/stable/Python-Intro.html
 
-- Modelos de referencia `clave` `#aprendizaje-automático`
-  Comparar reglas simples, árboles y modelos lineales antes de optimizar.
-  - ref: https://scikit-learn.org/stable/modules/model_evaluation.html
-  - ref: https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn
-
 ## Evaluación
-
-- Particiones y fugas `clave` `#evaluación-y-despliegue-de-modelos`
-  separa entrenamiento y prueba por tiempo o grupo cuando el problema lo requiera
-  - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html
-  - ref: https://scikit-learn.org/stable/common_pitfalls.html
-  - ref: https://scikit-learn.org/stable/modules/cross_validation.html
-  - ref: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419
-  - ejercicio: deep-ml-1058
-  - ejercicio: deep-ml-1359
 
 - Métricas y calibración `clave` `#evaluación-y-despliegue-de-modelos`
   ajusta métricas, umbrales y calibración a los costos y al desbalance del problema
@@ -216,8 +229,8 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 
 - Pronóstico `opcional` `#evaluación-y-despliegue-de-modelos`
   compara una referencia estacional con un modelo y valida por ventanas temporales
-  - ref: https://otexts.com/fpppy/05-toolbox.html
   - ref: https://otexts.com/fpppy/02-graphics.html
+  - ref: https://otexts.com/fpppy/05-toolbox.html
 
 - Inferencia causal `opcional` `#matemáticas-y-estadística`
   declara el efecto objetivo, los supuestos y las fuentes de confusión antes de estimarlo
@@ -261,6 +274,12 @@ Convierte datos en decisiones con estadística, experimentos y modelos
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver ejercicios de estadística, SQL y modelado a partir de casos de negocio.
+  Presenta una decisión de modelado, cuantifica su incertidumbre y explica cómo la validarías con usuarios.
+  - linkedin: Data Scientist
+  - ensayo: **Presentación.** En cinco minutos, presenta el problema, la línea base y el modelo que elegiste. Muestra un resultado fuera de muestra con su incertidumbre y explica cómo cambiaría una decisión.
+  - ensayo: **Caso técnico.** Diseña la evaluación de un modelo de abandono de clientes con pocos casos positivos. Define el horizonte, el corte temporal, la métrica y una línea base.
+  - ensayo: **Repregunta.** El modelo gana en precisión, pero el equipo solo puede contactar a 500 personas. Explica cómo elegirías el umbral y medirías el impacto frente a un grupo de control.
+  - ref: https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html
+  - ref: https://inferentialthinking.com/chapters/12/1/ab-testing/index.html
   - [Data Science Interview Prep — Aced](https://www.youtube.com/playlist?list=PLrtCHHeadkHqFEO69UiOj9BHA7pah-0fj) `Video` - `Inglés`
   - ref: https://datalemur.com/questions

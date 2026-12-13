@@ -23,6 +23,7 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://www.thoughtspot.com/sql-tutorial/sql-window-functions
   - ejercicio: datalemur-rolling-average-tweets
   - ejercicio: leetcode-rank-scores
+  - ejercicio: datalemur-sql-third-transaction
   - ejercicio: datalemur-yoy-growth-rate
 
 - Reconciliación de resultados `clave` `#bases-de-datos`
@@ -31,23 +32,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
   - ejercicio: datalemur-duplicate-job-listings
-
-## Rendimiento SQL
-
-- Rendimiento `clave` `#bases-de-datos`
-  interpreta planes de ejecución y mide el impacto de filtros, uniones y materializaciones
-  - ref: https://www.postgresql.org/docs/current/using-explain.html
-  - ref: https://docs.cloud.google.com/bigquery/docs/query-plan-explanation
-
-- Costos de consulta `clave` `#ingeniería-de-datos`
-  Medir datos escaneados y latencia para comparar costos de consultas equivalentes.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/03-bigquery-best-practices.md
-  - ref: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
-
-- Patrones de optimización `clave` `#bases-de-datos`
-  reduce recomputación y aplica particiones o índices según el motor y el patrón de acceso
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/02-partitioning-vs-clustering.md
-  - ref: https://use-the-index-luke.com/es
+  - ejercicio: leetcode-combine-two-tables
+  - ejercicio: datalemur-sql-page-with-no-likes
 
 ## Modelado
 
@@ -55,7 +41,6 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   Diseñar tablas de hechos y dimensiones para construir esquemas estrella.
   - ref: https://learn.microsoft.com/es-es/training/modules/design-dimensional-models-fabric/
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/02-facts-dimensions-and-grain.md
-  - ejercicio: power-bi-modelo
   - ejercicio: dtc-dbt
 
 - Capas `clave`
@@ -78,8 +63,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 
 - Almacén analítico `clave` `#ingeniería-de-datos`
   Distinguir cargas transaccionales y analíticas para elegir almacenamiento, cómputo y permisos.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/01-data-warehouse-and-bigquery.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/README.md
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/01-data-warehouse-and-bigquery.md
 
 - Snowflake `alternativa`
   Configurar roles y stages, y estimar costos de almacenamiento y cómputo.
@@ -91,12 +76,29 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/01-data-warehouse-and-bigquery.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/02-partitioning-vs-clustering.md
 
+## Rendimiento SQL
+
+- Rendimiento `clave` `#bases-de-datos`
+  interpreta planes de ejecución y mide el impacto de filtros, uniones y materializaciones
+  - ref: https://www.postgresql.org/docs/current/using-explain.html
+  - ref: https://docs.cloud.google.com/bigquery/docs/query-plan-explanation
+
+- Costos de consulta `clave` `#ingeniería-de-datos`
+  Medir datos escaneados y latencia para comparar costos de consultas equivalentes.
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/03-bigquery-best-practices.md
+  - ref: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+
+- Patrones de optimización `clave` `#bases-de-datos`
+  reduce recomputación y aplica particiones o índices según el motor y el patrón de acceso
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/03-data-warehouse/02-partitioning-vs-clustering.md
+  - ref: https://use-the-index-luke.com/es
+
 ## Transformación
 
 - Modelos `clave` `#ingeniería-de-datos`
   Versionar y encadenar transformaciones SQL para construir modelos reproducibles.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/03-sources-staging-and-data-marts.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/README.md
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/03-sources-staging-and-data-marts.md
   - ref: https://learn.getdbt.com/courses/dbt-fundamentals
   - ejercicio: dtc-dbt
 
@@ -111,22 +113,24 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://docs.getdbt.com/docs/build/materializations
   - ref: https://docs.getdbt.com/reference/node-selection/syntax
 
-- Git y CI `clave` `#entrega-de-software`
-  Automatizar las pruebas de dbt para revisar cambios antes de integrarlos.
-  - ref: https://docs.getdbt.com/guides/set-up-ci
-  - ref: https://docs.github.com/es/actions/tutorials/build-and-test-code/python
-
 ## Calidad de datos
 
 - Tests y docs `clave` `#ingeniería-de-datos`
   Probar tablas y documentar sus columnas, reglas y supuestos para facilitar su uso.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
   - ref: https://docs.getdbt.com/docs/build/documentation
+  - ejercicio: datalemur-duplicate-job-listings
 
 - Pruebas de frescura y contratos `clave` `#ingeniería-de-datos`
   comprueba puntualidad, esquema, unicidad y reglas críticas desde la fuente al mart
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/04-incremental-models-and-source-freshness.md
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
+  - ejercicio: datalemur-duplicate-job-listings
+
+- Git y CI `clave` `#entrega-de-software`
+  Automatizar las pruebas de dbt para revisar cambios antes de integrarlos.
+  - ref: https://docs.getdbt.com/guides/set-up-ci
+  - ref: https://docs.github.com/es/actions/tutorials/build-and-test-code/python
 
 - Incidentes de datos `clave` `#limpieza-de-datos`
   Priorizar incidentes, reconciliar resultados y comprobar que la corrección recupera la calidad.
@@ -138,8 +142,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 
 - Linaje y propiedad `clave` `#ingeniería-de-datos`
   Documentar fuentes, dependencias y responsables para identificar a los consumidores afectados por cambios.
-  - ref: https://docs.getdbt.com/docs/build/exposures
   - ref: https://docs.getdbt.com/docs/build/documentation
+  - ref: https://docs.getdbt.com/docs/build/exposures
 
 - Privacidad y permisos `clave` `#autenticación-y-seguridad`
   limita el acceso a datos sensibles y registra qué campos se pueden exponer
@@ -172,6 +176,8 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
   - ref: https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/04-create-dax-calculations.html
   - ref: https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/05-modify-dax-filter-context.html
   - ref: https://docs.getdbt.com/guides/sl-qs?step=1
+  - ejercicio: power-bi-modelo
+  - ejercicio: power-bi-dax-calculate
 
 ## Proyecto
 
@@ -190,5 +196,11 @@ Convierte el warehouse en tablas limpias, probadas y documentadas
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver consultas SQL en vivo y explicar su granularidad, rendimiento y controles de calidad.
+  Presenta un modelo analítico y defiende su granularidad, sus contratos y la definición de sus métricas.
+  - linkedin: Analytics Engineer dbt
+  - ensayo: **Presentación.** En cinco minutos, presenta un modelo de dbt desde la fuente hasta el indicador. Explica la granularidad, tu aporte y una prueba que detectó un problema real o simulado.
+  - ensayo: **Caso técnico.** Ventas registra una fila por artículo y devoluciones una por pedido. Diseña el modelo para calcular ingresos netos sin multiplicar filas y bosqueja la consulta de reconciliación.
+  - ensayo: **Repregunta.** Una fuente cambia el tipo de la clave y llega tarde al cierre. Explica qué prueba fallaría, cómo avisarías a los consumidores y cómo reprocesarías el período.
+  - ref: https://github.com/dbt-labs/jaffle_shop_duckdb
+  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/04-analytics-engineering/05-data-quality-and-model-contracts.md
   - ref: https://datalemur.com/questions

@@ -12,16 +12,18 @@ Construye productos con modelos de lenguaje y los lleva a producción
 - Python `clave` `#programación`
   Escribir componentes reutilizables en Python con clases y tipos explícitos.
   - ref: https://programming-25.mooc.fi/
+  - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: hackerrank-write-a-function
 - FastAPI `clave` `#servicios-web`
   Exponer aplicaciones mediante endpoints asíncronos y verificar sus contratos HTTP.
-  - ref: https://fastapi.tiangolo.com/es/tutorial/
-  - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://www.youtube.com/watch?v=_y9qQZXE24A
+  - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ejercicio: tutorials-center-fastapi-todo
 - Git `#control-de-versiones`
   Organizar cambios en ramas y revisarlos antes de integrarlos.
   - ref: https://docs.github.com/es/get-started/using-github/hello-world
   - ref: https://www.youtube.com/watch?v=Ovxdwatt9bo
+  - ejercicio: github-skills-introduction-to-github
 
 ## Modelos de lenguaje
 
@@ -39,9 +41,9 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/01-agentic-rag
 - Tool use `clave`
   Conectar modelos a funciones mediante argumentos validados y respuestas interpretables.
+  - ref: https://developers.openai.com/api/docs/quickstart
   - ref: https://developers.openai.com/api/docs/guides/function-calling
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/01-agentic-rag
-  - ref: https://developers.openai.com/api/docs/quickstart
 - Salidas estructuradas `clave` `#modelos-de-lenguaje`
   valida respuestas contra un esquema y registra salidas inválidas de forma reproducible
   - ref: https://fastapi.tiangolo.com/tutorial/response-model/
@@ -50,10 +52,15 @@ Construye productos con modelos de lenguaje y los lleva a producción
 
 ## Búsqueda
 
+- Chunking `clave` `#aplicaciones-de-ia`
+  Segmentar documentos y ajustar el solapamiento para conservar contexto útil.
+  - ref: https://huggingface.co/learn/cookbook/en/advanced_rag
+
 - Embeddings `clave` `#aplicaciones-de-ia`
   Representar textos con vectores para recuperar documentos por similitud semántica.
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/02-vector-search
   - ref: https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html
+  - ejercicio: deep-ml-2159
   - ejercicio: deep-ml-775
   - ejercicio: deep-ml-1583
 - Base vectorial `clave`
@@ -61,9 +68,6 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/02-vector-search
   - ref: https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/
   - ejercicio: deep-ml-2159
-- Chunking `clave` `#aplicaciones-de-ia`
-  Segmentar documentos y ajustar el solapamiento para conservar contexto útil.
-  - ref: https://huggingface.co/learn/cookbook/en/advanced_rag
 - Recuperación híbrida `opcional` `#aplicaciones-de-ia`
   compara búsqueda léxica, semántica e híbrida con consultas representativas
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/06-best-practices
@@ -84,6 +88,24 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview
   - ref: https://huggingface.co/learn/cookbook/en/rag_evaluation
   - ref: https://developers.openai.com/api/docs/guides/evaluation-best-practices
+
+## Seguridad
+
+- Guardrails `clave`
+  valida entradas, contexto y salidas, y define el manejo de errores y contenido sensible
+  - ref: https://fastapi.tiangolo.com/tutorial/body/
+  - ref: https://fastapi.tiangolo.com/tutorial/response-model/
+  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+- Permisos y privacidad `clave` `#autenticación-y-seguridad`
+  limita permisos de herramientas, protege secretos y minimiza los datos registrados
+  - ref: https://modelcontextprotocol.io/docs/develop/build-server
+  - ref: https://modelcontextprotocol.io/docs/tutorials/security/authorization
+  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+- Contenido externo no confiable `clave` `#aplicaciones-de-ia`
+  separa instrucciones de datos recuperados y exige autorización para operaciones sensibles
+  - ref: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  - ref: https://fastapi.tiangolo.com/tutorial/testing/
+  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
 
 ## Agentes
 
@@ -117,28 +139,11 @@ Construye productos con modelos de lenguaje y los lleva a producción
   - ref: https://huggingface.co/learn/cookbook/en/rag_evaluation
   - ejercicio: deep-ml-2191
   - ejercicio: deep-ml-1583
+  - ejercicio: deep-ml-1408
 - Evaluación de herramientas `clave` `#aplicaciones-de-ia`
   prueba secuencias esperadas, errores y recuperación en un entorno de pruebas controlado
   - ref: https://developers.openai.com/api/docs/guides/evaluation-best-practices
   - ref: https://github.com/DataTalksClub/llm-zoomcamp/tree/main/04-evaluation
-
-## Seguridad
-
-- Guardrails `clave`
-  valida entradas, contexto y salidas, y define el manejo de errores y contenido sensible
-  - ref: https://fastapi.tiangolo.com/tutorial/body/
-  - ref: https://fastapi.tiangolo.com/tutorial/response-model/
-  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
-- Permisos y privacidad `clave` `#autenticación-y-seguridad`
-  limita permisos de herramientas, protege secretos y minimiza los datos registrados
-  - ref: https://modelcontextprotocol.io/docs/tutorials/security/authorization
-  - ref: https://modelcontextprotocol.io/docs/develop/build-server
-  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
-- Contenido externo no confiable `clave` `#aplicaciones-de-ia`
-  separa instrucciones de datos recuperados y exige autorización para operaciones sensibles
-  - ref: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-  - ref: https://fastapi.tiangolo.com/tutorial/testing/
-  - ref: https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
 
 ## Despliegue
 
@@ -174,5 +179,10 @@ Construye productos con modelos de lenguaje y los lleva a producción
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver ejercicios de programación y justificar decisiones de diseño de sistemas.
+  Presenta una aplicación con modelos de lenguaje y demuestra cómo evalúas su calidad, costo y latencia.
+  - linkedin: AI Engineer LLM RAG
+  - ensayo: **Presentación.** En cinco minutos, muestra una aplicación RAG. Explica qué necesitaba el usuario, qué implementaste tú y cómo cambió una métrica frente a una referencia sencilla.
+  - ensayo: **Caso técnico.** Diseña un asistente que conteste sobre documentos que cambian cada semana. Dibuja ingesta, recuperación y generación, y propone pruebas para distinguir un fallo de búsqueda de uno de respuesta.
+  - ensayo: **Repregunta.** La respuesta tarda el doble y sigue citando mal. Explica qué medirías primero, qué cambio probarías y en qué casos harías que el asistente se abstenga.
+  - ref: https://developers.openai.com/api/docs/guides/evaluation-best-practices
   - ref: https://github.com/yangshun/tech-interview-handbook

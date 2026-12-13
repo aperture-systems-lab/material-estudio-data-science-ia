@@ -31,10 +31,11 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://missing.csail.mit.edu/2026/course-shell/
   - ref: https://missing.csail.mit.edu/2026/version-control/
   - ref: https://www.youtube.com/watch?v=Ovxdwatt9bo
+  - ejercicio: github-skills-introduction-to-github
 - Accesibilidad y diseño adaptable `clave` `#desarrollo-web`
   usa HTML semántico, navegación por teclado y pruebas en pantallas pequeñas
-  - ref: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
   - ref: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_forms
+  - ref: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML
   - ref: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design
 
 ## Interfaz
@@ -70,6 +71,15 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://programming-25.mooc.fi/
   - ref: https://packaging.python.org/en/latest/tutorials/packaging-projects/
   - ref: https://fastapi.tiangolo.com/async/
+  - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: hackerrank-write-a-function
+- Diseño de APIs REST `clave` `#apis-rest`
+  modelar recursos, acordar contratos HTTP y definir respuestas de error consistentes
+  - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
+  - ref: https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview
+  - ref: https://fastapi.tiangolo.com/tutorial/handling-errors/
+  - ejercicio: tutorials-center-fastapi-todo
+
 - FastAPI `clave` `#servicios-web`
   Crear APIs con validación, respuestas de error y documentación automática.
   - ref: https://fastapi.tiangolo.com/tutorial/body/
@@ -89,11 +99,11 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   Modelar relaciones en PostgreSQL y persistir datos con consultas, índices y un ORM.
   - ref: https://cs50.harvard.edu/sql/weeks/1/
   - ref: https://www.postgresql.org/docs/current/tutorial.html
-  - ref: https://www.postgresql.org/docs/current/indexes-intro.html
   - ref: https://docs.sqlalchemy.org/en/20/tutorial/orm_data_manipulation.html
   - ejercicio: leetcode-combine-two-tables
   - ejercicio: leetcode-customers-who-never-order
   - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: datalemur-sql-page-with-no-likes
 - Transacciones y concurrencia `clave` `#bases-de-datos`
   protege consistencia con transacciones y reconoce bloqueos y fallos de concurrencia
   - ref: https://www.postgresql.org/docs/current/tutorial-transactions.html
@@ -104,25 +114,22 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://alembic.sqlalchemy.org/en/latest/tutorial.html
   - ref: https://www.postgresql.org/docs/current/ddl-constraints.html
   - ref: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/README.md
+  - ref: https://www.postgresql.org/docs/current/indexes-intro.html
 
 ## APIs
 
-- Diseño de APIs REST `clave` `#apis-rest`
-  modelar recursos, acordar contratos HTTP y definir respuestas de error consistentes
-  - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
-  - ref: https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview
-  - ref: https://fastapi.tiangolo.com/tutorial/handling-errors/
-  - ejercicio: tutorials-center-fastapi-todo
 - Contratos y compatibilidad `clave` `#apis-rest`
   define entradas y respuestas con OpenAPI y evoluciona el contrato sin romper clientes
   - ref: https://fastapi.tiangolo.com/tutorial/response-model/
   - ref: https://pydantic.dev/docs/validation/latest/concepts/models/
   - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
+  - ejercicio: tutorials-center-fastapi-todo
 - Paginación e idempotencia `clave` `#apis-rest`
   diseña listados, reintentos y operaciones repetibles con códigos de estado adecuados
   - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
   - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://www.rfc-editor.org/rfc/rfc9110.html
+  - ejercicio: tutorials-center-fastapi-todo
 
 ## Seguridad
 
@@ -150,12 +157,14 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
   - ref: https://docs.pytest.org/en/stable/getting-started.html
   - ref: https://fullstackopen.com/es/part5/probando_aplicaciones_react/
   - ref: https://testing-library.com/docs/react-testing-library/example-intro/
+  - ejercicio: cs50p-back-to-the-bank
 - Pruebas de integración `clave` `#pruebas-de-software`
   prueba API, base de datos y transacciones con datos de ejemplo aislados
-  - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://fastapi.tiangolo.com/tutorial/sql-databases/
+  - ref: https://fastapi.tiangolo.com/tutorial/testing/
   - ref: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/README.md
   - ejercicio: full-stack-open-pruebas
+  - ejercicio: tutorials-center-fastapi-todo
 - Pruebas de recorrido `clave` `#pruebas-de-software`
   verifica navegación, formularios y errores de usuario en el navegador con Playwright
   - ref: https://playwright.dev/docs/writing-tests
@@ -218,6 +227,11 @@ Construye y despliega aplicaciones web con servicios Python e interfaces React
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver ejercicios de programación y explicar decisiones de diseño de sistemas web.
-  - ref: https://github.com/yangshun/tech-interview-handbook
+  Demuestra una funcionalidad de extremo a extremo y defiende el contrato, la persistencia y las pruebas.
+  - linkedin: Full Stack Engineer Python React
+  - ensayo: **Presentación.** En cinco minutos, muestra un flujo de tu aplicación desde React hasta la base de datos. Explica una decisión de diseño, tu contribución y una prueba que te dio confianza.
+  - ensayo: **Caso técnico.** Diseña un formulario que crea una reserva con una API. Describe los estados en la interfaz, el contrato de errores y cómo evitas reservas duplicadas cuando el cliente reintenta.
+  - ensayo: **Repregunta.** La petición se procesó, pero se perdió la respuesta. Explica qué verá el usuario, cómo confirmas el estado y qué prueba escribirías para reproducir el caso.
   - ref: https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design
+  - ref: https://fastapi.tiangolo.com/tutorial/testing/
+  - ref: https://github.com/yangshun/tech-interview-handbook

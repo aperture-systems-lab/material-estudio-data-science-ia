@@ -325,7 +325,7 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Recorre un informe de ventas y devoluciones con datos de muestra, comprueba cambios por periodos, filtra por producto y relaciona devoluciones con decisiones de negocio.
 
-- [Excel for Data Analytics — Luke Barousse](https://www.lukebarousse.com/excel) `Curso` - `Inglés`
+- [Excel for Data Analytics — Luke Barousse](https://www.youtube.com/watch?v=pCJ15nGFgVg) `Curso` - `Inglés`
 
   Curso con vídeo, libros de trabajo descargables y proyectos. Practica fórmulas, tablas, tablas dinámicas, Power Query y dashboards. El itinerario principal es gratuito y algunas funciones requieren una versión compatible de Excel.
 

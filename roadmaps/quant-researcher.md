@@ -13,16 +13,24 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   organiza funciones, entornos y semillas para repetir un estudio de principio a fin
   - ref: https://programming-25.mooc.fi/
   - ref: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007
+  - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: hackerrank-write-a-function
 - Datos financieros tabulares `clave` `#programación-científica`
   alinea precios, retornos y eventos por calendario sin usar revisiones futuras
   - ref: https://otexts.com/fpppy/02-graphics.html
   - ref: https://pandas.pydata.org/docs/getting_started/intro_tutorials/
   - ref: https://alfred.stlouisfed.org/help/downloaddata
+  - ejercicio: kaggle-indexing-selecting-assigning
+  - ejercicio: kaggle-renaming-and-combining
 - SQL y control de versiones `clave` `#bases-de-datos`
   extrae paneles auditables y versiona consultas, fuentes y supuestos
   - ref: https://cs50.harvard.edu/sql/weeks/0/
   - ref: https://www.postgresql.org/docs/current/tutorial-window.html
   - ref: https://git-scm.com/book/es/v2
+  - ejercicio: datalemur-sql-histogram-tweets
+  - ejercicio: leetcode-combine-two-tables
+  - ejercicio: github-skills-introduction-to-github
+  - ejercicio: datalemur-rolling-average-tweets
 
 ## Matemáticas y optimización
 
@@ -31,6 +39,7 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec02_1_pdf/
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec09_pdf/
   - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-10
   - ejercicio: deep-ml-9
   - ejercicio: deep-ml-6
   - ejercicio: deep-ml-28
@@ -38,6 +47,8 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   interpreta gradientes, restricciones y sensibilidad de una solución
   - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
   - ref: https://web.stanford.edu/~boyd/cvxbook/
+  - ejercicio: deep-ml-15
+  - ejercicio: mit-series-carteras
 - Estabilidad numérica `clave` `#matemáticas-financieras-y-procesos-estocásticos`
   detecta mal condicionamiento y comprueba errores de discretización y redondeo
   - ref: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/
@@ -57,7 +68,6 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/
   - ref: https://www.statsmodels.org/stable/generated/statsmodels.regression.linear_model.RegressionResults.get_robustcov_results.html
   - ref: https://bashtage.github.io/linearmodels/panel/examples/examples.html
-  - ejercicio: deep-ml-10
 - Pruebas múltiples `clave` `#investigación`
   declara hipótesis y controla falsas alarmas al comparar señales y variantes
   - ref: https://www.nber.org/papers/w20592
@@ -96,7 +106,6 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://arxiv.org/abs/1011.6402
 - Datos disponibles en el momento `clave` `#finanzas-cuantitativas-y-backtesting`
   distingue fechas de observación, publicación y revisión y conserva el universo histórico de activos
-  - ref: https://alfred.stlouisfed.org/
   - ref: https://alfred.stlouisfed.org/help/downloaddata
   - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
 
@@ -109,6 +118,12 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/markov_regression.html
   - ref: https://mbujosab.github.io/Econometria-Aplicada/
   - ejercicio: mit-series-carteras
+- Ventanas rodantes `clave` `#finanzas-cuantitativas-y-backtesting`
+  congela el protocolo, separa periodos y purga etiquetas solapadas si el horizonte lo exige
+  - ref: https://otexts.com/fpppy/05-toolbox.html
+  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
+  - ref: https://skforecast.org/latest/user_guides/backtesting.html
+
 - Pronóstico y volatilidad `clave` `#econometría-y-series-temporales`
   compara referencias simples con modelos de media y varianza condicional en ventanas cronológicas
   - ref: https://otexts.com/fpppy/05-toolbox.html
@@ -127,6 +142,8 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html
   - ref: https://cs229.stanford.edu/main_notes.pdf
+  - ejercicio: deep-ml-43
+  - ejercicio: deep-ml-20
 - Evaluación orientada a decisión `clave` `#evaluación-y-despliegue-de-modelos`
   contrasta error de predicción, estabilidad transversal y utilidad después de costos simulados
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
@@ -158,11 +175,6 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
 
 ## Backtesting y validación
 
-- Ventanas rodantes `clave` `#finanzas-cuantitativas-y-backtesting`
-  congela el protocolo, separa periodos y purga etiquetas solapadas si el horizonte lo exige
-  - ref: https://otexts.com/fpppy/05-toolbox.html
-  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
-  - ref: https://skforecast.org/latest/user_guides/backtesting.html
 - Sesgos y costos `clave` `#finanzas-cuantitativas-y-backtesting`
   modela comisiones, deslizamiento y rotación sin anticipación ni sesgo de supervivencia
   - ref: https://kernc.github.io/backtesting.py/doc/examples/Quick%20Start%20User%20Guide.html
@@ -213,6 +225,11 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
 ## A postularse
 
 - Entrevistas `opcional` `#matemáticas-y-estadística`
-  practica inferencia y defiende supuestos, controles de sesgo y resultados negativos
+  Defiende una hipótesis cuantitativa con supuestos, una prueba fuera de muestra y controles de sesgo.
+  - linkedin: Quantitative Researcher
+  - ensayo: **Presentación.** En cinco minutos, presenta una hipótesis y su motivación. Explica cómo construiste el universo, tu aporte y qué pasó al cambiar período, costos o especificación.
+  - ensayo: **Caso técnico.** Probaste veinte variantes de un factor y una parece estable. Diseña un protocolo para medir incertidumbre, controlar pruebas múltiples y reservar datos para una verificación final.
+  - ensayo: **Repregunta.** El efecto se concentra en activos ilíquidos. Explica cómo comprobarías si es un artefacto de los datos, del costo simulado o de la hipótesis original.
+  - [Probability & Markets — Jane Street](https://www.janestreet.com/probability-markets/) `Sitio` - `Inglés`
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
   - ref: https://youtu.be/t3W9MQxB3Wc

@@ -28,19 +28,19 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 - Fórmulas y tablas `clave` `#inteligencia-de-negocios`
   Cruzar y resumir datos con BUSCARX, SUMAR.SI.CONJUNTO y referencias de tabla.
-  - ref: https://www.lukebarousse.com/excel
+  - ref: https://www.youtube.com/watch?v=pCJ15nGFgVg
   - ejercicio: logicexcel-sumif
   - ejercicio: logicexcel-sumifs
 
 - Tablas dinámicas `clave` `#inteligencia-de-negocios`
   resumir y comparar datos por grupos sin recurrir a código
-  - ref: https://www.lukebarousse.com/excel
+  - ref: https://www.youtube.com/watch?v=pCJ15nGFgVg
   - ref: https://support.microsoft.com/es-es/excel/get-started/create-a-pivottable-to-analyze-worksheet-data
   - ejercicio: logicexcel-tablas-dinamicas
 
 - Power Query `clave` `#inteligencia-de-negocios`
   importar, unir y transformar datos de forma repetible
-  - ref: https://www.lukebarousse.com/excel
+  - ref: https://www.youtube.com/watch?v=pCJ15nGFgVg
   - ref: https://learn.microsoft.com/es-es/power-query/merge-queries-overview
   - ejercicio: power-bi-carga
 
@@ -81,11 +81,11 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 
 - Probabilidad y muestreo `clave` `#matemáticas-y-estadística`
   Evaluar la representatividad de una muestra y reconocer sesgos y variabilidad muestral.
-  - ref: https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/indice
   - ref: https://es.khanacademy.org/math/statistics-probability
   - ref: https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-2-datos-muestreo-y-variacion-de-datos-y-muestreo
   - ejercicio: deep-ml-79
   - ejercicio: euler-205
+  - ejercicio: mit-1805-intervalos-confianza
 
 - Inferencia estadística `clave` `#matemáticas-y-estadística`
   Estimar parámetros y cuantificar la incertidumbre de las conclusiones.
@@ -93,6 +93,7 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - ref: https://www.openintro.org/book/os/
   - ref: https://cienciadedatos.net/documentos/pystats04-bootstrapping-python
   - ref: https://phuijse.github.io/PythonBook/contents/statistics/hypothesis.html
+  - ejercicio: mit-1805-intervalos-confianza
 
 - Correlación y regresión
   entender relaciones sin confundir asociación con causalidad
@@ -114,6 +115,8 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - ref: https://docs.python.org/es/3/tutorial/
   - ejercicio: hackerrank-python-lists
   - ejercicio: hackerrank-finding-the-percentage
+  - ejercicio: hackerrank-list-comprehensions
+  - ejercicio: hackerrank-write-a-function
 
 - NumPy y pandas `clave` `#programación-científica`
   transformar, agrupar y combinar tablas para preparar datos de análisis
@@ -122,18 +125,14 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - ref: https://wesmckinney.com/book/data-aggregation
   - ejercicio: leetcode-create-a-dataframe-from-list
   - ejercicio: kaggle-indexing-selecting-assigning
+  - ejercicio: kaggle-grouping-and-sorting
+  - ejercicio: kaggle-renaming-and-combining
 
 - Git `#control-de-versiones`
   versionar análisis y documentar cambios
   - ref: https://git-scm.com/book/es/v2
   - ref: https://www.youtube.com/watch?v=Ovxdwatt9bo
-
-- Práctica de análisis en Python `alternativa` `id:r` `#programación-científica`
-  integra importación, transformación y resumen en un cuaderno reproducible
-  - ref: https://datacarpentry.github.io/python-ecology-lesson/
-  - ejercicio: kaggle-summary-functions-and-maps
-  - ejercicio: kaggle-grouping-and-sorting
-  - ejercicio: kaggle-renaming-and-combining
+  - ejercicio: github-skills-introduction-to-github
 
 ## Limpieza de datos
 
@@ -156,12 +155,22 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
   - ref: https://coding-for-reproducible-research.github.io/CfRR_Courses/short_courses/data_science_best_practices.html
   - ref: https://github.com/ndkn-code/online-retail-analytics/blob/main/README.md
 
+- Práctica de análisis en Python `alternativa` `id:r` `#programación-científica`
+  integra importación, transformación y resumen en un cuaderno reproducible
+  - ref: https://datacarpentry.github.io/python-ecology-lesson/
+  - ejercicio: kaggle-summary-functions-and-maps
+  - ejercicio: kaggle-grouping-and-sorting
+  - ejercicio: kaggle-renaming-and-combining
+
 ## Análisis exploratorio
 
 - Análisis exploratorio (EDA) `clave`
   estudiar distribuciones, relaciones, grupos y patrones
   - ref: https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python
   - ref: https://ds100.org/course-notes-su23/eda/eda.html
+  - ejercicio: deep-ml-78
+  - ejercicio: kaggle-summary-functions-and-maps
+  - ejercicio: deep-ml-10
 
 - Matplotlib y seaborn `clave` `#visualización-de-datos`
   Visualizar distribuciones, relaciones y tendencias mediante gráficos apropiados para cada pregunta.
@@ -258,7 +267,12 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 ## A postularse
 
 - Entrevistas `opcional`
-  Resolver ejercicios de SQL, Excel y estadística e interpretar gráficos en casos de negocio.
+  Presenta una recomendación de negocio y respáldala con una métrica bien definida y evidencia reproducible.
+  - linkedin: Data Analyst
+  - ensayo: **Presentación.** En cinco minutos, muestra una gráfica de tu portafolio. Explica qué decisión motivó el análisis, cómo definiste el indicador y qué acción recomiendas con la evidencia disponible.
+  - ensayo: **Caso técnico.** Tras un rediseño cae la conversión de móviles. Esboza una consulta SQL por dispositivo y semana, y muestra cómo validarías el denominador antes de comparar.
+  - ensayo: **Repregunta.** El indicador global empeora, pero mejora en cada segmento. Explica cómo comprobarías un cambio en la mezcla de tráfico y qué dato adicional pedirías.
+  - ref: https://github.com/ndkn-code/online-retail-analytics/blob/main/README.md
   - ref: https://datalemur.com/questions
 
 - Portafolio `clave`
@@ -270,4 +284,3 @@ Convierte datos en respuestas, indicadores y decisiones de negocio
 - Certificación PL-300 `opcional`
   Preparar la certificación de analista de Power BI mediante sus competencias de datos, modelado e informes.
   - ref: https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300
-  - ref: https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/

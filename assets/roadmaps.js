@@ -22,6 +22,8 @@ const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().rep
 const RE_RECURSO = /^\s+- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_REFERENCIA = /^\s+- ref: (https?:\/\/\S+)$/;
 const RE_EJERCICIO = /^\s+- ejercicio: ([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const RE_ENSAYO = /^\s+- ensayo: (\S.*)$/;
+const RE_LINKEDIN = /^\s+- linkedin: (\S.*)$/;
 const RE_TEMA = /^- (.+)$/;
 
 function leerRoadmap(md, id) {
@@ -75,8 +77,8 @@ function leerRoadmap(md, id) {
         seccion: marcas.find((x) => x.startsWith('#')) || '',
         desc: [],
         recursos: [],
-        referencias: [],
         ejercicios: [],
+        ensayo: [],
         etapa,
       };
       etapa.temas.push(tema);
@@ -87,9 +89,13 @@ function leerRoadmap(md, id) {
       const mr = linea.match(RE_RECURSO);
       const ref = linea.match(RE_REFERENCIA);
       const ejercicio = linea.match(RE_EJERCICIO);
+      const ensayo = linea.match(RE_ENSAYO);
+      const linkedin = linea.match(RE_LINKEDIN);
       if (mr) tema.recursos.push(Comun.clasificar({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) }));
-      else if (ref) tema.referencias.push(ref[1]);
+      else if (ref) tema.recursos.push(ref[1]);
       else if (ejercicio) tema.ejercicios.push(ejercicio[1]);
+      else if (ensayo) tema.ensayo.push(ensayo[1]);
+      else if (linkedin) etapa.linkedin = linkedin[1].trim();
       else tema.desc.push(t);
       continue;
     }
@@ -485,7 +491,7 @@ function bloqueRecursos(cont, titulo, recursos, limite = Infinity) {
   bloque.appendChild(h);
   const lista = document.createElement('div');
   lista.className = 'recursos';
-  const filas = Comun.ordenarRecursos(recursos).map((r) => [r, lista.appendChild(filaRecurso(r))]);
+  const filas = recursos.map((r) => [r, lista.appendChild(filaRecurso(r))]);
   bloque.appendChild(lista);
   return { bloque, filas, limite };
 }
@@ -569,7 +575,21 @@ function abrirTema(t) {
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
     (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
 
-  if (t.etapa === rm.postular && rm.postular.temas.length > 1) {
+  const postular = t.etapa === rm.postular;
+  if (postular && rm.postular.linkedin) {
+    const busqueda = new URL('https://www.linkedin.com/jobs/search/');
+    busqueda.searchParams.set('keywords', rm.postular.linkedin);
+    const enlace = document.createElement('a');
+    enlace.className = 'ir-material busqueda-empleo';
+    enlace.href = busqueda.href;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    enlace.append('Buscar vacantes en LinkedIn');
+    enlace.appendChild(document.createElement('small')).textContent = rm.postular.linkedin;
+    cont.appendChild(enlace);
+  }
+
+  if (postular && rm.postular.temas.length > 1) {
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Preparación profesional');
     for (const paso of rm.postular.temas) {
@@ -583,6 +603,12 @@ function abrirTema(t) {
     cont.appendChild(nav);
   }
 
+  if (postular && t.ensayo.length) {
+    const pasos = t.ensayo.map((paso) => `<li>${enLinea(paso)}</li>`).join('');
+    cont.insertAdjacentHTML('beforeend',
+      `<section><h3>Ensayo de entrevista</h3><ol class="cajon-sub ensayo-entrevista">${pasos}</ol></section>`);
+  }
+
   if (pasosDe(rm).includes(t)) {
     const marcar = document.createElement('button');
     marcar.type = 'button';
@@ -594,8 +620,8 @@ function abrirTema(t) {
 
   const bloques = [];
   const fichas = window.MATERIAL?.porUrl;
-  const compartidos = t.referencias.map((url) => fichas?.get(Comun.claveRecurso(url))).filter(Boolean);
-  const seleccion = new Map([...t.recursos, ...compartidos].map((r) => [Comun.claveRecurso(r.url), r]));
+  const recursos = t.recursos.map((r) => typeof r === 'string' ? fichas?.get(Comun.claveRecurso(r)) : r);
+  const seleccion = new Map(recursos.filter(Boolean).map((r) => [Comun.claveRecurso(r.url), r]));
   if (seleccion.size) bloques.push(bloqueRecursos(cont, 'Para este tema', [...seleccion.values()]));
 
   // El material de la web para este tema, aquí mismo.
@@ -603,7 +629,7 @@ function abrirTema(t) {
   if (seccion) {
     if (!rm.recursosSeleccionados) {
       const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
-      if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+      if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, Comun.ordenarRecursos(todos), 4));
     }
   }
   filtrarRecursosTema(cont, bloques);
@@ -618,7 +644,7 @@ function abrirTema(t) {
     cont.appendChild(a);
   }
 
-  if (!seleccion.size && !t.referencias.length && !seccion) {
+  if (!t.recursos.length && !seccion) {
     const p = document.createElement('p');
     p.className = 'tenue-texto sin-recursos';
     p.innerHTML = `¿conoces un buen recurso? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">agrégalo aquí</a>`;

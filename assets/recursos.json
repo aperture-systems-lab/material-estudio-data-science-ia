@@ -1,4 +1,7 @@
 {
+  "https://atoz.amazon/en-us/jobs/hiring-process/interview-prep/applied-scientist": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "esencial", "autor": "Amazon", "uso": "consulta"},
+  "https://www.janestreet.com/probability-markets/": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "esencial", "autor": "Jane Street", "uso": "practica"},
+  "https://www.janestreet.com/trading-interviews/": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "Jane Street", "uso": "practica"},
   "https://github.com/electronicgore/finmarkets": {"nivel": "avanzado", "acceso": "gratuito", "prioridad": "esencial", "autor": "Egor Starkov · University of Copenhagen", "uso": "formacion",
     "partes": {
       "https://www.youtube.com/watch?v=W58yBI7owRs": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "esencial", "autor": "Egor Starkov · University of Copenhagen", "uso": "formacion"}
@@ -632,7 +635,7 @@
   "https://docs.voxel51.com/tutorials/evaluate_detections.html": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "complementario", "uso": "practica", "autor": "Voxel51"},
   "https://ds100.org/course-notes-su23/eda/eda.html": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "UC Berkeley, Data 100", "uso": "formacion"},
   "https://learn.microsoft.com/es-es/power-bi/create-reports/sample-sales-returns": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "Microsoft Learn", "uso": "practica"},
-  "https://www.lukebarousse.com/excel": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "Luke Barousse", "uso": "formacion"},
+  "https://www.youtube.com/watch?v=pCJ15nGFgVg": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "Luke Barousse", "uso": "formacion"},
   "https://learn.microsoft.com/es-es/power-query/merge-queries-overview": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "esencial", "autor": "Microsoft Learn", "uso": "practica"},
   "https://cienciadedatos.net/documentos/pystats04-bootstrapping-python": {"nivel": "intermedio", "acceso": "gratuito", "prioridad": "esencial", "autor": "Joaquín Amat Rodrigo", "uso": "formacion"},
   "https://datacarpentry.github.io/python-ecology-lesson/": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial", "autor": "Data Carpentry", "uso": "practica"},

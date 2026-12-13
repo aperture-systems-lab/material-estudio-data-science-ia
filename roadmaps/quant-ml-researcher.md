@@ -14,11 +14,15 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://pandas.pydata.org/docs/getting_started/intro_tutorials/
   - ref: https://www.postgresql.org/docs/current/tutorial-window.html
   - ref: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007
+  - ejercicio: kaggle-indexing-selecting-assigning
+  - ejercicio: kaggle-renaming-and-combining
+  - ejercicio: datalemur-rolling-average-tweets
 - Calidad de datos de mercado `clave` `#limpieza-de-datos`
   trata huecos, cierres y eventos corporativos sin mezclar información de diferentes fechas
   - ref: https://www.crsp.org/wp-content/uploads/guides/CRSP_Market_Indexes_Methodology_Guide_January_2025.pdf#page=43
   - ref: https://alfred.stlouisfed.org/help/downloaddata
   - ref: https://otexts.com/fpppy/02-graphics.html
+  - ejercicio: kaggle-handling-missing-values
 - Pipelines de investigación `clave` `#ingeniería-de-datos`
   automatiza transformaciones, guarda insumos y comprueba trazabilidad por fecha de corte
   - ref: https://doc.dvc.org/start
@@ -33,7 +37,9 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html
   - ref: https://pyportfolioopt.readthedocs.io/en/stable/RiskModels.html
   - ejercicio: deep-ml-10
+  - ejercicio: deep-ml-1
   - ejercicio: deep-ml-6
+  - ejercicio: deep-ml-9
   - ejercicio: deep-ml-28
 - Gradientes y regularización `clave` `#aprendizaje-automático`
   compara objetivos y penalizaciones y revisa sensibilidad al cambio de escala
@@ -93,17 +99,50 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://otexts.com/fpppy/09-arima.html
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/stationarity_detrending_adf_kpss.html
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/markov_regression.html
+- Ventanas rodantes y separación temporal `clave` `#finanzas-cuantitativas-y-backtesting`
+  valida cronológicamente, purga etiquetas solapadas cuando aplique y reserva una prueba final
+  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
+  - ref: https://otexts.com/fpppy/05-toolbox.html
+  - ref: https://skforecast.org/latest/user_guides/backtesting.html
+
 - Referencias econométricas `clave` `#econometría-y-series-temporales`
   compara referencias ingenuas, regresiones y modelos de volatilidad con un protocolo fijo
   - ref: https://otexts.com/fpppy/05-toolbox.html
   - ref: https://arch.readthedocs.io/en/stable/univariate/univariate_volatility_forecasting.html
   - ref: https://financialriskforecasting.com/notebook/Volatility/vol.evaluation.html
+  - ejercicio: deep-ml-14
+  - ejercicio: mit-series-carteras
 - Modelos de panel `opcional` `#econometría-y-series-temporales`
   separa efectos temporales y transversales sin usar información simultánea no disponible
   - ref: https://bashtage.github.io/linearmodels/panel/examples/examples.html
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
 
+## Representación de datos financieros
+
+- Rasgos disponibles en cada fecha `clave` `#finanzas-cuantitativas-y-backtesting`
+  construye rezagos y ventanas respetando las fechas de publicación y revisión
+  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
+  - ref: https://alfred.stlouisfed.org/help/downloaddata
+  - ref: https://otexts.com/fpppy/05-toolbox.html
+- Etiquetas y horizonte de decisión `clave` `#finanzas-cuantitativas-y-backtesting`
+  define objetivos de retorno, volatilidad o ranking con un horizonte explícito y disponibilidad trazable
+  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
+  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
+  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
+
+- Señales transversales y normalización `clave` `#programación-científica`
+  ordena y escala por fecha y ajusta transformaciones solo con datos de entrenamiento
+  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
+  - ref: https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html
+  - ref: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
+  - ejercicio: deep-ml-16
 ## Machine Learning
+
+- Protocolo y modelos de referencia `clave` `#investigación`
+  registra hipótesis, métrica primaria, búsqueda de hiperparámetros y criterios de exclusión
+  - ref: https://arxiv.org/abs/2003.12206
+  - ref: https://youtu.be/t3W9MQxB3Wc
+  - ref: https://www.nber.org/papers/w20592
 
 - Regresión regularizada y árboles `clave` `#aprendizaje-automático`
   compara modelos simples con ensembles y documenta error y estabilidad fuera de muestra
@@ -111,17 +150,14 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
   - ejercicio: deep-ml-43
+  - ejercicio: deep-ml-14
   - ejercicio: deep-ml-20
-- Etiquetas y horizonte de decisión `clave` `#finanzas-cuantitativas-y-backtesting`
-  define objetivos de retorno, volatilidad o ranking con un horizonte explícito y disponibilidad trazable
-  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
-  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
-  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
 - Calibración y evaluación económica `clave` `#evaluación-y-despliegue-de-modelos`
   distingue desempeño estadístico, calibración, sensibilidad a costos y estabilidad por segmento
   - ref: https://scikit-learn.org/stable/modules/calibration.html
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
   - ref: https://financialriskforecasting.com/notebook/Volatility/vol.evaluation.html
+  - ejercicio: deep-ml-277
 
 ## Deep Learning
 
@@ -137,29 +173,12 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
   - ref: https://www.tensorflow.org/tutorials/structured_data/time_series
   - ejercicio: deep-ml-107
+  - ejercicio: deep-ml-53
 - Regularización con pocos datos `clave` `#redes-neuronales`
   controla capacidad, parada temprana y variabilidad entre semillas
   - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html
   - ref: https://www.tensorflow.org/tutorials/structured_data/time_series
-
-## Representación de datos financieros
-
-- Rasgos disponibles en cada fecha `clave` `#finanzas-cuantitativas-y-backtesting`
-  construye rezagos y ventanas respetando las fechas de publicación y revisión
-  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
-  - ref: https://alfred.stlouisfed.org/help/downloaddata
-  - ref: https://otexts.com/fpppy/05-toolbox.html
-- Señales transversales y normalización `clave` `#programación-científica`
-  ordena y escala por fecha y ajusta transformaciones solo con datos de entrenamiento
-  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
-  - ref: https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html
-  - ref: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
-- Representaciones y ablaciones `clave` `#investigación`
-  compara rasgos de precio, riesgo y eventos con ablaciones que aíslan el efecto de cada grupo
-  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
-  - ref: https://arxiv.org/abs/2003.12206
-  - ref: https://youtu.be/t3W9MQxB3Wc
 
 ## Investigación de modelos y señales
 
@@ -168,6 +187,15 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
   - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
   - ref: https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html
   - ref: https://www.tensorflow.org/tutorials/structured_data/time_series
+  - ejercicio: deep-ml-14
+  - ejercicio: deep-ml-54
+  - ejercicio: deep-ml-20
+- Representaciones y ablaciones `clave` `#investigación`
+  compara rasgos de precio, riesgo y eventos con ablaciones que aíslan el efecto de cada grupo
+  - ref: https://www.aqr.com/-/media/AQR/Documents/Journal-Articles/Empirical-Asset-Pricing-in-Machine-Learning.pdf#page=1
+  - ref: https://arxiv.org/abs/2003.12206
+  - ref: https://youtu.be/t3W9MQxB3Wc
+
 - Señales y exposiciones `clave` `#portafolios-y-optimización`
   mide persistencia, relación con factores y sensibilidad a restricciones de portafolio
   - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/the-capm-and-apt/
@@ -181,11 +209,6 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
 
 ## Validación temporal y backtesting
 
-- Ventanas rodantes y separación temporal `clave` `#finanzas-cuantitativas-y-backtesting`
-  valida cronológicamente, purga etiquetas solapadas cuando aplique y reserva una prueba final
-  - ref: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html
-  - ref: https://otexts.com/fpppy/05-toolbox.html
-  - ref: https://skforecast.org/latest/user_guides/backtesting.html
 - Fugas, supervivencia y costos `clave` `#finanzas-cuantitativas-y-backtesting`
   audita reglas de disponibilidad, universo histórico y ejecución después de comisiones y spreads
   - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
@@ -200,11 +223,6 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
 
 ## Metodología científica
 
-- Protocolo y modelos de referencia `clave` `#investigación`
-  registra hipótesis, métrica primaria, búsqueda de hiperparámetros y criterios de exclusión
-  - ref: https://arxiv.org/abs/2003.12206
-  - ref: https://youtu.be/t3W9MQxB3Wc
-  - ref: https://www.nber.org/papers/w20592
 - Ablaciones y resultados negativos `clave` `#investigación`
   aísla el aporte de cada componente y comunica incertidumbre y resultados que no se replican
   - ref: https://arxiv.org/abs/2003.12206
@@ -233,6 +251,11 @@ Investiga modelos predictivos para mercados financieros con datos disponibles en
 ## A postularse
 
 - Entrevistas `opcional` `#investigación`
-  defiende un experimento financiero y reproduce sus resultados desde un entorno limpio
+  Defiende un modelo financiero comparando su desempeño temporal y económico con una referencia simple.
+  - linkedin: Quantitative Researcher Machine Learning
+  - ensayo: **Presentación.** En cinco minutos, presenta un pronóstico o modelo de señales. Aclara cuándo estuvieron disponibles los datos y muestra una comparación contra una referencia lineal fuera de muestra.
+  - ensayo: **Caso técnico.** Define etiquetas y validación para pronosticar volatilidad a cinco días con datos multiactivo. Explica cómo evitarías solapamiento entre entrenamiento y prueba y cómo medirías estabilidad por régimen.
+  - ensayo: **Repregunta.** El modelo gana en error de pronóstico y pierde tras simular costos. Explica qué utilidad estaba optimizando y qué ablación harías para decidir si aporta valor.
+  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
   - ref: https://arxiv.org/abs/2003.12206
   - ref: https://youtu.be/t3W9MQxB3Wc

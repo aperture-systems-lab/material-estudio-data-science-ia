@@ -1,4 +1,11 @@
 {
+  "cs50p-back-to-the-bank": {
+    "titulo": "Back to the Bank",
+    "url": "https://cs50.harvard.edu/python/psets/5/test_bank/",
+    "plataforma": "CS50",
+    "dificultad": "facil",
+    "acceso": "Requiere Python y pytest"
+  },
   "datalemur-duplicate-job-listings": {
     "titulo": "Duplicate Job Listings",
     "url": "https://datalemur.com/questions/duplicate-job-listings",
@@ -496,6 +503,13 @@
     "dificultad": "facil",
     "acceso": "Requiere Node.js"
   },
+  "github-skills-introduction-to-github": {
+    "titulo": "Introduction to GitHub",
+    "url": "https://github.com/skills/introduction-to-github",
+    "plataforma": "GitHub Skills",
+    "dificultad": "facil",
+    "acceso": "Requiere cuenta de GitHub"
+  },
   "hackerrank-collections-counter": {
     "titulo": "collections.Counter()",
     "url": "https://www.hackerrank.com/challenges/collections-counter/problem",
@@ -768,6 +782,13 @@
     "plataforma": "LogicExcel",
     "dificultad": "facil",
     "acceso": "Hoja descargable. Compatible con Excel web o Google Sheets"
+  },
+  "mit-1805-intervalos-confianza": {
+    "titulo": "Class 23 in-class problems, 18.05, Spring 2022",
+    "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class23_pset.pdf#page=1",
+    "plataforma": "MIT OpenCourseWare",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
   },
   "mit-finance-pset2": {
     "titulo": "18.642 (F24): Problem Set 2",

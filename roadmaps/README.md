@@ -65,6 +65,8 @@ Las etapas se nombran por disciplina (`Programación`, `Estadística`, `Limpieza
 
 Si incluyes `## A postularse`, colócalo después de los proyectos. La web lo muestra en el nodo final y queda fuera del recuento de etapas. Usa `opcional` para los temas de entrevistas.
 
+En `Entrevistas`, incluye líneas indentadas `- ensayo: TEXTO` para la presentación, el caso técnico y la repregunta. Incluye una línea `- linkedin: PALABRAS CLAVE` con el cargo y su especialidad cuando corresponda. La web usa esas palabras para abrir la búsqueda de empleo en LinkedIn desde cualquier panel de la sección. Los materiales de preparación siguen usando `ref:` o enlaces directos clasificados.
+
 Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enlaza a una sección de la web del material
 
 Cada enlace a un recurso usa la clasificación de su URL en [`assets/recursos.json`](../assets/recursos.json). Si la temática enlazada ya contiene el recurso adecuado, basta con la referencia a la temática. Si agregas una URL nueva, regístrala siguiendo la [guía de contribución](../README.md#cómo-contribuir). La marca `clave` describe el tema de la ruta y la prioridad describe el recurso.
@@ -77,6 +79,8 @@ Para destacar una ficha de la biblioteca o una de sus partes, agrega una línea 
 ```
 
 Las rutas con una selección por conocimiento incluyen `<!-- recursos: seleccionados -->` en el encabezado. Su panel muestra los recursos enlazados o referenciados en cada tema y conserva el acceso a la biblioteca desde `#seccion`. Incluye al menos un recurso explícito en cada tema `clave` de estas rutas.
+
+El panel conserva el orden del Markdown al combinar enlaces y referencias. Coloca primero los prerrequisitos y las explicaciones conceptuales, seguidos de la práctica y la ampliación. Enlaza el curso para objetivos generales y la lección pertinente para objetivos específicos. Si varias lecciones pertenecen al mismo curso, conserva su secuencia original.
 
 Al renombrar un tema, conserva su enlace y el progreso con la marca `id:identificador-anterior`. Usa minúsculas ASCII, números y guiones y comprueba que el identificador sea único dentro de la ruta.
 

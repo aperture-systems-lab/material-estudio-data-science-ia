@@ -22,6 +22,8 @@ ENLACES = {
     'Kaggle Learn': {'kaggle.com': rf'/code/{ID}/exercise-{ID}'},
     'DataLemur': {'datalemur.com': rf'/questions/{ID}'},
     'HackerRank': {'hackerrank.com': rf'/challenges/{ID}/problem'},
+    'GitHub Skills': {'github.com': rf'/skills/{ID}'},
+    'CS50': {'cs50.harvard.edu': r'/python/psets/[0-9]+/[a-z0-9]+(?:_[a-z0-9]+)*'},
     'Project Euler': {'projecteuler.net': r'/problem=[1-9][0-9]*'},
     'Microsoft Learn': {
         'learn.microsoft.com': rf'/[a-z-]+/training/modules/{ID}/[0-9]+-{ID}',

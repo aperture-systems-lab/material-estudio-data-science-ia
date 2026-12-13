@@ -9,6 +9,11 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
 
 ## Probabilidad y cálculo mental
 
+- Cálculo bajo tiempo limitado `clave` `#matemáticas-financieras-y-procesos-estocásticos`
+  practica porcentajes, puntos básicos y conversiones de unidades con revisión posterior
+  - ref: https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html
+  - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
+
 - Esperanza y valor esperado `clave` `#matemáticas-y-estadística`
   calcula resultados esperados y reconoce cuándo la incertidumbre domina una estimación
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec04_1_pdf/
@@ -17,15 +22,9 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ejercicio: euler-121
 - Probabilidad condicional `clave` `#matemáticas-y-estadística`
   actualiza escenarios a partir de información nueva y evita confundir probabilidades inversas
-  - ref: https://stat110.hsites.harvard.edu/
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
   - ejercicio: deep-ml-336
   - ejercicio: euler-205
-- Cálculo bajo tiempo limitado `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  practica porcentajes, puntos básicos y conversiones de unidades con revisión posterior
-  - ref: https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html
-  - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
-
 ## Estadística aplicada
 
 - Estimación e incertidumbre `clave` `#matemáticas-y-estadística`
@@ -33,10 +32,13 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ref: https://phuijse.github.io/PythonBook/contents/statistics/hypothesis.html
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec08_pdf/
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/
+  - ejercicio: deep-ml-78
+  - ejercicio: mit-1805-intervalos-confianza
 - Dependencia y variabilidad `clave` `#econometría-y-series-temporales`
   contrasta autocorrelación y cambios de régimen en datos históricos
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec11-12_pdf/
   - ref: https://www.statsmodels.org/stable/examples/notebooks/generated/markov_regression.html
+  - ejercicio: mit-series-carteras
 - Diseño de experimentos `clave` `#evaluación-y-despliegue-de-modelos`
   compara hipótesis y referencias bajo un protocolo fijo y registra resultados negativos
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec08/
@@ -102,6 +104,12 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/the-capm-and-apt/
   - ref: https://otexts.com/fpppy/05-toolbox.html
   - ref: https://youtu.be/t3W9MQxB3Wc
+- Cronología y datos `clave` `#finanzas-cuantitativas-y-backtesting`
+  usa datos disponibles en cada fecha, separa periodos y evita supervivencia, anticipación y etiquetas solapadas
+  - ref: https://otexts.com/fpppy/05-toolbox.html
+  - ref: https://alfred.stlouisfed.org/help/downloaddata
+  - ref: https://www.crsp.org/wp-content/uploads/guides/CRSP_Market_Indexes_Methodology_Guide_January_2025.pdf#page=43
+
 - Familias de señales `clave` `#econometría-y-series-temporales`
   contrasta momentum y reversión con datos históricos y separa efectos de liquidez y régimen
   - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/the-capm-and-apt/
@@ -114,11 +122,6 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
 
 ## Backtesting
 
-- Cronología y datos `clave` `#finanzas-cuantitativas-y-backtesting`
-  usa datos disponibles en cada fecha, separa periodos y evita supervivencia, anticipación y etiquetas solapadas
-  - ref: https://otexts.com/fpppy/05-toolbox.html
-  - ref: https://alfred.stlouisfed.org/help/downloaddata
-  - ref: https://www.crsp.org/wp-content/uploads/guides/CRSP_Market_Indexes_Methodology_Guide_January_2025.pdf#page=43
 - Costos y capacidad `clave` `#finanzas-cuantitativas-y-backtesting`
   somete resultados a comisiones, spreads, retrasos y supuestos conservadores de ejecución
   - ref: https://www.faycaldrissi.com/files/HFT_2024___Oxford___lecture_notes_2024.pdf#page=8
@@ -181,7 +184,11 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
 ## A postularse
 
 - Entrevistas `opcional` `#matemáticas-y-estadística`
-  practica cálculo mental y justifica decisiones de ejecución y límites con escenarios de riesgo
+  Explica una decisión de ejecución simulada con probabilidades, costos y límites de riesgo.
+  - linkedin: Quantitative Trader
+  - ensayo: **Presentación.** En cinco minutos, muestra una decisión de ejecución en un mercado simulado. Explica las señales observadas, el costo frente a una referencia y el límite que habría detenido la operación.
+  - ensayo: **Caso técnico.** En un escenario simulado, una acción produce 12 puntos con probabilidad 0,4 y pierde 5 puntos en caso contrario. Calcula el valor esperado tras un costo fijo de 2 puntos y explica cómo verificarías los supuestos.
+  - ensayo: **Repregunta.** Se duplica el spread y la profundidad baja a la mitad. Explica cómo cambiarían tu métrica de ejecución, la exposición y el criterio de detención en la simulación.
+  - [Trading Interviews y simulación — Jane Street](https://www.janestreet.com/trading-interviews/) `Sitio` - `Inglés`
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
-  - ref: https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html
   - ref: https://www.bis.org/publications/fx-execution-algorithms-and-market-functioning
