@@ -1,4 +1,4 @@
-// Rutas por cargo · Aperture
+// Rutas profesionales · Aperture
 // El árbol de familias se define en roadmaps/jerarquia.json y cada ruta se lee de su Markdown.
 // Cada tema enlaza su sección del material y cada sección dice en qué rutas aparece.
 
@@ -12,6 +12,7 @@ let ROADMAPS = [];
 let actual = null; // roadmap abierto
 let temaAbierto = null;
 let ultimoFoco = null;
+let EJERCICIOS = {};
 
 // Id de cada tema, sin tildes. Va en los enlaces #ruta/cargo/tema y en el avance guardado: no cambiarlo.
 const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().replace(/\s+/g, '-');
@@ -20,6 +21,9 @@ const slug = (t) => plano(t.trim()).replace(/[^\p{L}\p{N} _-]/gu, '').trim().rep
 
 const RE_RECURSO = /^\s+- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_REFERENCIA = /^\s+- ref: (https?:\/\/\S+)$/;
+const RE_EJERCICIO = /^\s+- ejercicio: ([a-z0-9]+(?:-[a-z0-9]+)*)$/;
+const RE_ENSAYO = /^\s+- ensayo: (\S.*)$/;
+const RE_LINKEDIN = /^\s+- linkedin: (\S.*)$/;
 const RE_TEMA = /^- (.+)$/;
 
 function leerRoadmap(md, id) {
@@ -41,6 +45,7 @@ function leerRoadmap(md, id) {
       rm.robot = { oficios: robot[1].split(/\s+/).filter(Boolean), objeto: robot[2] || '' };
       continue;
     }
+    if (t === '<!-- recursos: seleccionados -->') { rm.recursosSeleccionados = true; continue; }
     if (t.startsWith('<!--')) continue;
 
     if (linea.startsWith('# ')) { rm.titulo = linea.slice(2).trim(); continue; }
@@ -72,7 +77,8 @@ function leerRoadmap(md, id) {
         seccion: marcas.find((x) => x.startsWith('#')) || '',
         desc: [],
         recursos: [],
-        referencias: [],
+        ejercicios: [],
+        ensayo: [],
         etapa,
       };
       etapa.temas.push(tema);
@@ -82,8 +88,14 @@ function leerRoadmap(md, id) {
     if (tema && /^\s{2,}/.test(linea)) {
       const mr = linea.match(RE_RECURSO);
       const ref = linea.match(RE_REFERENCIA);
+      const ejercicio = linea.match(RE_EJERCICIO);
+      const ensayo = linea.match(RE_ENSAYO);
+      const linkedin = linea.match(RE_LINKEDIN);
       if (mr) tema.recursos.push(Comun.clasificar({ titulo: mr[1], url: mr[2], ...tipoEIdiomas(mr[3]) }));
-      else if (ref) tema.referencias.push(ref[1]);
+      else if (ref) tema.recursos.push(ref[1]);
+      else if (ejercicio) tema.ejercicios.push(ejercicio[1]);
+      else if (ensayo) tema.ensayo.push(ensayo[1]);
+      else if (linkedin) etapa.linkedin = linkedin[1].trim();
       else tema.desc.push(t);
       continue;
     }
@@ -362,7 +374,8 @@ function pintarRoadmap(rm) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'fin-boton';
-    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span><span class="fin-sub">prepara la entrevista</span>';
+    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>' +
+      `<span class="fin-sub">${rm.postular.temas.length > 1 ? 'prepara la postulación' : 'prepara la entrevista'}</span>`;
     b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
     rm.postular.temas.forEach((t) => { t.el = b; });
     fin.appendChild(b);
@@ -478,9 +491,44 @@ function bloqueRecursos(cont, titulo, recursos, limite = Infinity) {
   bloque.appendChild(h);
   const lista = document.createElement('div');
   lista.className = 'recursos';
-  const filas = Comun.ordenarRecursos(recursos).map((r) => [r, lista.appendChild(filaRecurso(r))]);
+  const filas = recursos.map((r) => [r, lista.appendChild(filaRecurso(r))]);
   bloque.appendChild(lista);
   return { bloque, filas, limite };
+}
+
+const DIFICULTADES = { facil: 'Fácil', intermedio: 'Intermedio', avanzado: 'Avanzado' };
+const ORDEN_DIFICULTAD = Object.keys(DIFICULTADES);
+
+function pintarEjercicios(cont, ids) {
+  const ejercicios = ids
+    .filter((id) => Object.hasOwn(EJERCICIOS, id))
+    .map((id) => EJERCICIOS[id])
+    .sort((a, b) => ORDEN_DIFICULTAD.indexOf(a.dificultad) - ORDEN_DIFICULTAD.indexOf(b.dificultad));
+  if (!ejercicios.length) return;
+
+  const bloque = cont.appendChild(document.createElement('section'));
+  bloque.appendChild(document.createElement('h3')).textContent = 'Ejercicios prácticos';
+  const lista = bloque.appendChild(document.createElement('ul'));
+  lista.className = 'ejercicios';
+  for (const ejercicio of ejercicios) {
+    const enlace = lista.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    enlace.className = 'ejercicio';
+    enlace.href = ejercicio.url;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    const titulo = enlace.appendChild(document.createElement('span'));
+    titulo.className = 'recurso-titulo';
+    titulo.textContent = ejercicio.titulo;
+    const datos = enlace.appendChild(document.createElement('span'));
+    datos.className = 'ejercicio-datos';
+    datos.appendChild(document.createElement('span')).textContent = ejercicio.plataforma;
+    const nivel = datos.appendChild(document.createElement('span'));
+    nivel.className = `dificultad ${ejercicio.dificultad}`;
+    nivel.textContent = DIFICULTADES[ejercicio.dificultad];
+    if (ejercicio.acceso !== 'Abierto') {
+      datos.appendChild(document.createElement('span')).textContent = ejercicio.acceso;
+    }
+  }
 }
 
 function filtrarRecursosTema(cont, bloques) {
@@ -527,6 +575,40 @@ function abrirTema(t) {
     `<h2 id="cajonTitulo">${escapar(t.titulo)}</h2>` +
     (t.sub ? `<p class="cajon-sub">${enLinea(t.sub)}</p>` : '');
 
+  const postular = t.etapa === rm.postular;
+  if (postular && rm.postular.linkedin) {
+    const busqueda = new URL('https://www.linkedin.com/jobs/search/');
+    busqueda.searchParams.set('keywords', rm.postular.linkedin);
+    const enlace = document.createElement('a');
+    enlace.className = 'ir-material busqueda-empleo';
+    enlace.href = busqueda.href;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener';
+    enlace.append('Buscar vacantes en LinkedIn');
+    enlace.appendChild(document.createElement('small')).textContent = rm.postular.linkedin;
+    cont.appendChild(enlace);
+  }
+
+  if (postular && rm.postular.temas.length > 1) {
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', 'Preparación profesional');
+    for (const paso of rm.postular.temas) {
+      if (paso === t) continue;
+      const enlace = document.createElement('a');
+      enlace.className = 'ir-material';
+      enlace.href = enlaceRuta(rm, paso);
+      enlace.textContent = paso.titulo;
+      nav.appendChild(enlace);
+    }
+    cont.appendChild(nav);
+  }
+
+  if (postular && t.ensayo.length) {
+    const pasos = t.ensayo.map((paso) => `<li>${enLinea(paso)}</li>`).join('');
+    cont.insertAdjacentHTML('beforeend',
+      `<section><h3>Ensayo de entrevista</h3><ol class="cajon-sub ensayo-entrevista">${pasos}</ol></section>`);
+  }
+
   if (pasosDe(rm).includes(t)) {
     const marcar = document.createElement('button');
     marcar.type = 'button';
@@ -538,15 +620,22 @@ function abrirTema(t) {
 
   const bloques = [];
   const fichas = window.MATERIAL?.porUrl;
-  const compartidos = t.referencias.map((url) => fichas?.get(Comun.claveRecurso(url))).filter(Boolean);
-  const seleccion = new Map([...t.recursos, ...compartidos].map((r) => [Comun.claveRecurso(r.url), r]));
+  const recursos = t.recursos.map((r) => typeof r === 'string' ? fichas?.get(Comun.claveRecurso(r)) : r);
+  const seleccion = new Map(recursos.filter(Boolean).map((r) => [Comun.claveRecurso(r.url), r]));
   if (seleccion.size) bloques.push(bloqueRecursos(cont, 'Para este tema', [...seleccion.values()]));
 
   // El material de la web para este tema, aquí mismo.
   const seccion = t.seccion && window.MATERIAL?.secciones.find((s) => `#${s.id}` === t.seccion);
   if (seccion) {
-    const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
-    if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, todos, 4));
+    if (!rm.recursosSeleccionados) {
+      const todos = [...seccion.items, ...seccion.extra].filter((r) => !seleccion.has(Comun.claveRecurso(r.url)));
+      if (todos.length) bloques.push(bloqueRecursos(cont, `Del material: ${seccion.titulo}`, Comun.ordenarRecursos(todos), 4));
+    }
+  }
+  filtrarRecursosTema(cont, bloques);
+  pintarEjercicios(cont, t.ejercicios);
+
+  if (seccion) {
     const a = document.createElement('a');
     a.className = 'ir-material';
     a.href = t.seccion;
@@ -554,9 +643,8 @@ function abrirTema(t) {
       `<span class="cuenta">${seccion.items.length + seccion.extra.length} recursos</span>`;
     cont.appendChild(a);
   }
-  filtrarRecursosTema(cont, bloques);
 
-  if (!seleccion.size && !t.referencias.length && !seccion) {
+  if (!t.recursos.length && !seccion) {
     const p = document.createElement('p');
     p.className = 'tenue-texto sin-recursos';
     p.innerHTML = `¿conoces un buen recurso? <a href="${REPO}/edit/main/roadmaps/${rm.id}.md" target="_blank" rel="noopener">agrégalo aquí</a>`;
@@ -842,7 +930,12 @@ async function prepararTest(rutas) {
 
 async function iniciar() {
   try {
-    const [indice] = await Promise.all([texto('roadmaps/jerarquia.json'), Comun.clasificacion]);
+    const catalogo = texto('assets/ejercicios.json').then(JSON.parse).catch((e) => {
+      console.error(e);
+      return {};
+    });
+    const [indice, ejercicios] = await Promise.all([texto('roadmaps/jerarquia.json'), catalogo, Comun.clasificacion]);
+    EJERCICIOS = ejercicios;
     const jerarquia = JSON.parse(indice);
     const leidos = await Promise.all(idsDeRutas(jerarquia).map(async (id) => {
       try { return leerRoadmap(await texto(`roadmaps/${id}.md`), id); } catch (e) { console.error(e); return null; }

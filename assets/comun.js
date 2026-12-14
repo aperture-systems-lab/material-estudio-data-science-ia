@@ -5,12 +5,13 @@ const Comun = (() => {
   const REPO = 'https://github.com/aperture-systems-lab/material-estudio-data-science-ia';
   const TIPOS = { Curso: '#33c9d6', Video: '#ff5a61', Libro: '#f5b94d', Repo: '#c79bff', Sitio: '#5fb0ff', Paper: '#4fd6a0', Charla: '#33c9d6' };
   const ATRIBUTOS = {
+    uso: { formacion: 'Formación', practica: 'Práctica', consulta: 'Consulta', datos: 'Datos' },
     nivel: { principiante: 'Principiante', intermedio: 'Intermedio', avanzado: 'Avanzado' },
     acceso: { gratuito: 'Gratuito', parcial: 'Parcialmente gratuito', pago: 'De pago' },
     prioridad: { esencial: 'Esencial', complementario: 'Complementario' },
   };
   const NIVELES = Object.keys(ATRIBUTOS.nivel);
-  const FILTROS = { tipo: 'Tipo', idioma: 'Idioma', nivel: 'Nivel', acceso: 'Acceso', prioridad: 'Prioridad' };
+  const FILTROS = { tipo: 'Tipo', idioma: 'Idioma', nivel: 'Nivel', acceso: 'Acceso', prioridad: 'Prioridad', uso: 'Uso' };
 
   const escapar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -103,10 +104,15 @@ const Comun = (() => {
   }
   const json = (url) => fetch(url, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   let CLASIFICACION = {};
-  const clasificacion = json('assets/recursos.json').then((datos) => { CLASIFICACION = datos; });
+  const clasificacion = json('assets/recursos.json').then((datos) => {
+    CLASIFICACION = Object.assign(datos, ...Object.values(datos).map((ficha) => ficha.partes));
+  });
 
   const claveRecurso = (url) => typeof CLASIFICACION[url] === 'string' ? CLASIFICACION[url] : url;
-  const clasificar = (r) => Object.assign(r, CLASIFICACION[claveRecurso(r.url)] || {});
+  function clasificar(r) {
+    const { partes, ...atributos } = CLASIFICACION[claveRecurso(r.url)] || {};
+    return Object.assign(r, atributos);
+  }
   const nivelDe = (r) => NIVELES.includes(r.nivel) ? NIVELES.indexOf(r.nivel) : NIVELES.length;
   const ordenarRecursos = (recursos) => [...recursos].sort((a, b) =>
     nivelDe(a) - nivelDe(b) || Number(b.prioridad === 'esencial') - Number(a.prioridad === 'esencial'));
@@ -144,6 +150,6 @@ const Comun = (() => {
     return div;
   }
 
-  return { REPO, TIPOS, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenes, imagenDe, foto,
+  return { REPO, TIPOS, ATRIBUTOS, escapar, enLinea, plano, dominio, tags, tipoEIdiomas, etiquetas, texto, IMAGENES, imagenes, imagenDe, foto,
     atributos, esCharla, serieRecurso, clasificacion, clasificar, claveRecurso, ordenarRecursos, controlesRecursos };
 })();

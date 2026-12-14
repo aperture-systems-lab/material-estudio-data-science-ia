@@ -37,6 +37,9 @@ jobs:
       - name: Verificar el test vocacional
         run: node scripts/verificar_test_vocacional.mjs
 
+      - name: Verificar los ejercicios de las rutas
+        run: python scripts/verificar_ejercicios.py
+
       - name: Buscar imágenes de portada
         run: python scripts/imagenes.py
 

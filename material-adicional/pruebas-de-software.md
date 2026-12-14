@@ -4,6 +4,10 @@
 
   Referencia pública sobre instalación, ejecución y depuración de pruebas de navegador.
 
-- [Pruebas de aplicaciones React — Full Stack Open](https://fullstackopen.com/es/part5/) `Curso` - `Español`
+  - [Playwright: escribir pruebas de recorrido](https://playwright.dev/docs/writing-tests) `Sitio` - `Inglés`
 
-  Lecciones y ejercicios abiertos sobre pruebas de componentes y de extremo a extremo. La traducción alterna algunos apartados en inglés.
+    Enseña a navegar, interactuar mediante localizadores y comprobar el estado de la interfaz con aserciones que esperan condiciones.
+
+- [React Testing Library: pruebas desde la perspectiva del usuario](https://testing-library.com/docs/react-testing-library/example-intro/) `Sitio` - `Inglés`
+
+  Ejemplo ejecutable que localiza elementos de la interfaz y comprueba sus respuestas a interacciones. Se puede aplicar a formularios y mensajes de error.

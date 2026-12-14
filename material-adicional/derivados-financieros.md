@@ -1,5 +1,9 @@
 # Derivados financieros — Material adicional
 
-- [Finance Theory I — MIT OpenCourseWare](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/) `Curso` - `Inglés`
+- [Options Basics — Options Industry Council](https://www.optionseducation.org/optionsoverview/options-basics) `Sitio` - `Inglés`
 
-  Clases y diapositivas abiertas. Los módulos de futuros y opciones cubren valoración y perfiles de pago.
+  Material introductorio del OIC sobre estructura de contratos de opciones, acompañado de una referencia de sensibilidades.
+
+  - [OIC: volatilidad y griegas](https://www.optionseducation.org/advancedconcepts/volatility-the-greeks) `Sitio` - `Inglés`
+
+    Consulta sensibilidades del precio a subyacente, volatilidad, tiempo y tasas.

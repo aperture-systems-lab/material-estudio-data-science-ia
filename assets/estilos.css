@@ -193,6 +193,11 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 .tarjeta h3 { margin: 0; font-size: 14.5px; line-height: 1.4; font-weight: 700; }
 .tarjeta h3 a { color: var(--texto); text-decoration: none; }
 .tarjeta h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.partes-recurso { position: relative; z-index: 2; color: var(--tenue); font-size: 12px; }
+.partes-recurso summary { cursor: pointer; color: var(--texto); }
+.partes-recurso ul { padding-inline-start: 18px; margin: 6px 0 0; }
+.partes-recurso li + li { margin-block-start: 8px; }
+.partes-recurso a { color: var(--texto); }
 .tarjeta:hover h3 a { color: var(--texto); text-decoration: underline; }
 .desc { margin: 0; font-size: 12.5px; color: var(--tenue); }
 .desc a { position: relative; z-index: 2; }

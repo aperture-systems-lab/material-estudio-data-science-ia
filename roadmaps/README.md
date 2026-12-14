@@ -1,4 +1,4 @@
-# Roadmaps por cargo
+# Rutas profesionales
 
 Rutas de aprendizaje armadas con lo que piden vacantes reales, **[míralas en la web](https://aperture-systems-lab.github.io/material-estudio-data-science-ia/#rutas)**, junto al material
 
@@ -65,22 +65,40 @@ Las etapas se nombran por disciplina (`Programación`, `Estadística`, `Limpieza
 
 Si incluyes `## A postularse`, colócalo después de los proyectos. La web lo muestra en el nodo final y queda fuera del recuento de etapas. Usa `opcional` para los temas de entrevistas.
 
+En `Entrevistas`, incluye líneas indentadas `- ensayo: TEXTO` para la presentación, el caso técnico y la repregunta. Incluye una línea `- linkedin: PALABRAS CLAVE` con el cargo y su especialidad cuando corresponda. La web usa esas palabras para abrir la búsqueda de empleo en LinkedIn desde cualquier panel de la sección. Los materiales de preparación siguen usando `ref:` o enlaces directos clasificados.
+
 Las marcas de un tema son `clave`, `opcional` y `alternativa`, y `#seccion` enlaza a una sección de la web del material
 
 Cada enlace a un recurso usa la clasificación de su URL en [`assets/recursos.json`](../assets/recursos.json). Si la temática enlazada ya contiene el recurso adecuado, basta con la referencia a la temática. Si agregas una URL nueva, regístrala siguiendo la [guía de contribución](../README.md#cómo-contribuir). La marca `clave` describe el tema de la ruta y la prioridad describe el recurso.
 
-Para destacar una ficha concreta de la biblioteca dentro de un tema, agrega una línea indentada `- ref: URL` debajo de su descripción. El sitio reutiliza el título, la clasificación, la procedencia y los enlaces asociados de la ficha. Ejemplo real del tema «Patrones de agentes» de AI Engineer.
+Para destacar una ficha de la biblioteca o una de sus partes, agrega una línea indentada `- ref: URL` debajo de la descripción del tema. Usa la URL exacta del capítulo, módulo o laboratorio cuando enseñe el conocimiento. El sitio abre ese enlace y reutiliza su título y clasificación. Ejemplo real del tema «Patrones de agentes» de AI Engineer.
 
 ```md
 - Patrones de agentes `clave` `#aplicaciones-de-ia`
   - ref: https://github.com/eslopezag/demo-rag-agentico
 ```
 
+Las rutas con una selección por conocimiento incluyen `<!-- recursos: seleccionados -->` en el encabezado. Su panel muestra los recursos enlazados o referenciados en cada tema y conserva el acceso a la biblioteca desde `#seccion`. Incluye al menos un recurso explícito en cada tema `clave` de estas rutas.
+
+El panel conserva el orden del Markdown al combinar enlaces y referencias. Coloca primero los prerrequisitos y las explicaciones conceptuales, seguidos de la práctica y la ampliación. Enlaza el curso para objetivos generales y la lección pertinente para objetivos específicos. Si varias lecciones pertenecen al mismo curso, conserva su secuencia original.
+
 Al renombrar un tema, conserva su enlace y el progreso con la marca `id:identificador-anterior`. Usa minúsculas ASCII, números y guiones y comprueba que el identificador sea único dentro de la ruta.
 
 El robot lleva oficios (`casco`, `gafas`, `grafica`, `corbatin`, `lapiz`, `audifonos`, `lupa`, `llave`, `birrete`) y un objeto al lado (`barras`, `campana`, `tuberia`, `computador`, `contenedores`, `papers`, `estante`, `camara`, `robotito`)
 
 Si agregas un canal o una playlist de YouTube, corre `python scripts/imagenes.py` para guardar su miniatura
+
+### Ejercicios prácticos
+
+Las fichas de práctica se guardan en [`assets/ejercicios.json`](../assets/ejercicios.json). Cada ficha contiene `titulo`, `url`, `plataforma`, `dificultad` (`facil`, `intermedio`, `avanzado`) y `acceso`. En el Markdown, agrega una línea indentada por ejercicio. Ejemplo de Data Scientist.
+
+```md
+- Álgebra lineal `clave` `#matemáticas-y-estadística`
+  - ejercicio: deep-ml-1
+  - ejercicio: deep-ml-6
+```
+
+Reutiliza los identificadores entre rutas. Enlaza a tareas concretas y comprueba sus condiciones de acceso antes de incorporarlas. El panel ordena las tarjetas por dificultad y muestra la sección cuando hay ejercicios. Sus enlaces son independientes de los filtros de formación y del botón de progreso. Ejecuta `python scripts/verificar_ejercicios.py` para validar fichas y asociaciones.
 
 ## Cómo agregar rutas y categorías al árbol
 
