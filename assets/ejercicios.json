@@ -6,6 +6,34 @@
     "dificultad": "facil",
     "acceso": "Requiere Python y pytest"
   },
+  "cs50p-cookie-jar": {
+    "titulo": "Cookie Jar",
+    "url": "https://cs50.harvard.edu/python/psets/8/jar/",
+    "plataforma": "CS50",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Python y pytest"
+  },
+  "cs50p-fuel-gauge": {
+    "titulo": "Fuel Gauge",
+    "url": "https://cs50.harvard.edu/python/psets/3/fuel/",
+    "plataforma": "CS50",
+    "dificultad": "facil",
+    "acceso": "Requiere Python"
+  },
+  "cs50p-pizza-py": {
+    "titulo": "Pizza Py",
+    "url": "https://cs50.harvard.edu/python/psets/6/pizza/",
+    "plataforma": "CS50",
+    "dificultad": "intermedio",
+    "acceso": "Requiere Python"
+  },
+  "datalemur-completed-trades": {
+    "titulo": "Cities With Completed Trades",
+    "url": "https://datalemur.com/questions/completed-trades",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
   "datalemur-duplicate-job-listings": {
     "titulo": "Duplicate Job Listings",
     "url": "https://datalemur.com/questions/duplicate-job-listings",
@@ -25,6 +53,13 @@
     "url": "https://datalemur.com/questions/rolling-average-tweets",
     "plataforma": "DataLemur",
     "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-avg-review-ratings": {
+    "titulo": "Average Review Ratings",
+    "url": "https://datalemur.com/questions/sql-avg-review-ratings",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
     "acceso": "Abierto"
   },
   "datalemur-sql-bloomberg-stock-min-max-1": {
@@ -53,6 +88,13 @@
     "url": "https://datalemur.com/questions/sql-third-transaction",
     "plataforma": "DataLemur",
     "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "datalemur-sql-well-paid-employees": {
+    "titulo": "Well Paid Employees",
+    "url": "https://datalemur.com/questions/sql-well-paid-employees",
+    "plataforma": "DataLemur",
+    "dificultad": "facil",
     "acceso": "Abierto"
   },
   "datalemur-yoy-growth-rate": {
@@ -202,6 +244,13 @@
     "dificultad": "intermedio",
     "acceso": "Abierto"
   },
+  "deep-ml-19": {
+    "titulo": "Principal Component Analysis (PCA) Implementation",
+    "url": "https://www.deep-ml.com/problems/19",
+    "plataforma": "Deep-ML",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
   "deep-ml-2": {
     "titulo": "Transpose of a Matrix",
     "url": "https://www.deep-ml.com/problems/2",
@@ -314,6 +363,13 @@
     "dificultad": "facil",
     "acceso": "Abierto"
   },
+  "deep-ml-4": {
+    "titulo": "Calculate Mean by Row or Column",
+    "url": "https://www.deep-ml.com/problems/4",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
   "deep-ml-43": {
     "titulo": "Implement Ridge Regression Loss Function",
     "url": "https://www.deep-ml.com/problems/43",
@@ -333,6 +389,13 @@
     "url": "https://www.deep-ml.com/problems/54",
     "plataforma": "Deep-ML",
     "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "deep-ml-55": {
+    "titulo": "2D Translation Matrix",
+    "url": "https://www.deep-ml.com/problems/55",
+    "plataforma": "Deep-ML",
+    "dificultad": "facil",
     "acceso": "Abierto"
   },
   "deep-ml-6": {
@@ -433,12 +496,68 @@
     "dificultad": "intermedio",
     "acceso": "Requiere dbt y acceso a BigQuery y Cloud Storage"
   },
+  "dtc-de-docker-sql": {
+    "titulo": "Module 1 Homework: Docker & SQL",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2025/01-docker-terraform/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "dtc-de-warehouse": {
+    "titulo": "Module 3 Homework: Data Warehouse",
+    "url": "https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/cohorts/2025/03-data-warehouse/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "dtc-llm-agents": {
+    "titulo": "Module Homework: Agents",
+    "url": "https://github.com/DataTalksClub/llm-zoomcamp/blob/main/cohorts/2025/0a-agents/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "dtc-llm-eval": {
+    "titulo": "Module 3 Homework: Evaluation",
+    "url": "https://github.com/DataTalksClub/llm-zoomcamp/blob/main/cohorts/2025/03-evaluation/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "dtc-llm-intro": {
+    "titulo": "Module 1 Homework: Introduction to RAG",
+    "url": "https://github.com/DataTalksClub/llm-zoomcamp/blob/main/cohorts/2025/01-intro/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "dtc-llm-vector-search": {
+    "titulo": "Module 2 Homework: Vector Search",
+    "url": "https://github.com/DataTalksClub/llm-zoomcamp/blob/main/cohorts/2025/02-vector-search/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
   "dtc-mlflow": {
     "titulo": "Homework",
     "url": "https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/cohorts/2025/02-experiment-tracking/homework.md",
     "plataforma": "DataTalks.Club",
     "dificultad": "intermedio",
     "acceso": "Requiere Python y MLflow"
+  },
+  "dtc-mlops-deployment": {
+    "titulo": "Module 4 Homework: Deployment",
+    "url": "https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/cohorts/2025/04-deployment/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
+  "dtc-mlops-monitoring": {
+    "titulo": "Module 5 Homework: Monitoring",
+    "url": "https://github.com/DataTalksClub/mlops-zoomcamp/blob/main/cohorts/2025/05-monitoring/homework.md",
+    "plataforma": "DataTalks.Club",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
   },
   "dtc-spark": {
     "titulo": "Module 5 Homework",
@@ -503,12 +622,33 @@
     "dificultad": "facil",
     "acceso": "Requiere Node.js"
   },
+  "github-skills-hello-github-actions": {
+    "titulo": "Hello GitHub Actions",
+    "url": "https://github.com/skills/hello-github-actions",
+    "plataforma": "GitHub Skills",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
   "github-skills-introduction-to-github": {
     "titulo": "Introduction to GitHub",
     "url": "https://github.com/skills/introduction-to-github",
     "plataforma": "GitHub Skills",
     "dificultad": "facil",
     "acceso": "Requiere cuenta de GitHub"
+  },
+  "github-skills-review-pull-requests": {
+    "titulo": "Review Pull Requests",
+    "url": "https://github.com/skills/review-pull-requests",
+    "plataforma": "GitHub Skills",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "github-skills-secure-code-game": {
+    "titulo": "Secure Code Game",
+    "url": "https://github.com/skills/secure-code-game",
+    "plataforma": "GitHub Skills",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
   },
   "hackerrank-collections-counter": {
     "titulo": "collections.Counter()",
@@ -671,6 +811,13 @@
     "dificultad": "facil",
     "acceso": "Cuenta gratuita para enviar respuestas"
   },
+  "leetcode-department-top-three-salaries": {
+    "titulo": "Department Top Three Salaries",
+    "url": "https://leetcode.com/problems/department-top-three-salaries",
+    "plataforma": "LeetCode",
+    "dificultad": "avanzado",
+    "acceso": "Abierto"
+  },
   "leetcode-design-hashmap": {
     "titulo": "Design HashMap",
     "url": "https://leetcode.com/problems/design-hashmap/",
@@ -705,6 +852,13 @@
     "plataforma": "LeetCode",
     "dificultad": "facil",
     "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-lru-cache": {
+    "titulo": "LRU Cache",
+    "url": "https://leetcode.com/problems/lru-cache",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
   },
   "leetcode-merge-sorted-array": {
     "titulo": "Merge Sorted Array",
@@ -755,12 +909,40 @@
     "dificultad": "facil",
     "acceso": "Cuenta gratuita para enviar respuestas"
   },
+  "leetcode-rising-temperature": {
+    "titulo": "Rising Temperature",
+    "url": "https://leetcode.com/problems/rising-temperature",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "leetcode-second-highest-salary": {
+    "titulo": "Second Highest Salary",
+    "url": "https://leetcode.com/problems/second-highest-salary",
+    "plataforma": "LeetCode",
+    "dificultad": "intermedio",
+    "acceso": "Abierto"
+  },
   "leetcode-sort-an-array": {
     "titulo": "Sort an Array",
     "url": "https://leetcode.com/problems/sort-an-array/",
     "plataforma": "LeetCode",
     "dificultad": "intermedio",
     "acceso": "Cuenta gratuita para enviar respuestas"
+  },
+  "leetcode-two-sum": {
+    "titulo": "Two Sum",
+    "url": "https://leetcode.com/problems/two-sum",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Abierto"
+  },
+  "leetcode-valid-parentheses": {
+    "titulo": "Valid Parentheses",
+    "url": "https://leetcode.com/problems/valid-parentheses",
+    "plataforma": "LeetCode",
+    "dificultad": "facil",
+    "acceso": "Abierto"
   },
   "logicexcel-sumif": {
     "titulo": "SUMIF Practice",

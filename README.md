@@ -85,17 +85,17 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 
+- [CS50’s Introduction to Programming with Python (CS50P) — Harvard](https://cs50.harvard.edu/python/) `Curso` - `Inglés`
+
+  Curso abierto de Harvard con clases, notas y ejercicios autocorregibles sobre funciones, excepciones, pruebas unitarias y programación orientada a objetos en Python.
+
 - [Python Programming MOOC 2025 — Universidad de Helsinki](https://programming-25.mooc.fi/) `Curso` - `Inglés`
 
   Material y ejercicios de programación básica y avanzada disponibles de forma abierta. El curso acredita por separado.
 
-  - [Python, parte 7: módulos y archivos](https://programming-25.mooc.fi/part-7/) `Curso` - `Inglés`
+- [Curso completo de Python desde cero — MoureDev](https://www.youtube.com/watch?v=Kp4Mvapo5kc) `Video` - `Español`
 
-    Practica módulos, números aleatorios, fechas y manejo de archivos con ejercicios autocorregibles de la edición 2025.
-
-- [Curso de PYTHON desde CERO (Completo)](https://www.youtube.com/watch?v=nKPbfIU442g&t=1s) `Video` - `Español`
-
-  Python desde cero en un solo video, sin conocimientos previos. Del canal **Soy Dalto**.
+  Curso práctico en español desde fundamentos hasta clases, módulos y manejo de errores, con repositorio de código y ejercicios.
 
 [Ver más material](material-adicional/programacion.md)
 
@@ -124,10 +124,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
   - [The Missing Semester: Git y control de versiones](https://missing.csail.mit.edu/2026/version-control/) `Curso` - `Inglés`
 
     Practica commits, ramas e inspección del historial y explica el modelo de datos de Git.
-
-- [Flujo Hello World — GitHub Docs](https://docs.github.com/es/get-started/using-github/hello-world) `Sitio` - `Español`
-
-  Práctica guiada de ramas y pull requests. El ejercicio requiere una cuenta gratuita.
 
 [Ver más material](material-adicional/control-de-versiones.md)
 
@@ -189,21 +185,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Consulta oficial con un tutorial de SQL relacional y capítulos para estudiar ventanas, CTE y planes de ejecución.
 
-  - [Tutorial de ventanas de PostgreSQL — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/tutorial-window.html) `Sitio` - `Inglés`
-
-    Tutorial breve con una tabla salarial que explica particiones, orden y marcos de ventana a partir de resultados concretos.
-
-  - [CTEs y consultas WITH — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/queries-with.html) `Sitio` - `Inglés`
-
-    Guía con consultas WITH de ventas, jerarquías recursivas y efectos de materializar expresiones comunes.
-
   - [Interpretar planes con EXPLAIN en PostgreSQL — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/using-explain.html) `Sitio` - `Inglés`
 
     Capítulo de EXPLAIN y EXPLAIN ANALYZE con planes de filtros, índices, ordenamientos y uniones, estimaciones y mediciones observadas.
-
-  - [PostgreSQL: roles y privilegios](https://www.postgresql.org/docs/current/user-manag.html) `Sitio` - `Inglés`
-
-    Explica roles, pertenencia y privilegios sobre objetos. Permite separar cuentas de carga, lectura y administración.
 
   - [PostgreSQL: respaldar y restaurar con un volcado SQL](https://www.postgresql.org/docs/current/backup-dump.html) `Sitio` - `Inglés`
 
@@ -213,21 +197,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Practica agrupar cambios con transacciones, recuperar un punto de restauración e impedir cambios parciales.
 
-  - [PostgreSQL: aislamiento y concurrencia](https://www.postgresql.org/docs/current/transaction-iso.html) `Sitio` - `Inglés`
-
-    Explica niveles de aislamiento, efectos de transacciones simultáneas y cuándo una operación debe reintentarse.
-
   - [PostgreSQL: restricciones e integridad relacional](https://www.postgresql.org/docs/current/ddl-constraints.html) `Sitio` - `Inglés`
 
     Referencia con SQL para claves, unicidad, restricciones de comprobación e integridad referencial.
-
-  - [PostgreSQL: índices y su utilidad](https://www.postgresql.org/docs/current/indexes-intro.html) `Sitio` - `Inglés`
-
-    Explica cómo un índice acelera consultas, y cómo la carga de cambios y los patrones de uso afectan la decisión.
-
-  - [PostgreSQL: particionamiento de tablas](https://www.postgresql.org/docs/current/ddl-partitioning.html) `Sitio` - `Inglés`
-
-    Documenta particiones por rango y poda de particiones para datos de eventos.
 
   - [PostgreSQL: crear, poblar y consultar tablas SQL](https://www.postgresql.org/docs/current/tutorial-sql.html) `Sitio` - `Inglés`
 
@@ -249,17 +221,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Catálogo de insumos para el proyecto de datos abiertos. Revisa metadatos, entidad, fecha, licencia y formatos del conjunto elegido.
 
-- [Datos de viajes de taxi de Nueva York — TLC](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) `Sitio` - `Inglés`
-
-  Archivos Parquet mensuales, diccionarios y zonas. Empieza con un intervalo acotado. El proyecto de certificación de Data Engineering Zoomcamp pide elegir otros datos.
-
 - [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés`
 
   Datasets con notebooks públicos de la comunidad para aprender. *Recomendado por Datogami.*
-
-- [Catálogo de datos abiertos de España](https://datos.gob.es/es/catalogo/conjuntos-datos) `Sitio` - `Español`
-
-  Datos públicos de distintas administraciones. Cada ficha indica formato y condiciones de reutilización.
 
 [Ver más material](material-adicional/conjuntos-de-datos.md)
 
@@ -288,10 +252,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [Data 100: limpieza y análisis exploratorio — UC Berkeley, Data 100](https://ds100.org/course-notes-su23/eda/eda.html) `Curso` - `Inglés`
 
   Capítulo con datos reales que comprueba estructura, granularidad, alcance, temporalidad y calidad antes de interpretar resultados.
-
-- [Codificando Bits — Limpieza de datos con Python y pandas](https://www.youtube.com/watch?v=bGnD1Ki7j-g) `Video` - `Español`
-
-  Los pasos principales de limpieza con pandas sobre datos reales. *Recomendado por Datogami.*
 
 [Ver más material](material-adicional/limpieza-de-datos.md)
 
@@ -349,10 +309,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Introductorio. Ejercicios para interpretar una matriz de confusión, elegir umbrales y razonar sobre clases desbalanceadas.
 
-  - [Redes neuronales — Google for Developers](https://developers.google.com/machine-learning/crash-course/neural-networks?hl=es-419) `Curso` - `Español`
-
-    Introductorio. Lección con ejercicios sobre capas ocultas, activaciones y entrenamiento. Se practica sin contratar un servicio de nube.
-
 - [Dot CSV — Aprende Inteligencia Artificial](https://www.youtube.com/playlist?list=PL-Ogd76BhmcC_E2RjgIIJZd1DQdYHcVf0) `Video` - `Español`
 
   serie de Carlos Santana que arranca desde qué es el machine learning: aprendizaje supervisado y no supervisado, modelos y regresión lineal
@@ -360,6 +316,10 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [Kaggle Learn — Intro to Machine Learning](https://www.kaggle.com/learn/intro-to-machine-learning) `Curso` - `Inglés`
 
   curso corto e interactivo: tu primer modelo, validación, overfitting y random forest, con notebooks en el navegador
+
+- [Machine Learning — StatQuest with Josh Starmer](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) `Video` - `Inglés`
+
+  Explicaciones visuales paso a paso sobre regresión, validación cruzada, árboles, gradient boosting y métricas de clasificación.
 
 [Ver más material](material-adicional/aprendizaje-automatico.md)
 
@@ -409,25 +369,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Documentación con ejemplos de Python para leer imágenes, transformar color, filtrar, interpolar y aplicar operadores morfológicos.
 
-  - [OpenCV-Python: recorrido de tutoriales](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html) `Sitio` - `Inglés`
-
-    Índice formativo de ejemplos Python sobre carga, transformaciones, filtros y operaciones sobre imágenes.
-
-  - [OpenCV: conversiones de espacio de color](https://docs.opencv.org/4.x/df/d9d/tutorial_py_colorspaces.html) `Sitio` - `Inglés`
-
-    Convierte entre BGR, gris y HSV y usa umbrales de color en un ejemplo.
-
   - [OpenCV: suavizado y filtros](https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html) `Sitio` - `Inglés`
 
     Compara promedio, gaussiano, mediana y bilateral con imágenes y código reproducible.
-
-  - [OpenCV: transformaciones geométricas](https://docs.opencv.org/4.x/da/d6e/tutorial_py_geometric_transformations.html) `Sitio` - `Inglés`
-
-    Aplica escalado, rotación, transformación afín y perspectiva y explora interpolación con ejemplos.
-
-  - [OpenCV: morfología matemática](https://docs.opencv.org/4.x/d9/d61/tutorial_py_morphological_ops.html) `Sitio` - `Inglés`
-
-    Muestra erosión, dilatación, apertura y cierre para limpiar máscaras y detectar estructuras.
 
 - [Python y OpenCV — Universidad Miguel Hernández](https://umh1782.umh.es/python/) `Curso` - `Español`
 
@@ -453,10 +397,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Libro gratuito para trabajar con corpus y sentar las bases del procesamiento de texto en Python.
 
-  - [NLTK, capítulo 3: procesamiento de texto crudo](https://www.nltk.org/book/ch03.html) `Libro` - `Inglés`
-
-    Practica Unicode, expresiones regulares, limpieza y segmentación sobre texto.
-
 [Ver más material](material-adicional/procesamiento-de-lenguaje-natural.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
@@ -477,14 +417,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Ejemplo de similitud basada en rasgos mediante producto punto.
 
-  - [Filtrado colaborativo](https://developers.google.com/machine-learning/recommendation/collaborative/basics) `Curso` - `Inglés`
-
-    Desarrolla afinidad a partir de interacciones entre usuarios e ítems y explica qué señales faltan con datos escasos.
-
-  - [Factorización matricial](https://developers.google.com/machine-learning/recommendation/collaborative/matrix) `Curso` - `Inglés`
-
-    Descompone una matriz de preferencias en embeddings y explica el objetivo sobre observaciones conocidas.
-
   - [Recuperación de candidatos](https://developers.google.com/machine-learning/recommendation/dnn/retrieval) `Curso` - `Inglés`
 
     Explica cómo seleccionar candidatos de un catálogo grande para reducir el trabajo de ranking.
@@ -501,10 +433,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Analiza cuándo un ranking por frecuencia es una referencia fuerte y cómo afectan los cambios temporales a la comparación.
 
-- [Fugas temporales en la evaluación de recomendadores — Yitong Ji, Aixin Sun, Jie Zhang y Chenliang Li](https://arxiv.org/abs/2010.11060) `Paper` - `Inglés`
-
-  Compara particiones que respetan o cruzan la cronología global y mide el efecto de usar ítems e interacciones futuras.
-
 [Ver más material](material-adicional/sistemas-de-recomendacion.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
@@ -513,25 +441,13 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## Evaluación y despliegue de modelos
 
-- [Crear una aplicación de datos en Streamlit — Proyecto Streamlit](https://docs.streamlit.io/get-started/tutorials/create-an-app) `Sitio` - `Inglés`
-
-  Tutorial con código para ejecutar una aplicación de datos y convertir resultados reproducibles en una interfaz.
-
 - [scikit-learn — guía de usuario y ejemplos](https://scikit-learn.org/stable/user_guide.html) `Sitio` - `Inglés`
 
   Documentación oficial con una guía temática y ejemplos ejecutables de preparación, evaluación, calibración y selección de modelos.
 
-  - [Prevenir fugas y preprocesamiento inconsistente — Proyecto scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html) `Sitio` - `Inglés`
-
-    Ejemplos ejecutables de preprocesamiento inconsistente y fuga de datos. Compara código correcto e incorrecto y aplica un pipeline.
-
   - [Construir variables con un ColumnTransformer y un pipeline — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html) `Sitio` - `Inglés`
 
     Ejemplo ejecutable con Titanic. Imputa y escala variables numéricas, codifica variables categóricas y ajusta el flujo completo sin mezclar entrenamiento y prueba.
-
-  - [Validación cruzada — scikit-learn](https://scikit-learn.org/stable/modules/cross_validation.html) `Sitio` - `Inglés`
-
-    Referencia oficial para validar estimadores con particiones estratificadas, por grupos y temporales.
 
   - [Visualizar las particiones de validación cruzada — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html) `Sitio` - `Inglés`
 
@@ -541,10 +457,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Ejecuta y compara validación cruzada anidada y no anidada para observar el sesgo al utilizar los mismos datos para seleccionar y evaluar.
 
-  - [Métricas y puntuación — scikit-learn](https://scikit-learn.org/stable/modules/model_evaluation.html) `Sitio` - `Inglés`
-
-    Referencia abierta para elegir métricas y funciones de puntuación según la tarea.
-
   - [Graficar y evaluar calibración de probabilidades — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_curve.html) `Sitio` - `Inglés`
 
     Ejemplo reproducible que compara curvas de calibración antes y después de ajustar probabilidades y estudia el efecto sobre Brier y log loss.
@@ -552,14 +464,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
   - [Ajustar el umbral de clasificación según costos — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html) `Sitio` - `Inglés`
 
     Ejemplo de ajuste del umbral con costos de error y validación. Contrasta el umbral por defecto con un umbral que cambia la decisión de negocio.
-
-  - [scikit-learn: calibración de probabilidades](https://scikit-learn.org/stable/modules/calibration.html) `Sitio` - `Inglés`
-
-    Explica diagramas de confiabilidad, calibradores y separación de datos al ajustar probabilidades.
-
-  - [scikit-learn: F1, macro, micro y por clase](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html) `Sitio` - `Inglés`
-
-    Explica la fórmula y el efecto de los promedios con ejemplos multiclase y multietiqueta.
 
   - [scikit-learn: conteos y TF-IDF para texto](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) `Sitio` - `Inglés`
 
@@ -573,17 +477,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Construye curvas precisión-exhaustividad a partir de puntuaciones y compara agregación micro con resultados por etiqueta. Traslada el procedimiento a un conjunto de validación para elegir un umbral por etiqueta.
 
-  - [scikit-learn: Validación mediante TimeSeriesSplit](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html) `Sitio` - `Inglés`
-
-    Define particiones cronológicas y una separación entre entrenamiento y prueba.
-
   - [scikit-learn: Variables rezagadas y predicción cronológica](https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html) `Sitio` - `Inglés`
 
     Ejemplo ejecutable que muestra la diferencia entre partición aleatoria y cronológica.
-
-  - [scikit-learn: Covarianza regularizada con Ledoit-Wolf](https://scikit-learn.org/stable/modules/generated/sklearn.covariance.LedoitWolf.html) `Sitio` - `Inglés`
-
-    Consulta el estimador de contracción para comparar covarianzas de carteras.
 
 - [Optimum ONNX: cuantización de modelos de texto — Hugging Face](https://huggingface.co/docs/optimum-onnx/onnxruntime/usage_guides/quantization) `Sitio` - `Inglés`
 
@@ -608,10 +504,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [DrivenData Competitions](https://www.drivendata.org/competitions/) `Sitio` - `Inglés`
 
   Retos de ciencia de datos con impacto social.
-
-- [Zindi Competitions](https://zindi.world/competitions) `Sitio` - `Inglés`
-
-  Retos con datos de África y premios en dinero.
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -638,22 +530,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
 
   Curso avanzado con clases y prácticas públicas sobre tokenización, arquitectura, sistemas, datos, escalamiento y alineación. Parte de las tareas puede comprobarse en CPU, mientras que los entrenamientos completos requieren GPU.
-
-  - [CS336: clases grabadas de Language Modeling from Scratch](https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV) `Video` - `Inglés`
-
-    Clases grabadas sobre tokenización, Transformers, cómputo, datos y alineación.
-
-  - [CS336: implementación básica de un modelo de lenguaje](https://github.com/stanford-cs336/assignment1-basics) `Curso` - `Inglés`
-
-    Implementa BPE, un Transformer autorregresivo y operaciones de entrenamiento con pruebas del curso. La comprobación inicial puede hacerse en CPU.
-
-  - [CS336: perfilado y sistemas de entrenamiento](https://github.com/stanford-cs336/assignment2-systems) `Curso` - `Inglés`
-
-    Mide tiempo y memoria, implementa operaciones optimizadas y estudia comunicación y paralelismo. Algunas tareas de rendimiento requieren GPU.
-
-  - [CS336: ajuste de leyes de escalamiento](https://github.com/stanford-cs336/assignment3-scaling) `Curso` - `Inglés`
-
-    Usa mediciones de entrenamiento para ajustar una ley de escalamiento y estimar cómo repartir un presupuesto de cómputo. La práctica completa puede requerir acceso a la API o recursos de cómputo.
 
   - [CS336: preparación de datos para preentrenamiento](https://github.com/stanford-cs336/assignment4-data) `Curso` - `Inglés`
 
@@ -727,18 +603,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Documentación pública sobre llamadas, herramientas y esquemas de salida. La ejecución de ejemplos requiere una cuenta y puede generar cargos de API.
 
-  - [OpenAI: primeras llamadas a una API de modelos](https://developers.openai.com/api/docs/quickstart) `Sitio` - `Inglés`
-
-    Ejemplo de extremo a extremo con autenticación, SDK y lectura de la respuesta devuelta por el servicio.
-
-  - [OpenAI: definir e invocar funciones desde un modelo](https://developers.openai.com/api/docs/guides/function-calling) `Sitio` - `Inglés`
-
-    Define herramientas mediante esquemas y muestra cómo la aplicación ejecuta la función autorizada y devuelve el resultado al modelo.
-
-  - [OpenAI: salidas con JSON Schema](https://developers.openai.com/api/docs/guides/structured-outputs) `Sitio` - `Inglés`
-
-    Describe cómo restringir la salida a un esquema, manejar rechazos y detectar respuestas incompletas. Complementa la validación local de tipos.
-
   - [OpenAI: buenas prácticas de evaluación](https://developers.openai.com/api/docs/guides/evaluation-best-practices) `Sitio` - `Inglés`
 
     Distingue evaluación de flujos, selección de herramientas y calidad de argumentos. Propone casos representativos y seguimiento de regresiones. La ejecución de servicios alojados puede tener costo.
@@ -747,17 +611,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Guía de eventos de streaming, recepción incremental y tratamiento de errores. Usa claves del lado servidor y considera el costo de la API.
 
-- [Sentence Transformers: recuperación y reordenación](https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html) `Sitio` - `Inglés`
-
-  Ejemplo de búsqueda en dos fases. Recupera candidatos con un bi-encoder y vuelve a ordenarlos con un cross-encoder para mejorar la pertinencia.
-
 - [Documentación oficial de Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) `Sitio` - `Inglés`
 
   Documentación sobre conceptos, construcción de servidores y autorización. Las prácticas de la ruta usan herramientas de alcance limitado.
-
-  - [MCP: arquitectura y funciones del protocolo](https://modelcontextprotocol.io/docs/learn/architecture) `Sitio` - `Inglés`
-
-    Distingue host, cliente y servidor, y explica herramientas, recursos, mensajes y negociación de capacidades.
 
   - [MCP: construir y probar un servidor](https://modelcontextprotocol.io/docs/develop/build-server) `Sitio` - `Inglés`
 
@@ -774,14 +630,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
   - [Hugging Face: fundamentos y SDK de MCP](https://huggingface.co/learn/mcp-course/unit1/introduction) `Curso` - `Inglés`
 
     Introduce componentes, transporte, detección de capacidades y opciones de SDK antes de los proyectos.
-
-- [Curso de agentes — Hugging Face](https://huggingface.co/learn/agents-course/es/unit0/introduction) `Curso` - `Español`
-
-  Curso abierto que pasa de conceptos de agentes a implementación y evaluación con ejercicios. Algunas integraciones requieren cuenta o servicios externos.
-
-  - [Hugging Face: fundamentos de agentes](https://huggingface.co/learn/agents-course/es/unit1/introduction) `Curso` - `Español`
-
-    Enseña cuándo conviene un agente, cómo se definen herramientas y cómo se estructuran ciclos de observación y acción.
 
 [Ver más material](material-adicional/aplicaciones-de-ia.md)
 
@@ -803,14 +651,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Trabajo original del Transformer. Presenta atención multicabeza, codificación posicional y resultados de traducción. La ruta ofrece también una implementación anotada.
 
-- [Training language models to follow instructions with human feedback](https://arxiv.org/abs/2203.02155) `Paper` - `Inglés`
-
-  Describe el ajuste supervisado, el aprendizaje de un modelo de recompensa y la optimización por preferencias humanas. Documenta datos, evaluación y limitaciones de InstructGPT.
-
-- [FlashAttention](https://arxiv.org/abs/2205.14135) `Paper` - `Inglés`
-
-  Presenta atención exacta por bloques que reduce transferencias a memoria de alto ancho de banda y compara tiempo y memoria con la implementación convencional.
-
 [Ver más material](material-adicional/investigacion.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
@@ -822,14 +662,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 - [Apache Kafka 101 — Confluent Developer](https://developer.confluent.io/courses/apache-kafka/events/) `Curso` - `Inglés`
 
   Curso abierto sobre eventos, productores, consumidores, particiones y replicación. El arranque oficial de Kafka permite ensayar estos conceptos en local.
-
-  - [Kafka 101: particiones y orden de eventos](https://developer.confluent.io/courses/apache-kafka/partitions/) `Curso` - `Inglés`
-
-    Explica cómo se distribuyen los registros por partición y sus efectos sobre orden, paralelismo y escala.
-
-- [Introducción a la computación en nube — Microsoft Learn](https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/) `Curso` - `Español`
-
-  Módulo gratuito sobre modelos de servicio y responsabilidad compartida. La lectura no requiere una suscripción.
 
 - [Snowflake in 20 minutes — Snowflake](https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes) `Curso` - `Inglés`
 
@@ -855,14 +687,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Vincula cada modelo a su ejecución y recupéralo mediante un alias. Para ensayar reversión en SQLite, registra dos versiones y reasigna el alias a la primera.
 
-  - [MLflow: contratos de entradas y salidas](https://mlflow.org/docs/latest/ml/model/signatures/) `Sitio` - `Inglés`
-
-    Define firmas, tipos y ejemplos y comprueba que el modelo acepte los datos con el esquema previsto.
-
-  - [MLflow: servir un modelo y validar peticiones en local](https://mlflow.org/docs/latest/ml/deployment/deploy-model-locally/) `Sitio` - `Inglés`
-
-    Arranca inferencia local con un artefacto registrado, consulta el endpoint y contrasta resultados con el entorno de dependencias del modelo.
-
 - [Conceptos básicos de Kubernetes](https://kubernetes.io/es/docs/tutorials/kubernetes-basics/) `Sitio` - `Español`
 
   Documentación traducida para desplegar, explorar, escalar y actualizar aplicaciones en un clúster de práctica.
@@ -871,33 +695,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Crea un Deployment y comprueba el estado y acceso al contenedor con Minikube y un runtime compatible. Repite el recorrido con la imagen de tu servicio de inferencia y verifica su contrato de entrada.
 
-  - [Kubernetes: actualización gradual y reversión](https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/) `Sitio` - `Inglés`
-
-    Actualiza una imagen, observa las réplicas y practica el retorno a una revisión estable en un clúster de prueba.
-
-  - [Kubernetes: autoescalado horizontal con carga real](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/) `Sitio` - `Inglés`
-
-    Despliega una aplicación, habilita Metrics Server y genera carga para observar cambios de réplicas. Requiere disponer de memoria para el clúster.
-
-  - [Kubernetes: prácticas defensivas para secretos](https://kubernetes.io/docs/concepts/security/secrets-good-practices/) `Sitio` - `Inglés`
-
-    Protege secretos con permisos restrictivos y controles de acceso. Distingue codificación, cifrado y exposición a contenedores.
-
-  - [Kubernetes: identidades de cargas con ServiceAccount](https://kubernetes.io/docs/concepts/security/service-accounts/) `Sitio` - `Inglés`
-
-    Separa usuarios y cargas, asigna identidades y limita sus permisos.
-
   - [Kubernetes: configurar identidades de Pods](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) `Sitio` - `Inglés`
 
     Práctica en un clúster de prueba. Crea una ServiceAccount específica y comprueba su asociación al Pod y el montaje de credenciales.
-
-- [Primeros pasos con Prometheus](https://prometheus.io/docs/introduction/first_steps/) `Sitio` - `Inglés`
-
-  Tutorial público para recoger y consultar métricas de servicios de forma local.
-
-  - [Prometheus: reglas y condiciones de alerta](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) `Sitio` - `Inglés`
-
-    Define expresiones, períodos de espera y etiquetas para alertar sobre latencia, errores, saturación o frescura.
 
 [Ver más material](material-adicional/operaciones-de-aprendizaje-automatico.md)
 
@@ -933,25 +733,9 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
     Explica cómo el navegador representa el HTML y cómo recorrer los nodos del documento con ejemplos.
 
-  - [JavaScript.info: eventos del navegador](https://es.javascript.info/introduction-browser-events) `Sitio` - `Español`
-
-    Practica manejadores, escucha de eventos, sus objetos y la interacción con controles.
-
-  - [JavaScript.info: promesas y async/await](https://es.javascript.info/async-await) `Sitio` - `Español`
-
-    Conecta promesas y funciones asíncronas y enseña a manejar resultados y excepciones.
-
-  - [JavaScript.info: Fetch API y estados HTTP](https://es.javascript.info/fetch) `Sitio` - `Español`
-
-    Envía solicitudes, comprueba el estado de la respuesta y procesa JSON. Permite distinguir un error HTTP de un error de red.
-
 - [Eloquent JavaScript — Marijn Haverbeke](https://eloquentjavascript.net/) `Libro` - `Inglés`
 
   Libro abierto con ejercicios y proyectos sobre JavaScript moderno, el navegador y Node.js.
-
-- [Guía de JavaScript — MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide) `Sitio` - `Inglés`
-
-  Referencia mantenida para módulos, funciones, objetos, colecciones y manejo de errores.
 
 [Ver más material](material-adicional/javascript.md)
 
@@ -969,13 +753,9 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
     Introduce la comprobación estática, la inferencia y el papel del compilador mediante ejemplos.
 
-  - [TypeScript Handbook: refinar y discriminar tipos](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) `Sitio` - `Inglés`
+- [TypeScript desde cero — midudev](https://www.youtube.com/watch?v=xtp_DuPxo9Q) `Video` - `Español`
 
-    Practica guardas de tipo, casos de una unión discriminada y comprobaciones exhaustivas en ramas.
-
-- [Aprende TypeScript desde cero — freeCodeCamp en Español](https://www.freecodecamp.org/espanol/news/aprende-typescript-curso-desde-cero) `Curso` - `Español`
-
-  Curso gratuito con ejemplos de tipos, interfaces, clases y funciones.
+  Tutorial en español sobre inferencia, interfaces, tipos literales, narrowing y tipado en aplicaciones reales.
 
 [Ver más material](material-adicional/typescript.md)
 
@@ -989,29 +769,17 @@ Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y l
 
   Tutoriales abiertos de componentes, estado y manejo de eventos.
 
-  - [React Learn: componentes, props y composición](https://es.react.dev/learn/describing-the-ui) `Curso` - `Español`
-
-    Practica descomposición de interfaces, propiedades, listas y renderizado condicional.
-
-  - [React Learn: eventos y estado con hooks](https://es.react.dev/learn/adding-interactivity) `Curso` - `Español`
-
-    Organiza eventos y cambios de estado mediante ejemplos guiados y retos.
-
   - [React Learn: compartir y estructurar estado](https://es.react.dev/learn/managing-state) `Curso` - `Español`
 
     Diseña estado mínimo y comparte información entre componentes. Introduce reducers y contexto para pantallas que crecen.
 
-  - [React Learn: sincronizar componentes con servicios externos](https://es.react.dev/learn/synchronizing-with-effects) `Curso` - `Español`
-
-    Distingue eventos de efectos, muestra limpieza de suscripciones y explica cómo gestionar solicitudes al cambiar dependencias.
-
-  - [React: medir renderizado con Profiler](https://react.dev/reference/react/Profiler) `Sitio` - `Inglés`
-
-    Referencia con ejemplos de fase, duración y coste de renderizado. Mide primero una interacción reproducible y compara mediciones al aplicar cambios.
-
 - [React — The Odin Project](https://www.theodinproject.com/paths/full-stack-javascript/courses/react) `Curso` - `Inglés`
 
   Curso abierto con proyectos para practicar componentes, estado, formularios y navegación.
+
+- [Curso de React desde cero — midudev](https://www.youtube.com/playlist?list=PLUofhDIg_38q4D0xNWp7FEHOTcZhjWJ29) `Video` - `Español`
+
+  Serie en español con proyectos prácticos de componentes, hooks, estado, efectos y pruebas en React.
 
 [Ver más material](material-adicional/react.md)
 
@@ -1039,25 +807,13 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
     Define errores con estados y excepciones. Practica mensajes de validación consistentes para que el frontend pueda gestionarlos.
 
-  - [FastAPI: concurrencia y funciones asíncronas](https://fastapi.tiangolo.com/async/) `Sitio` - `Inglés`
-
-    Distingue espera de E/S y cómputo, y explica cuándo usar funciones normales o asíncronas según la biblioteca utilizada.
-
   - [FastAPI: dividir la aplicación en módulos y routers](https://fastapi.tiangolo.com/tutorial/bigger-applications/) `Sitio` - `Inglés`
 
     Construye una aplicación con módulos, routers y dependencias compartidas para separar responsabilidades y facilitar pruebas.
 
-  - [FastAPI: dependencias de aplicación](https://fastapi.tiangolo.com/tutorial/dependencies/) `Sitio` - `Inglés`
-
-    Inyecta dependencias para reutilizar reglas de acceso, validación y gestión de sesiones de base de datos.
-
   - [FastAPI: persistencia en una base SQL con SQLModel](https://fastapi.tiangolo.com/tutorial/sql-databases/) `Sitio` - `Inglés`
 
     Construye operaciones CRUD con sesiones y modelos, partiendo de SQLite. Para PostgreSQL, usa un controlador y una cadena de conexión adecuados, y gestiona el esquema con migraciones.
-
-  - [FastAPI: CORS para React y la API en orígenes distintos](https://fastapi.tiangolo.com/tutorial/cors/) `Sitio` - `Inglés`
-
-    Explica preflight y configuración de orígenes concretos. Practica con la URL del frontend local y comprueba las respuestas de la API desde el navegador.
 
   - [FastAPI: variables de entorno y configuración comprobable](https://fastapi.tiangolo.com/advanced/settings/) `Sitio` - `Inglés`
 
@@ -1067,10 +823,6 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
     Prueba rutas y estados de respuesta con un cliente HTTP local de prueba. Para las pruebas de integración, conecta una base de datos aislada.
 
-  - [FastAPI: introducción a seguridad y esquemas de autenticación](https://fastapi.tiangolo.com/es/tutorial/security/) `Sitio` - `Español`
-
-    Referencia de esquemas de autenticación y autorización que aparecen en OpenAPI y se aplican mediante dependencias.
-
   - [FastAPI: hashing de contraseñas y validación de JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/) `Sitio` - `Inglés`
 
     Ejemplo didáctico de Argon2 y comprobación de JWT. Para autenticación delegada aplica las prácticas actuales de OAuth con un proveedor OpenID Connect, según RFC 9700.
@@ -1078,10 +830,6 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
   - [FastAPI: construir una imagen y desplegar una API](https://fastapi.tiangolo.com/deployment/docker/) `Sitio` - `Inglés`
 
     Construye una imagen ASGI, configura el proceso y distingue el uso de contenedores del modo de desarrollo local.
-
-  - [FastAPI: HTTPS y proxy de terminación TLS](https://fastapi.tiangolo.com/deployment/https/) `Sitio` - `Inglés`
-
-    Referencia sobre certificados, renovación y cabeceras de un proxy confiable al servir una aplicación ASGI.
 
 - [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
 
@@ -1107,7 +855,6 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
     Despliega frontend y API mediante contenedores, proxy HTTPS y PostgreSQL con configuración propia. Registra el artefacto previo y comprueba salud antes y después de revertir.
 
-[Ver más material](material-adicional/servicios-web.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -1143,10 +890,6 @@ Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una
 
 ## Pruebas de software
 
-- [Primera prueba de extremo a extremo con Playwright — Microsoft Learn](https://learn.microsoft.com/es-es/training/modules/build-with-playwright/) `Curso` - `Español`
-
-  Módulo público para escribir y depurar una prueba en un navegador local. No requiere contratar Azure.
-
 - [Primeros pasos con pytest](https://docs.pytest.org/en/stable/getting-started.html) `Sitio` - `Inglés`
 
   Documentación oficial de instalación, casos de prueba y ejecución local.
@@ -1181,18 +924,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Declara el recurso, revisa el plan, aprovisiona un contenedor y comprueba qué conserva el estado.
 
-- [Docker Compose: construir y operar aplicaciones con varios servicios](https://docs.docker.com/compose/gettingstarted/) `Sitio` - `Inglés`
-
-  Tutorial con configuración declarativa, variables, redes y ejecución de servicios locales. Permite relacionar API y base de datos en un mismo entorno reproducible.
-
-  - [Docker Compose: configuración de producción](https://docs.docker.com/compose/how-tos/production/) `Sitio` - `Inglés`
-
-    Describe diferencias entre configuración de desarrollo y producción, reinicios y actualización de servicios en un entorno administrado.
-
-- [GitHub Actions: compilar y probar JavaScript o TypeScript](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs) `Sitio` - `Inglés`
-
-  Flujo guiado para fijar la versión de Node.js, instalar dependencias desde el archivo de bloqueo y ejecutar compilación y pruebas.
-
 - [Construir y probar Python con GitHub Actions](https://docs.github.com/es/actions/tutorials/build-and-test-code/python) `Sitio` - `Español`
 
   Documentación para ejecutar pruebas y automatizar verificaciones de proyectos Python en CI.
@@ -1212,10 +943,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
   - [MIT 18.330: apuntes de métodos numéricos](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/) `Sitio` - `Inglés`
 
     Cubre error, interpolación, raíces y estabilidad de algoritmos.
-
-  - [MIT 18.330: práctica de interpolación y diferenciación](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/3e0602e8a592acee0ee8a8a10ecdae84_MIT18_330S12_hw2.pdf) `Sitio` - `Inglés`
-
-    Problemas para medir errores de aproximación al variar la discretización.
 
 - [Procesos Estocásticos II — Instituto de Matemáticas, UNAM](https://www.matem.unam.mx/~geronimo/20201.html) `Curso` - `Español`
 
@@ -1245,10 +972,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Descompone covarianzas y reduce la dimensión de exposiciones.
 
-  - [MIT 18.642: Riesgo de contraparte](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec10_pdf/) `Sitio` - `Inglés`
-
-    Expone modelos y problemas de optimización para riesgo de contraparte.
-
   - [MIT 18.642: Series temporales](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec11-12_pdf/) `Sitio` - `Inglés`
 
     Analiza dependencia y modelos para series financieras.
@@ -1269,15 +992,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Aplica cálculo estocástico a procesos continuos.
 
-  - [MIT 18.642: Valoración bajo no arbitraje](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec21_pdf/) `Sitio` - `Inglés`
-
-    Relaciona modelos estocásticos, replicación y valoración.
-
-  - [MIT 18.642: índice de apuntes](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/lecture-notes/) `Sitio` - `Inglés`
-
-    Reúne las lecciones de matemáticas, procesos estocásticos y finanzas.
-
-[Ver más material](material-adicional/matematicas-financieras-y-procesos-estocasticos.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -1325,10 +1039,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
   Curso con mecánica de futuros. Las lecciones seleccionadas cubren garantías y cálculo de pérdidas y ganancias con unidades consistentes.
 
-  - [CME: garantías en los contratos de futuros](https://www.cmegroup.com/education/courses/introduction-to-futures/margin-know-what-is-needed.html) `Sitio` - `Inglés`
-
-    Explica el cálculo y la función de las garantías en futuros.
-
   - [CME: cálculo de pérdidas y ganancias en futuros](https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html) `Sitio` - `Español`
 
     Practica conversión de ticks, multiplicadores y unidades con ejemplos.
@@ -1336,10 +1046,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 - [Finance Theory I — MIT 15.401](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/) `Curso` - `Inglés`
 
   Curso universitario abierto con clases y problemas de valoración, renta fija, derivados y equilibrio de activos.
-
-  - [MIT 15.401: Clases y diapositivas](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/) `Sitio` - `Inglés`
-
-    Índice docente de clases y material de apoyo.
 
   - [MIT 15.401: Contratos a plazo y futuros](https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/forward-and-futures-contracts/) `Sitio` - `Inglés`
 
@@ -1365,7 +1071,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Problemas sobre descuento, curvas, duración y sensibilidad de renta fija.
 
-[Ver más material](material-adicional/derivados-financieros.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
 
@@ -1392,10 +1097,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 ---
 
 ## Finanzas cuantitativas y backtesting
-
-- [Pronóstico y backtesting con Skforecast — Joaquín Amat Rodrigo y Javier Escobar Ortiz](https://dev.cienciadedatos.net/documentos/py27-forecasting-series-temporales-python-scikitlearn) `Sitio` - `Español`
-
-  Tutorial abierto en Python sobre rezagos, validación cronológica y evaluación de pronósticos. Sirve de base metodológica para pruebas financieras.
 
 - [Manual de Backtesting.py — proyecto Backtesting.py](https://kernc.github.io/backtesting.py/doc/backtesting/) `Sitio` - `Inglés`
 
@@ -1429,10 +1130,6 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
   Directrices consolidadas internacionales sobre concesión, control y seguimiento del riesgo de crédito. Consulta su versión y aplicación local.
 
-- [Minimum Capital Requirements for Market Risk — Comité de Basilea](https://www.bis.org/publications/201901-standards-minimum-capital-requirements-market-risk) `Sitio` - `Inglés`
-
-  Estándar internacional de enero de 2019 sobre riesgo de mercado, Expected Shortfall y backtesting por mesa. Lee junto al marco consolidado y la aplicación local.
-
 [Ver más material](material-adicional/riesgo-financiero.md)
 
 <div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
@@ -1465,21 +1162,9 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
   Curso web abierto con ejercicios sobre tipos, memoria, objetos, contenedores y C++ moderno.
 
-  - [LearnCpp: Propiedad de recursos y semántica de movimiento](https://www.learncpp.com/cpp-tutorial/introduction-to-smart-pointers-move-semantics/) `Sitio` - `Inglés`
-
-    Introduce el control de la vida de recursos con RAII.
-
   - [LearnCpp: Punteros exclusivos](https://www.learncpp.com/cpp-tutorial/stdunique_ptr/) `Sitio` - `Inglés`
 
     Transfiere propiedad y evita copias o liberaciones dobles.
-
-  - [LearnCpp: Punto flotante](https://www.learncpp.com/cpp-tutorial/floating-point-numbers/) `Sitio` - `Inglés`
-
-    Examina precisión, redondeo y comparaciones numéricas.
-
-- [Referencia del lenguaje C++ — Microsoft Learn](https://learn.microsoft.com/es-es/cpp/cpp/cpp-language-reference?view=msvc-170) `Sitio` - `Español`
-
-  Referencia pública en español sobre tipos, clases y plantillas. Distingue las extensiones específicas de MSVC.
 
 - [Guía de referencia de Debian — Proyecto Debian](https://www.debian.org/doc/manuals/debian-reference/index.es.html) `Libro` - `Español`
 

@@ -8,10 +8,6 @@
 
     Tutorial de regresión lineal múltiple. Ajusta el modelo con Python, revisa los residuos, supuestos y multicolinealidad, y contrasta alternativas.
 
-  - [Regresión logística con Python — Joaquín Amat Rodrigo](https://cienciadedatos.net/documentos/py17-regresion-logistica-python) `Sitio` - `Español`
-
-    Tutorial de regresión logística con probabilidades, interpretación de coeficientes, fórmula del modelo y ejemplo de clasificación en Python.
-
   - [Machine learning con Python y scikit-learn, caso aplicado — Joaquín Amat Rodrigo](https://cienciadedatos.net/documentos/py06_machine_learning_python_scikitlearn) `Sitio` - `Español`
 
     Tutorial de machine learning aplicado con pandas y scikit-learn. Prepara datos, define transformaciones, entrena, valida y compara modelos en un ejemplo completo.
@@ -23,10 +19,6 @@
 - [An Introduction to Statistical Learning with Applications in Python](https://www.statlearning.com) `Libro` - `Inglés`
 
   Libro de Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani y Jonathan Taylor. La portada enlaza el PDF abierto de la edición Python. Los laboratorios cubren regresión, clasificación, remuestreo, árboles y aprendizaje no supervisado.
-
-  - [An Introduction to Statistical Learning with Python](https://www.statlearning.com/resources-python) `Libro` - `Inglés`
-
-    Edición con laboratorios en Python. El texto y los cuadernos se pueden descargar desde el sitio del libro.
 
   - [ISLP, laboratorio 3: regresión lineal — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html) `Libro` - `Inglés`
 
@@ -59,26 +51,6 @@
   - [Scikit-learn MOOC: preprocesar variables numéricas — Inria y colaboradores de scikit-learn](https://inria.github.io/scikit-learn-mooc/python_scripts/02_numerical_pipeline_scaling.html) `Curso` - `Inglés`
 
     Lección con notebook sobre estandarización de variables numéricas, transformación consistente al predecir y composición de un pipeline.
-
-- [Caltech CS156: Learning from Data](https://www.youtube.com/playlist?list=PLD63A284B7615313A) `Video` - `Inglés`
-
-  las clases de Yaser Abu-Mostafa sobre **por qué** un modelo puede aprender: generalización, dimensión VC, sesgo y varianza, regularización
-
-- [Entrenar y evaluar con la API de Python de XGBoost — Proyecto XGBoost](https://xgboost.readthedocs.io/en/stable/python/python_intro.html) `Sitio` - `Inglés`
-
-  Tutorial oficial con datos de ejemplo, conjuntos de evaluación, entrenamiento, early stopping y predicción.
-
-- [Entrenar y evaluar con la API de Python de LightGBM — Proyecto LightGBM](https://lightgbm.readthedocs.io/en/stable/Python-Intro.html) `Sitio` - `Inglés`
-
-  Tutorial oficial con carga de datos, entrenamiento, validación y continuación del aprendizaje en Python.
-
-- [Resúmenes de CS229 — Shervine y Afshine Amidi](https://stanford.edu/~shervine/teaching/cs-229/) `Sitio` - `Inglés`
-
-  Hojas de referencia de aprendizaje supervisado, no supervisado, teoría y herramientas matemáticas que acompañan el estudio de CS229.
-
-- [CS4780 Machine Learning for Intelligent Systems — Cornell](https://www.cs.cornell.edu/courses/cs4780/2018fa/) `Curso` - `Inglés`
-
-  Curso universitario avanzado de Cornell con notas, lecturas, tareas y proyectos. Recorre clasificación, regresión, métodos de kernel, optimización y generalización. Los materiales abiertos se pueden estudiar de forma autónoma. Los servicios de entrega y evaluación pertenecían a la edición del curso.
 
 - [CS229: Machine Learning — Stanford](https://cs229.stanford.edu/) `Curso` - `Inglés`
 

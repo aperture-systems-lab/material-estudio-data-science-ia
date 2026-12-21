@@ -1,21 +1,5 @@
 # Más material de operaciones de aprendizaje automático
 
-- [ML Observability Course — Evidently](https://www.evidentlyai.com/ml-observability-course) `Curso` - `Inglés`
-
-  Curso abierto con lecciones y notebooks para evaluar modelos, observar señales de producción y detectar cambios de distribución.
-
-  - [Evidently: medir cambios en los datos](https://docs.evidentlyai.com/metrics/explainer_drift) `Curso` - `Inglés`
-
-    Explica la comparación con datos de referencia, las pruebas por variable y sus límites para interpretar drift.
-
-- [OpenTelemetry: convenciones de telemetría para IA generativa](https://opentelemetry.io/docs/specs/semconv/gen-ai/) `Sitio` - `Inglés`
-
-  Referencia para instrumentar inferencia sin atarse al proveedor del modelo. Identifica atributos de solicitudes y operaciones y distingue qué contenido se registra. Algunas convenciones siguen en desarrollo.
-
-  - [OpenTelemetry: duración y uso de tokens en inferencia](https://opentelemetry.io/docs/specs/semconv/gen-ai/gen-ai-metrics/) `Sitio` - `Inglés`
-
-    Especifica métricas y unidades para latencia, tiempo hasta el primer fragmento y tokens de entrada y salida. Combina la medición con las tarifas aplicables para estimar costos.
-
 - [Made With ML — Goku Mohandas](https://madewithml.com/) `Curso` - `Inglés`
 
   Proyecto abierto de aprendizaje automático con lecciones sobre diseño, pruebas, versionado y operaciones. Requiere Python y ejecución de ejemplos en un entorno de desarrollo.
@@ -60,22 +44,6 @@
 
     Entrega entrenamiento, seguimiento, inferencia y monitoreo. En esta ruta, ensaya una reversión y comprueba la versión recuperada con la misma entrada y métrica de control.
 
-- [Grafana: práctica de métricas, logs y tableros](https://grafana.com/tutorials/grafana-fundamentals/) `Sitio` - `Inglés`
-
-  Laboratorio local con Docker Compose y fuentes como Prometheus. Permite explorar series y construir un tablero antes de instrumentar inferencia.
-
-- [Documentación actual de Evidently](https://docs.evidentlyai.com/introduction) `Sitio` - `Inglés`
-
-  Guías de informes para distribuciones y desempeño. Usa el entorno fijado por Zoomcamp al reproducir su laboratorio antiguo y consulta esta documentación para modernizarlo.
-
-  - [Evidently: deriva de datos con DataDriftPreset](https://docs.evidentlyai.com/metrics/preset_data_drift) `Sitio` - `Inglés`
-
-    Compara datos recientes con una referencia e identifica las variables que explican la alerta.
-
-  - [Evidently: supervisar clasificación con etiquetas observadas](https://docs.evidentlyai.com/metrics/preset_classification) `Sitio` - `Inglés`
-
-    Compara métricas con etiquetas reales y registra la ventana temporal. Complementa la detección de deriva para investigar degradaciones del modelo.
-
 - [Introducción a DVC](https://doc.dvc.org/start) `Sitio` - `Inglés`
 
   Tutorial abierto de versionado y restauración de datos y modelos con Git y almacenamiento DVC. Incluye una práctica de pipelines declarativos.
@@ -83,14 +51,6 @@
   - [DVC: declarar y repetir un pipeline de entrenamiento](https://doc.dvc.org/start/data-pipelines) `Sitio` - `Inglés`
 
     Define etapas, dependencias, parámetros y salidas. Observa cuándo se ejecuta cada etapa tras actualizar datos o código.
-
-- [Supervisión de modelos — Azure Machine Learning](https://learn.microsoft.com/es-es/azure/machine-learning/concept-model-monitoring) `Sitio` - `Español`
-
-  Explica señales de calidad, rendimiento y deriva. Consultar la guía es gratuito.
-
-- [Desplegar, versionar y revertir modelos — AWS Prescriptive Guidance](https://docs.aws.amazon.com/prescriptive-guidance/latest/ml-operations-planning/deployment.html) `Sitio` - `Inglés`
-
-  Explica la trazabilidad de artefactos, criterios de despliegue y reversión aplicables a un servicio con modelos e índices.
 
 - [Full Stack Deep Learning (2022) — Full Stack Deep Learning](https://fullstackdeeplearning.com/course/2022/) `Curso` - `Inglés`
 
@@ -119,7 +79,3 @@
 - [MLOps for Data Scientists](https://github.com/Future-Proof-DS/mlops-for-data-scientists) `Repo` - `Inglés`
 
   Minicurso gratuito para aplicar herramientas de MLOps a proyectos de ciencia de datos con demostraciones y notebooks.
-
-- [Inferencia administrada con Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html) `Sitio` - `Inglés`
-
-  Guía para elegir un endpoint en línea, asíncrono o sin servidor, o una transformación por lotes. Ejecutar los ejemplos requiere cuenta, permisos y presupuesto de AWS. MLflow y el módulo de despliegue de Zoomcamp ofrecen prácticas de servicio local.

@@ -63,6 +63,7 @@ const Comun = (() => {
       const etiqueta = document.createElement('label');
       etiqueta.textContent = nombre;
       const campo = etiqueta.appendChild(document.createElement('select'));
+      campo.setAttribute('aria-label', nombre);
       campo.add(new Option('Todos', ''));
       const valores = new Set(recursos.flatMap((r) => valoresDe(r, clave)));
       const orden = Object.keys(ATRIBUTOS[clave] || (clave === 'tipo' ? TIPOS : {}));

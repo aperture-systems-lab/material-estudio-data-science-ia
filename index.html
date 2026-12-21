@@ -79,7 +79,10 @@
 
 <div class="barra">
   <div class="envoltura barra-interior">
-    <input id="busca" type="search" placeholder="Buscar curso, autor o tema…" aria-label="Buscar material" autocomplete="off">
+    <div class="barra-superior">
+      <input id="busca" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar material" autocomplete="off">
+      <button type="button" class="toggle-filtros" id="toggleFiltros" aria-expanded="false" aria-controls="filtrosMaterial">Filtros</button>
+    </div>
     <div class="filtros-recursos" id="filtrosMaterial" role="group" aria-label="Filtros de la biblioteca"></div>
   </div>
 </div>

@@ -15,10 +15,6 @@
 
   Curso de ensamblaje de grafos con estado, persistencia e intervención humana. El programa es público y los laboratorios pueden requerir registro y una API de modelos.
 
-- [Prompt Engineering Interactive Tutorial — Anthropic](https://github.com/anthropics/prompt-eng-interactive-tutorial) `Curso` - `Inglés`
-
-  Nueve capítulos con ejercicios para redactar instrucciones, incluir ejemplos y estructurar resultados. El código es abierto. Ejecutar los ejemplos del proveedor puede tener costo.
-
 - [Vector Databases: from Embeddings to Applications — DeepLearning.AI](https://www.deeplearning.ai/short-courses/vector-databases-embeddings-applications/) `Curso` - `Inglés`
 
   Curso sobre embeddings, índices vectoriales y aplicaciones de búsqueda. Se pudo consultar el programa público. El acceso a todas las actividades depende del registro y las condiciones de la plataforma.

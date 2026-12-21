@@ -52,10 +52,6 @@
 
     Laboratorio PL-300 para cambiar el contexto de filtro con CALCULATE y probar el efecto en un informe de Power BI Desktop.
 
-  - [PL-300: laboratorio de inteligencia temporal DAX — Microsoft Learning](https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/06-use-dax-time-intelligence.html) `Curso` - `Inglés`
-
-    Laboratorio PL-300 con medidas acumuladas y comparación con el año anterior mediante una tabla de fechas.
-
   - [PL-300: laboratorio de diseño de informes — Microsoft Learning](https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/08-design-power-bi-reports.html) `Curso` - `Inglés`
 
     Laboratorio PL-300 que construye páginas y objetos visuales a partir de un modelo de ventas ya preparado.
@@ -63,11 +59,3 @@
   - [PL-300: laboratorio de seguridad por filas — Microsoft Learning](https://microsoftlearning.github.io/PL-300-Microsoft-Power-BI-Data-Analyst/Instructions/Labs/11-secure-data-access.html) `Curso` - `Inglés`
 
     Laboratorio PL-300 para configurar roles RLS, comprobar la seguridad dinámica y probar usuarios. La publicación requiere una cuenta organizacional con los permisos correspondientes.
-
-- [Información general de DAX — Microsoft Learn](https://learn.microsoft.com/es-es/dax/dax-overview) `Sitio` - `Español`
-
-  Referencia abierta sobre medidas, columnas calculadas y contexto.
-
-- [Introducing DAX — SQLBI](https://www.sqlbi.com/p/introducing-dax-video-course/) `Curso` - `Inglés`
-
-  Curso introductorio gratuito sobre fórmulas y contexto de filtro. La plataforma puede pedir registro.
