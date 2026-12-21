@@ -38,6 +38,11 @@ jobs:
           mkdir _site
           cp -r index.html README.md assets data roadmaps _site/
 
+      - name: Optimizar imágenes (WebP pequeñas)
+        run: |
+          pip install pillow
+          python scripts/optimize_images.py _site
+
       - name: Material sin JavaScript
         run: python scripts/static_html.py _site/index.html README.md
 
