@@ -1,15 +1,15 @@
 [
   {
     "titulo": "Data & Analytics",
+    "frase": "Convierte datos en decisiones con estadística, experimentos y modelos.",
     "color": "#33c9d6",
     "hijos": [
-      { "ruta": "data-analyst" },
-      { "ruta": "data-scientist" },
-      { "ruta": "analytics-engineer" }
+      { "ruta": "data-scientist" }
     ]
   },
   {
     "titulo": "Machine Learning",
+    "frase": "Entrena modelos que aprenden de los datos y los lleva a producción.",
     "color": "#c79bff",
     "hijos": [
       {
@@ -18,36 +18,30 @@
         "hijos": [
           { "ruta": "ml-engineer-vision", "titulo": "ML Engineer (Computer Vision)" },
           { "ruta": "ml-engineer-nlp" },
-          { "ruta": "ml-engineer-recsys", "titulo": "ML Engineer (Recommender Systems)" }
+          { "ruta": "mlops", "titulo": "ML Engineer (MLOps)" }
         ]
       }
     ]
   },
   {
     "titulo": "Artificial Intelligence",
+    "frase": "Construye productos con modelos de lenguaje y agentes.",
     "color": "#f5b94d",
     "hijos": [
-      { "ruta": "ai-engineer" },
-      { "ruta": "ai-researcher" }
+      { "ruta": "ai-engineer" }
     ]
   },
   {
-    "titulo": "Data & ML Infrastructure",
+    "titulo": "Data Infrastructure",
+    "frase": "Construye las tuberías que mueven los datos a tiempo y sin romperse.",
     "color": "#4fd6a0",
     "hijos": [
-      { "ruta": "data-engineer" },
-      { "ruta": "mlops" }
-    ]
-  },
-  {
-    "titulo": "Software Engineering",
-    "color": "#5fb0ff",
-    "hijos": [
-      { "ruta": "full-stack", "titulo": "Full-Stack Engineer" }
+      { "ruta": "data-engineer" }
     ]
   },
   {
     "titulo": "Quantitative Finance",
+    "frase": "Usa matemáticas y código para entender los mercados y decidir cómo invertir.",
     "color": "#ed86a6",
     "hijos": [
       {

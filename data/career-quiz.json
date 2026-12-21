@@ -9,7 +9,6 @@
     "aprendizaje": "entrenar y evaluar modelos que aprenden de ejemplos",
     "vision": "trabajar con imágenes y video",
     "lenguaje": "analizar lenguaje y documentos",
-    "recomendacion": "personalizar selecciones según el comportamiento",
     "iaAplicada": "integrar asistentes y automatizar tareas concretas",
     "finanzas": "estudiar el comportamiento de los mercados",
     "decisiones": "tomar decisiones bajo presión y con información cambiante",
@@ -35,7 +34,7 @@
       "opciones": [
         { "id": "imagenes", "texto": "Fotos del mismo lugar con distintas luces y ángulos.", "pesos": { "vision": 3, "aprendizaje": 2 } },
         { "id": "textos", "texto": "Mensajes sobre un mismo tema escritos de formas distintas.", "pesos": { "lenguaje": 3, "aprendizaje": 2 } },
-        { "id": "preferencias", "texto": "Registros de lo que cada persona elige y vuelve a elegir.", "pesos": { "recomendacion": 3, "aprendizaje": 2, "producto": 1 } },
+        { "id": "preferencias", "texto": "Registros de lo que cada persona elige y vuelve a elegir.", "pesos": { "aprendizaje": 3, "estadistica": 2 } },
         { "id": "mercados", "texto": "Historiales de precios, operaciones y noticias financieras.", "pesos": { "finanzas": 3, "estadistica": 1, "riesgo": 1 } }
       ]
     },
@@ -98,7 +97,7 @@
       "opciones": [
         { "id": "fotos", "texto": "Una que reconoce materiales en fotos borrosas o inclinadas.", "pesos": { "vision": 3, "aprendizaje": 2, "estadistica": 1 } },
         { "id": "mensajes", "texto": "Una que agrupa consultas escritas con palabras distintas.", "pesos": { "lenguaje": 3, "aprendizaje": 2, "estadistica": 1 } },
-        { "id": "lecturas", "texto": "Un recomendador de lecturas que repite siempre lo mismo.", "pesos": { "recomendacion": 3, "aprendizaje": 2, "producto": 1 } },
+        { "id": "lecturas", "texto": "Un recomendador de lecturas que repite siempre lo mismo.", "pesos": { "aprendizaje": 3, "estadistica": 2 } },
         { "id": "asistente", "texto": "Un asistente que responde sin citar respaldo de las guías.", "pesos": { "iaAplicada": 3, "lenguaje": 1, "producto": 1, "software": 1 } }
       ]
     },
@@ -113,21 +112,10 @@
     }
   ],
   "perfiles": {
-    "data-analyst": { "analisis": 5, "comunicacion": 5, "modelado": 1, "estadistica": 1 },
-    "data-scientist": { "analisis": 4, "estadistica": 5, "aprendizaje": 3, "investigacion": 2, "comunicacion": 1 },
-    "analytics-engineer": { "modelado": 5, "analisis": 2, "infraestructura": 2, "comunicacion": 2, "software": 1 },
-    "ml-engineer-vision": { "vision": 5, "aprendizaje": 4, "rendimiento": 1, "software": 1, "estadistica": 1 },
-    "ml-engineer-nlp": { "lenguaje": 5, "aprendizaje": 4, "estadistica": 1, "software": 1 },
-    "ml-engineer-recsys": { "recomendacion": 5, "aprendizaje": 4, "producto": 2, "estadistica": 1 },
-    "ai-engineer": { "iaAplicada": 5, "software": 3, "producto": 3, "lenguaje": 1, "operacion": 1 },
-    "ai-researcher": { "investigacion": 5, "aprendizaje": 4, "estadistica": 3, "software": 1 },
-    "data-engineer": { "infraestructura": 5, "modelado": 3, "rendimiento": 2, "software": 2, "operacion": 1 },
-    "mlops": { "operacion": 5, "infraestructura": 4, "aprendizaje": 2, "rendimiento": 1, "software": 1 },
-    "full-stack": { "software": 5, "producto": 5, "comunicacion": 1, "rendimiento": 1 },
-    "quant-researcher": { "finanzas": 5, "investigacion": 4, "estadistica": 4, "analisis": 1, "riesgo": 1 },
-    "quant-developer": { "finanzas": 4, "rendimiento": 5, "software": 4, "infraestructura": 1 },
-    "quant-trader": { "finanzas": 5, "decisiones": 5, "riesgo": 2, "estadistica": 1 },
-    "risk-quant": { "finanzas": 4, "riesgo": 5, "estadistica": 3, "comunicacion": 1 },
-    "quant-ml-researcher": { "finanzas": 5, "aprendizaje": 5, "investigacion": 2, "estadistica": 3, "rendimiento": 1 }
+    "data-scientist": { "analisis": 5, "estadistica": 5, "comunicacion": 3, "investigacion": 2, "aprendizaje": 2, "modelado": 1 },
+    "ml-engineer": { "aprendizaje": 5, "vision": 3, "lenguaje": 2, "operacion": 2, "rendimiento": 1, "software": 1, "estadistica": 1 },
+    "ai-engineer": { "iaAplicada": 5, "producto": 4, "software": 3, "lenguaje": 2, "operacion": 1 },
+    "data-engineer": { "infraestructura": 5, "modelado": 4, "software": 2, "operacion": 2, "rendimiento": 2 },
+    "quant-base": { "finanzas": 5, "riesgo": 3, "decisiones": 3, "estadistica": 3, "investigacion": 2, "rendimiento": 1 }
   }
 }

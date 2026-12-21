@@ -13,14 +13,14 @@
 <meta property="og:title" content="Material de estudio | Aperture">
 <meta property="og:description" content="Cursos, libros y videos de datos, IA, ingeniería de software y finanzas cuantitativas, con rutas profesionales.">
 <meta property="og:url" content="https://aperture-systems-lab.github.io/material-estudio-data-science-ia/">
-<meta property="og:image" content="https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/vista-previa.png">
+<meta property="og:image" content="https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Material de estudio de Aperture">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Material de estudio | Aperture">
 <meta name="twitter:description" content="Cursos, libros y videos de datos, IA, ingeniería de software y finanzas cuantitativas, con rutas profesionales.">
-<meta name="twitter:image" content="https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/vista-previa.png">
+<meta name="twitter:image" content="https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/preview.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +29,7 @@
   "url": "https://aperture-systems-lab.github.io/material-estudio-data-science-ia/",
   "inLanguage": "es",
   "description": "Cursos, libros y videos de datos, IA, ingeniería de software y finanzas cuantitativas, con rutas profesionales.",
-  "publisher": { "@type": "Organization", "name": "Semillero Aperture", "logo": "https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/aperture-eye-cyan.png" },
+  "publisher": { "@type": "Organization", "name": "Semillero Aperture", "logo": "https://aperture-systems-lab.github.io/material-estudio-data-science-ia/assets/logo.png" },
   "potentialAction": {
     "@type": "SearchAction",
     "target": "https://aperture-systems-lab.github.io/material-estudio-data-science-ia/?q={q}",
@@ -39,12 +39,11 @@
 </script>
 <script>document.documentElement.classList.add('js');</script>
 <style>.js .estatico, html:not(.js) .cargando { display: none; }</style>
-<link rel="icon" type="image/png" href="assets/aperture-eye-cyan.png">
+<link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilos.css">
-<link rel="stylesheet" href="assets/roadmaps.css">
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 
@@ -54,11 +53,11 @@
       <div>
         <p class="prompt"><span class="tenue">~/aperture $</span> cat material-de-estudio<span class="cursor"></span></p>
         <h1>MATERIAL DE<br><span class="cian">ESTUDIO</span></h1>
-        <p class="intro">Cursos, libros y videos elegidos por el semillero, y rutas profesionales para saber qué estudiar primero</p>
+        <p class="intro">Cursos, libros y videos que los miembros del semillero Aperture revisaron y eligieron con cuidado, y rutas profesionales para saber qué estudiar primero</p>
       </div>
     </div>
   </div>
-  <img class="ojo-fondo" src="assets/aperture-eye-cyan.png" alt="">
+  <img class="ojo-fondo" src="assets/logo.png" alt="">
 </header>
 
 <section class="envoltura rutas" id="rutas" aria-labelledby="rutasTitulo">
@@ -79,11 +78,8 @@
 
 <div class="barra">
   <div class="envoltura barra-interior">
-    <div class="barra-superior">
-      <input id="busca" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar material" autocomplete="off">
-      <button type="button" class="toggle-filtros" id="toggleFiltros" aria-expanded="false" aria-controls="filtrosMaterial">Filtros</button>
-    </div>
-    <div class="filtros-recursos" id="filtrosMaterial" role="group" aria-label="Filtros de la biblioteca"></div>
+    <input id="busca" type="search" placeholder="Buscar curso o tema…" aria-label="Buscar material" autocomplete="off">
+    <div class="filtros-recursos" id="filtrosMaterial" role="group" aria-label="Filtrar por tipo"></div>
   </div>
 </div>
 
@@ -107,9 +103,9 @@
   <div class="envoltura" id="contribuir"></div>
 </footer>
 
-<script src="assets/comun.js"></script>
+<script src="assets/common.js"></script>
 <script src="assets/robots.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/material.js"></script>
 <script src="assets/roadmaps.js"></script>
 </body>
 </html>

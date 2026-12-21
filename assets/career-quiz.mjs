@@ -13,7 +13,6 @@ export function crearPuntuador({ preguntas, dimensiones, perfiles }) {
     return valores.map((fila) => fila.map((valor, d) => valor - medias[d]));
   });
 
-  // Una dimensión repetida reparte su peso entre sus preguntas.
   const escalas = claves.map((_, d) => Math.sqrt(muestras.reduce((suma, filas) =>
     suma + promedio(filas.map((fila) => fila[d] ** 2)), 0)));
   if (escalas.some((escala) => !escala)) throw new Error('Hay dimensiones sin variación.');
@@ -41,7 +40,6 @@ export function crearPuntuador({ preguntas, dimensiones, perfiles }) {
 
     const rutas = modelos.map(({ id, perfil, aportes, escala }) => {
       const evidencia = elegidas.reduce((suma, { q, opcion }) => suma + aportes[q][opcion], 0);
-      // Las respuestas neutrales no aportan evidencia ni reducen la escala de referencia.
       const z = escala ? evidencia / escala : 0;
       const afinidad = 50 + 50 * z / Math.hypot(4, z);
       const razones = claves.map((clave, d) => ({

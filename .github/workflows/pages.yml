@@ -1,6 +1,5 @@
 name: Publicar web
 
-# Cada cambio en main valida y vuelve a publicar la biblioteca y las rutas.
 on:
   push:
     branches: [main]
@@ -28,29 +27,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verificar la jerarquía de rutas
-        run: python scripts/verificar_rutas.py
-
       - name: Verificar la clasificación de los recursos
-        run: python scripts/verificar_recursos.py
-
-      - name: Verificar el test vocacional
-        run: node scripts/verificar_test_vocacional.mjs
-
-      - name: Verificar los ejercicios de las rutas
-        run: python scripts/verificar_ejercicios.py
+        run: python scripts/validate.py
 
       - name: Buscar imágenes de portada
-        run: python scripts/imagenes.py
+        run: python scripts/images.py
 
       - name: Armar el sitio
         run: |
           mkdir _site
-          cp -r index.html roadmaps.html README.md imagenes.json assets material-adicional roadmaps _site/
+          cp -r index.html README.md assets data roadmaps _site/
 
-      # Copia del material en HTML para buscadores y vistas sin JavaScript.
       - name: Material sin JavaScript
-        run: python scripts/estatico.py _site/index.html README.md
+        run: python scripts/static_html.py _site/index.html README.md
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -10,943 +10,351 @@
 
 ---
 
-Material elegido por el semillero para aprender datos, IA, ingeniería de software y finanzas cuantitativas. Cada temática ofrece una selección inicial y práctica adicional en «Ver más».
-
----
-
-## Tabla de contenidos
-
-**Fundamentos compartidos**
-
-- [Programación](#programación)
-- [Control de versiones](#control-de-versiones)
-- [Matemáticas y estadística](#matemáticas-y-estadística)
-- [Bases de datos](#bases-de-datos)
-- [Conjuntos de datos](#conjuntos-de-datos)
-
-**Data & Analytics**
-
-- [Programación científica](#programación-científica)
-- [Limpieza de datos](#limpieza-de-datos)
-- [Visualización de datos](#visualización-de-datos)
-- [Inteligencia de negocios](#inteligencia-de-negocios)
-
-**Machine Learning**
-
-- [Aprendizaje automático](#aprendizaje-automático)
-- [Redes neuronales](#redes-neuronales)
-- [Visión por computador](#visión-por-computador)
-- [Procesamiento de lenguaje natural](#procesamiento-de-lenguaje-natural)
-- [Sistemas de recomendación](#sistemas-de-recomendación)
-- [Evaluación y despliegue de modelos](#evaluación-y-despliegue-de-modelos)
-- [Competencias](#competencias)
-
-**Artificial Intelligence**
-
-- [Modelos de lenguaje](#modelos-de-lenguaje)
-- [Aplicaciones de IA](#aplicaciones-de-ia)
-- [Investigación](#investigación)
-
-**Data & ML Infrastructure**
-
-- [Ingeniería de datos](#ingeniería-de-datos)
-- [Operaciones de aprendizaje automático](#operaciones-de-aprendizaje-automático)
-
-**Software Engineering**
-
-- [Desarrollo web](#desarrollo-web)
-- [JavaScript](#javascript)
-- [TypeScript](#typescript)
-- [React](#react)
-- [Servicios web](#servicios-web)
-- [APIs REST](#apis-rest)
-- [Autenticación y seguridad](#autenticación-y-seguridad)
-- [Pruebas de software](#pruebas-de-software)
-- [Entrega de software](#entrega-de-software)
-
-**Quantitative Finance**
-
-- [Matemáticas financieras y procesos estocásticos](#matemáticas-financieras-y-procesos-estocásticos)
-- [Econometría y series temporales](#econometría-y-series-temporales)
-- [Derivados financieros](#derivados-financieros)
-- [Microestructura de mercados](#microestructura-de-mercados)
-- [Finanzas cuantitativas y backtesting](#finanzas-cuantitativas-y-backtesting)
-- [Riesgo financiero](#riesgo-financiero)
-- [Portafolios y optimización](#portafolios-y-optimización)
-- [C++ y sistemas de alto rendimiento](#c-y-sistemas-de-alto-rendimiento)
-
-- [Cómo contribuir](#cómo-contribuir)
+Material elegido por el semillero para aprender datos, IA, ingeniería de software y finanzas cuantitativas. Cada temática reúne solo recursos esenciales.
 
 ---
 
 ## Programación
 
-- [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
-
-  El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
-
-- [CS50’s Introduction to Programming with Python (CS50P) — Harvard](https://cs50.harvard.edu/python/) `Curso` - `Inglés`
-
-  Curso abierto de Harvard con clases, notas y ejercicios autocorregibles sobre funciones, excepciones, pruebas unitarias y programación orientada a objetos en Python.
-
-- [Python Programming MOOC 2025 — Universidad de Helsinki](https://programming-25.mooc.fi/) `Curso` - `Inglés`
-
-  Material y ejercicios de programación básica y avanzada disponibles de forma abierta. El curso acredita por separado.
-
 - [Curso completo de Python desde cero — MoureDev](https://www.youtube.com/watch?v=Kp4Mvapo5kc) `Video` - `Español`
 
   Curso práctico en español desde fundamentos hasta clases, módulos y manejo de errores, con repositorio de código y ejercicios.
 
-[Ver más material](material-adicional/programacion.md)
+- [Curso de Python desde cero — Soy Dalto](https://www.youtube.com/watch?v=nKPbfIU442g) `Video` - `Español`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Curso completo y muy ameno para aprender Python desde cero, con ejemplos sencillos y ejercicios para practicar cada concepto.
+
+- [Harvard CS50 (2026): curso completo de ciencias de la computación — freeCodeCamp](https://www.youtube.com/watch?v=gmuTjeQUbTM) `Video` - `Inglés`
+
+  El curso introductorio de Harvard: algoritmos, C, Python, SQL y desarrollo web, para entender cómo funcionan los programas por dentro.
 
 ---
 
 ## Control de versiones
 
-- [Charla: Introducción a Git y GitHub](https://www.youtube.com/watch?v=Ovxdwatt9bo) `Video` - `Español`
+- [Introducción a Git y GitHub](https://www.youtube.com/watch?v=Ovxdwatt9bo) `Video` - `Español`
 
-  Charla del semillero con práctica guiada; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-git). *Del canal de Aperture.*
+  Práctica guiada; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-git).
 
-- [Pro Git — Scott Chacon y Ben Straub](https://git-scm.com/book/es/v2) `Libro` - `Español`
+- [Curso completo de Git y GitHub desde cero — MoureDev](https://www.youtube.com/watch?v=3GymExBkKjE) `Video` - `Español`
 
-  Libro abierto sobre commits, ramas, remotos y estrategias de colaboración.
+  Curso para principiantes que va desde los comandos básicos hasta ramas, fusiones y colaboración en GitHub, con ejemplos paso a paso.
 
-- [The Missing Semester of Your CS Education — MIT](https://missing.csail.mit.edu/) `Curso` - `Inglés`
+- [Git y GitHub desde cero: curso completo 2026 — Píldoras de programación](https://www.youtube.com/watch?v=ZCiKsdoPfhY) `Video` - `Español`
 
-  Curso abierto con clases y ejercicios sobre terminal, automatización y control de versiones.
-
-  - [The Missing Semester: terminal, shell y automatización](https://missing.csail.mit.edu/2026/course-shell/) `Curso` - `Inglés`
-
-    Practica comandos, tuberías y scripts de shell para automatizar tareas de desarrollo y procesamiento.
-
-  - [The Missing Semester: Git y control de versiones](https://missing.csail.mit.edu/2026/version-control/) `Curso` - `Inglés`
-
-    Practica commits, ramas e inspección del historial y explica el modelo de datos de Git.
-
-[Ver más material](material-adicional/control-de-versiones.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Curso de unas 8 horas que recorre el flujo de trabajo completo con Git y GitHub: commits, ramas, conflictos, pull requests y trabajo en equipo.
 
 ---
 
 ## Matemáticas y estadística
 
-- [Introducción a la estadística — OpenStax](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/indice) `Libro` - `Español`
+- [Introduction to Statistics and Data Analysis — Steve Brunton](https://www.youtube.com/playlist?list=PLMrJAkhIeNNT14qn1c5qdL29A1UaHamjx) `Video` - `Inglés`
 
-  Texto abierto con ejercicios de muestreo, probabilidad, inferencia y regresión.
+  Serie de Steve Brunton (Universidad de Washington) que explica con claridad estadística descriptiva, distribuciones, estimación, intervalos de confianza y contrastes de hipótesis.
 
-  - [OpenStax: datos, muestreo y variación — Barbara Illowsky y Susan Dean, OpenStax](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-2-datos-muestreo-y-variacion-de-datos-y-muestreo) `Libro` - `Español`
+  - [Probability Bootcamp — Steve Brunton](https://www.youtube.com/playlist?list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V) `Video` - `Inglés`
 
-    Sección sobre tipos de datos, variación y métodos de muestreo con ejemplos y preguntas de comprobación.
+    Repaso de probabilidad para datos: variables aleatorias, distribuciones, esperanza y teorema de Bayes.
 
-  - [OpenStax: regresión lineal y correlación — Barbara Illowsky y Susan Dean, OpenStax](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/12-introduccion) `Libro` - `Español`
+  - [Optimization Bootcamp — Steve Brunton](https://www.youtube.com/playlist?list=PLMrJAkhIeNNS3UT10txhV70ZwIeIjkMQp) `Video` - `Inglés`
 
-    Capítulo de regresión lineal y correlación con ajuste, predicción, valores atípicos y ejercicios.
+    Optimización para machine learning: gradientes, descenso de gradiente, convexidad y restricciones.
 
-  - [OpenStax: estimación e intervalos de confianza](https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-introduccion) `Libro` - `Español`
+  - [Singular Value Decomposition — Steve Brunton](https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv) `Video` - `Inglés`
 
-    Introduce estimación a partir de muestras, error estándar e interpretación de intervalos de confianza. El capítulo incluye problemas de medias y proporciones.
+    La descomposición en valores singulares y su uso en PCA, compresión y reducción de dimensión.
 
-- [OpenIntro Statistics](https://www.openintro.org/book/os/) `Libro` - `Inglés`
+- [Mathematics for Machine Learning and Data Science — DeepLearning.AI](https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science) `Curso` - `Inglés`
 
-  Libro abierto con problemas, datos y laboratorios para inferencia y regresión.
+  Especialización de Luis Serrano en tres cursos con laboratorios en Python, pensada justo para las matemáticas que usa el machine learning. <!-- imagen: https://home-wordpress.deeplearning.ai/wp-content/uploads/2022/12/the-math-behind-ai-thumbnail-3.webp -->
 
-- [Estadística y probabilidad — Khan Academy](https://es.khanacademy.org/math/statistics-probability) `Curso` - `Español`
+  - [Linear Algebra for Machine Learning and Data Science — DeepLearning.AI](https://www.coursera.org/learn/machine-learning-linear-algebra) `Curso` - `Inglés`
 
-  Lecciones y práctica de estadística descriptiva, distribuciones e inferencia. El material se puede consultar gratis.
+    Vectores, matrices, sistemas de ecuaciones, transformaciones lineales y valores propios, con laboratorios en Python.
 
-[Ver más material](material-adicional/matematicas-y-estadistica.md)
+  - [Calculus for Machine Learning and Data Science — DeepLearning.AI](https://www.coursera.org/learn/machine-learning-calculus) `Curso` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+    Derivadas, gradientes y descenso de gradiente aplicados al entrenamiento de modelos.
+
+  - [Probability & Statistics for Machine Learning and Data Science — DeepLearning.AI](https://www.coursera.org/learn/machine-learning-probability-and-statistics) `Curso` - `Inglés`
+
+    Estadística descriptiva, distribuciones, estimación, intervalos de confianza, contrastes de hipótesis y A/B testing.
+
+- [3Blue1Brown](https://www.youtube.com/@3blue1brown) `Video` - `Inglés`
+
+  Animaciones que dan la intuición visual detrás de las matemáticas: qué significa de verdad una matriz, una derivada o una probabilidad.
+
+  - [Essence of linear algebra — 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab) `Video` - `Inglés`
+
+    Serie corta que explica vectores, matrices, determinantes y valores propios como transformaciones geométricas.
+
+  - [Essence of calculus — 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr) `Video` - `Inglés`
+
+    Serie que construye derivadas, integrales y la regla de la cadena a partir de dibujos y ejemplos.
+
+- [Statistics 110: Probability — Joe Blitzstein, Harvard](https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo) `Video` - `Inglés`
+
+  Clases completas de probabilidad de Harvard: conteo, probabilidad condicional, Bayes, esperanza y distribuciones, con muchos ejemplos resueltos.
 
 ---
 
 ## Bases de datos
 
-- [CS50’s Introduction to Databases with SQL — Harvard](https://cs50.harvard.edu/sql/) `Curso` - `Inglés`
+- [Aprende SQL — curso interactivo desde cero](https://www.aprendesql.dev/) `Curso` - `Español` <!-- imagen: https://www.aprendesql.dev/og-image.jpg -->
 
-  Clases y ejercicios abiertos sobre consultas, diseño, vistas e índices. La certificación tiene condiciones independientes.
+  Curso gratuito con lecciones cortas y ejercicios en el navegador para practicar SELECT, JOIN y GROUP BY, con exámenes y certificado.
 
-  - [CS50 SQL, semana 0: consultas — Harvard CS50 SQL](https://cs50.harvard.edu/sql/weeks/0/) `Curso` - `Inglés`
+- [Curso de SQL desde CERO (Completo) — Soy Dalto](https://www.youtube.com/watch?v=DFg1V-rO6Pg) `Video` - `Español`
 
-    Semana 0 con clase, notas y problemas sobre filtros, agregaciones y ordenación en SQLite.
+  Curso completo en un solo video: consultas, filtros, agregaciones, relaciones entre tablas y JOIN, con ejemplos paso a paso.
 
-  - [CS50 SQL, semana 1: relaciones — Harvard CS50 SQL](https://cs50.harvard.edu/sql/weeks/1/) `Curso` - `Inglés`
+- [Harvard CS50’s Intro to Databases with SQL — freeCodeCamp](https://www.youtube.com/watch?v=WXk7yDqsKxs) `Video` - `Inglés`
 
-    Semana 1 con ejemplos y ejercicios sobre relaciones, cardinalidad, subconsultas, agregaciones y JOIN.
-
-- [AprendeSQL](https://www.aprendesql.dev/) `Curso` - `Español`
-
-  Curso gratuito y práctico de SQL con certificado.
-
-- [PostgreSQL — tutorial y documentación de SQL](https://www.postgresql.org/docs/current/tutorial.html) `Sitio` - `Inglés`
-
-  Consulta oficial con un tutorial de SQL relacional y capítulos para estudiar ventanas, CTE y planes de ejecución.
-
-  - [Interpretar planes con EXPLAIN en PostgreSQL — PostgreSQL Global Development Group](https://www.postgresql.org/docs/current/using-explain.html) `Sitio` - `Inglés`
-
-    Capítulo de EXPLAIN y EXPLAIN ANALYZE con planes de filtros, índices, ordenamientos y uniones, estimaciones y mediciones observadas.
-
-  - [PostgreSQL: respaldar y restaurar con un volcado SQL](https://www.postgresql.org/docs/current/backup-dump.html) `Sitio` - `Inglés`
-
-    Practica el volcado y la restauración con una base aislada y reconcilia los recuentos. Documenta la frecuencia, la ventana de retención y quién comprueba las copias.
-
-  - [PostgreSQL: transacciones, rollback y puntos de restauración](https://www.postgresql.org/docs/current/tutorial-transactions.html) `Sitio` - `Inglés`
-
-    Practica agrupar cambios con transacciones, recuperar un punto de restauración e impedir cambios parciales.
-
-  - [PostgreSQL: restricciones e integridad relacional](https://www.postgresql.org/docs/current/ddl-constraints.html) `Sitio` - `Inglés`
-
-    Referencia con SQL para claves, unicidad, restricciones de comprobación e integridad referencial.
-
-  - [PostgreSQL: crear, poblar y consultar tablas SQL](https://www.postgresql.org/docs/current/tutorial-sql.html) `Sitio` - `Inglés`
-
-    Tutorial con tablas, inserciones, filtros, joins y agregaciones. Adapta el esquema para consultar eventos por símbolo y fecha.
-
-  - [PostgreSQL: comprobar permisos por fila](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) `Sitio` - `Inglés`
-
-    Ejemplos ejecutables de políticas por fila. Usa una base local con datos sintéticos y dos roles de prueba para comprobar las filas visibles.
-
-[Ver más material](material-adicional/bases-de-datos.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Conjuntos de datos
-
-- [Catálogo de Datos Abiertos de Colombia — Portal Nacional de Datos Abiertos de Colombia](https://www.datos.gov.co/browse) `Sitio` - `Español`
-
-  Catálogo de insumos para el proyecto de datos abiertos. Revisa metadatos, entidad, fecha, licencia y formatos del conjunto elegido.
-
-- [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés`
-
-  Datasets con notebooks públicos de la comunidad para aprender. *Recomendado por Datogami.*
-
-[Ver más material](material-adicional/conjuntos-de-datos.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Programación científica
-
-- [Tutoriales iniciales de pandas](https://pandas.pydata.org/docs/getting_started/intro_tutorials/) `Sitio` - `Inglés`
-
-  Recetas oficiales para importar datos, combinar tablas, resumir resultados y manejar series temporales.
-
-[Ver más material](material-adicional/programacion-cientifica.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  El curso CS50 SQL de Harvard completo: consultas, relaciones, diseño de esquemas, vistas, índices y optimización.
 
 ---
 
 ## Limpieza de datos
 
-- [Análisis exploratorio de datos en Python — datos.gob.es](https://datos.gob.es/es/guias-e-informes/guia-practica-de-introduccion-al-analisis-exploratorio-de-datos-en-python) `Sitio` - `Español`
+- [Data Cleaning — Kaggle Learn](https://www.kaggle.com/learn/data-cleaning) `Curso` - `Inglés` <!-- imagen: https://www.kaggle.com/static/images/kaggle-wordmark-gradient.png -->
 
-  Tutorial abierto con Python sobre calidad del aire en Castilla y León. El artículo enlaza el PDF con datos, código, tratamiento de atípicos, correlaciones y gráficos.
+  Curso corto con cuadernos en el navegador: valores faltantes, escalado y normalización, fechas, codificación de caracteres y entradas inconsistentes.
 
-- [Data 100: limpieza y análisis exploratorio — UC Berkeley, Data 100](https://ds100.org/course-notes-su23/eda/eda.html) `Curso` - `Inglés`
+- [Tutorial: LIMPIEZA DE DATOS con Python y Pandas — Codificando Bits](https://www.youtube.com/watch?v=bGnD1Ki7j-g) `Video` - `Español`
 
-  Capítulo con datos reales que comprueba estructura, granularidad, alcance, temporalidad y calidad antes de interpretar resultados.
+  Recorrido paso a paso con pandas sobre un conjunto real: datos faltantes, duplicados, tipos, valores atípicos y errores tipográficos.
 
-[Ver más material](material-adicional/limpieza-de-datos.md)
+- [Watch me CLEAN DATA in Minutes with Python — Karina Data Scientist](https://www.youtube.com/watch?v=Y_s3hndYbB0) `Video` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Limpieza de un dataset complejo en vivo, con diez consejos prácticos para revisar, transformar y validar los datos antes del análisis.
 
 ---
 
 ## Visualización de datos
 
-- [Casos de rediseño de gráficos — Storytelling with Data, Cole Nussbaumer Knaflic y equipo](https://www.storytellingwithdata.com/makeovers-1) `Sitio` - `Inglés`
+- [Gráficos Estadísticos (Curso COMPLETO) — Matemáticas profe Alex](https://www.youtube.com/playlist?list=PLeySRPnY35dHPj-BOGu_fPKa30L61ITHF) `Video` - `Español`
 
-  Galería de casos antes y después. Permite comparar contexto, jerarquía visual, anotaciones y elección de gráficos con revisiones explicadas.
+  Lista de videos que explica, desde cero y con ejercicios, cómo construir e interpretar gráficos de barras, circulares, histogramas, diagramas de caja y de tallos y hojas.
 
-- [Kaggle Learn — Data Visualization](https://www.kaggle.com/learn/data-visualization) `Curso` - `Inglés`
+- [¿Cómo seleccionar la gráfica correcta? — Comunicación Numérica](https://www.youtube.com/watch?v=aQnMJGjG5gA) `Video` - `Español`
 
-  Curso de gráficos con seaborn y notebooks interactivos. Requiere una cuenta para ejecutar las prácticas en Kaggle.
+  Guía para elegir el tipo de gráfico según el mensaje: comparar, mostrar evolución, distribución, composición o relación entre variables.
 
-[Ver más material](material-adicional/visualizacion-de-datos.md)
+- [Chartosaur — visualización de datos y storytelling](https://www.chartosaur.com/) `Sitio` - `Inglés` <!-- imagen: https://www.chartosaur.com/hero.png -->
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Artículos, ejemplos y marcos prácticos para diseñar gráficos claros y contar historias con datos.
 
----
+- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
 
-## Inteligencia de negocios
-
-- [Informe de Excel a Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/power-bi/create-reports/desktop-excel-stunning-report) `Sitio` - `Español`
-
-  Proyecto guiado con un libro de muestra y Power BI Desktop.
-
-- [Caso de ventas y devoluciones en Power BI — Microsoft Learn](https://learn.microsoft.com/es-es/power-bi/create-reports/sample-sales-returns) `Sitio` - `Español`
-
-  Recorre un informe de ventas y devoluciones con datos de muestra, comprueba cambios por periodos, filtra por producto y relaciona devoluciones con decisiones de negocio.
-
-- [Excel for Data Analytics — Luke Barousse](https://www.youtube.com/watch?v=pCJ15nGFgVg) `Curso` - `Inglés`
-
-  Curso con vídeo, libros de trabajo descargables y proyectos. Practica fórmulas, tablas, tablas dinámicas, Power Query y dashboards. El itinerario principal es gratuito y algunas funciones requieren una versión compatible de Excel.
-
-[Ver más material](material-adicional/inteligencia-de-negocios.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
 
 ---
 
 ## Aprendizaje automático
 
-- [Curso intensivo de aprendizaje automático — Google](https://developers.google.com/machine-learning/crash-course?hl=es-419) `Curso` - `Español`
+- [Todos los modelos de Machine Learning que usa tu empresa explicados simple en 17 minutos — DataScience ForBusiness](https://www.youtube.com/watch?v=XkkOyfo8gvI) `Video` - `Español`
 
-  Lecciones y ejercicios abiertos sobre regresión, clasificación, datos y generalización.
+  Repaso rápido y sin fórmulas de los modelos más usados en empresas: regresión, clasificación, árboles, ensambles y agrupamiento, con ejemplos de negocio.
 
-  - [Dividir el conjunto de datos — Google](https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419) `Sitio` - `Español`
+- [Machine learning con Python — Joaquín Amat Rodrigo](https://cienciadedatos.net/machine-learning-python) `Sitio` - `Español` <!-- imagen: https://cienciadedatos.net/images/og-default.png -->
 
-    Explicación abierta de las particiones de entrenamiento, validación y prueba, y del riesgo de fugas de datos.
+  Decenas de guías largas con código: árboles, random forest, gradient boosting, validación cruzada y selección de modelos con scikit-learn.
 
-  - [Precisión, exhaustividad y métricas de clasificación — Google for Developers](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419) `Sitio` - `Español`
+- [An Introduction to Statistical Learning with Applications in Python](https://www.statlearning.com) `Libro` - `Inglés` <!-- imagen: https://images.squarespace-cdn.com/content/v1/5ff2adbe3fe4fe33db902812/8b373fbe-d1b4-4351-b803-0d3cd5bba1b0/ISLP_cover.png -->
 
-    Introductorio. Ejercicios para interpretar una matriz de confusión, elegir umbrales y razonar sobre clases desbalanceadas.
+  Libro de Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani y Jonathan Taylor. La portada enlaza el PDF abierto de la edición Python. Los laboratorios cubren regresión, clasificación, remuestreo, árboles y aprendizaje no supervisado.
 
-- [Dot CSV — Aprende Inteligencia Artificial](https://www.youtube.com/playlist?list=PL-Ogd76BhmcC_E2RjgIIJZd1DQdYHcVf0) `Video` - `Español`
+  - [ISLP, laboratorio 3: regresión lineal — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html) `Libro` - `Inglés`
 
-  serie de Carlos Santana que arranca desde qué es el machine learning: aprendizaje supervisado y no supervisado, modelos y regresión lineal
+    Laboratorio 3 de ISLP. Ajusta regresión lineal simple y múltiple, revisa residuos y explora interacciones y relaciones no lineales.
 
-- [Kaggle Learn — Intro to Machine Learning](https://www.kaggle.com/learn/intro-to-machine-learning) `Curso` - `Inglés`
+  - [ISLP, laboratorio 4: regresión logística y clasificación — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch04-classification-lab.html) `Libro` - `Inglés`
 
-  curso corto e interactivo: tu primer modelo, validación, overfitting y random forest, con notebooks en el navegador
+    Laboratorio 4 de ISLP. Estima probabilidades con regresión logística, compara predicciones y contrasta clasificadores con datos de mercado.
 
-- [Machine Learning — StatQuest with Josh Starmer](https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF) `Video` - `Inglés`
+  - [ISLP, laboratorio 5: validación cruzada y bootstrap — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html) `Libro` - `Inglés`
 
-  Explicaciones visuales paso a paso sobre regresión, validación cruzada, árboles, gradient boosting y métricas de clasificación.
+    Laboratorio 5 de ISLP. Compara validación simple, validación cruzada y bootstrap con conjuntos de datos y código ejecutable.
 
-[Ver más material](material-adicional/aprendizaje-automatico.md)
+  - [ISLP, laboratorio 8: árboles y boosting — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html) `Libro` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+    Laboratorio 8 de ISLP. Entrena y evalúa árboles, bagging, random forests y gradient boosting en Python.
+
+  - [ISLP, laboratorio 12: PCA y agrupamiento — James, Witten, Hastie, Tibshirani y Taylor, ISLP](https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html) `Libro` - `Inglés`
+
+    Laboratorio 12 de ISLP. Calcula PCA, aplica k-means y clustering jerárquico y examina el efecto del escalado y de elegir distintos grupos.
+
+- [CS229: Machine Learning — Stanford](https://cs229.stanford.edu/) `Curso` - `Inglés` <!-- imagen: https://i.ytimg.com/vi/jGwO_UgTS7I/maxresdefault.jpg -->
+
+  Notas y material docente con derivaciones de modelos supervisados y no supervisados, selección de modelos y teoría de la generalización.
+
+  - [CS229: notas de modelos y teoría del aprendizaje](https://cs229.stanford.edu/main_notes.pdf) `Curso` - `Inglés`
+
+    Deriva modelos probabilísticos, optimización y cotas de generalización. Relaciona tamaño de muestra, capacidad de la clase y error fuera de muestra.
+
+  - [CS229: clases grabadas de 2018 — Andrew Ng](https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU) `Video` - `Inglés`
+
+    Grabaciones del curso con derivaciones y explicaciones de modelos supervisados y no supervisados.
 
 ---
 
 ## Redes neuronales
 
-- [Learn PyTorch for Deep Learning — Daniel Bourke](https://www.learnpytorch.io/) `Curso` - `Inglés`
+- [Stanford CS230: Deep Learning, otoño 2025 — Stanford Online](https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X) `Video` - `Inglés`
 
-  Curso abierto con explicaciones, notebooks y ejercicios de entrenamiento, clasificación y visión en PyTorch.
+  Clases grabadas del curso de Andrew Ng: redes neuronales, optimización, regularización, redes convolucionales, secuencias y consejos para proyectos reales.
 
-  - [Fundamentos del flujo de PyTorch](https://www.learnpytorch.io/01_pytorch_workflow/) `Curso` - `Inglés`
+- [Neural Networks from Scratch in Python — Harrison Kinsley y Daniel Kukieła](https://nnfs.io/) `Libro` - `Inglés` <!-- imagen: https://nnfs.io/static/images/neural-networks-from-scratch-main-dark.png -->
 
-    Implementa pérdida, optimizador, retropropagación y un bucle de entrenamiento con separación de datos.
+  Construye una red neuronal desde cero en Python puro: neuronas, activaciones, pérdida, retropropagación y optimizadores como SGD y Adam.
 
-  - [Clasificación neuronal en PyTorch](https://www.learnpytorch.io/02_pytorch_classification/) `Curso` - `Inglés`
+- [Cómo hacer redes neuronales en Python](https://www.youtube.com/watch?v=HJOEDy0c3vI) `Video` - `Español`
 
-    Entrena clasificadores binarios y multiclase, compara salidas y funciones de pérdida y revisa predicciones.
+  Incluye un playground; el código está en su [repositorio](https://github.com/aperture-systems-lab/charla-redes-neuronales).
 
-  - [Entrenamiento para visión con PyTorch](https://www.learnpytorch.io/03_pytorch_computer_vision/) `Curso` - `Inglés`
+- [EstudIA 2026 — Laboratorios de Inteligencia Artificial](https://github.com/eslopezag/estud-ia-labs) `Repo` - `Español`
 
-    Prepara tensores e imágenes, carga lotes, entrena clasificadores y examina errores.
+  Notebooks prácticos de redes neuronales, visión por computador, transformers, embeddings, ajuste de modelos, multimodalidad, RAG y agentes.
 
-- [Dot CSV — ¿Qué son las redes neuronales?](https://www.youtube.com/playlist?list=PL-Ogd76BhmcB9OjPucsnc2-piEE96jJDQ) `Video` - `Español`
-
-  serie de Carlos Santana que construye la idea desde la neurona hasta backpropagation, con una red programada en Python
-
-- [3Blue1Brown — Neural networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) `Video` - `Inglés`
-
-  las animaciones de Grant Sanderson que hacen visible qué hace una red: capas, descenso del gradiente y backpropagation
-
-[Ver más material](material-adicional/redes-neuronales.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Autor: Esteban López (@eslopezag).
 
 ---
 
 ## Visión por computador
 
-- [OpenCV Course — freeCodeCamp](https://www.youtube.com/watch?v=oXlwWbU8l2o) `Video` - `Inglés`
+- [Stanford CS231N: Deep Learning for Computer Vision, 2025 — Stanford Online](https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16) `Video` - `Inglés`
 
-  Taller con código de manipulación, bordes, dibujos, máscaras y vídeo. Incluye repositorio para seguir la práctica.
+  Clases grabadas del curso de Stanford: clasificación de imágenes, redes convolucionales, detección, segmentación, modelos generativos y visión con transformers.
 
-- [OpenCV — tutoriales de imagen y vídeo — Proyecto OpenCV](https://docs.opencv.org/4.x/d9/df8/tutorial_root.html) `Sitio` - `Inglés`
+- [Restaurant Analysis using Computer Vision, curso completo — Murtaza's Workshop](https://www.youtube.com/watch?v=KqL5ymW3foI) `Video` - `Inglés`
 
-  Documentación con ejemplos de Python para leer imágenes, transformar color, filtrar, interpolar y aplicar operadores morfológicos.
+  Proyecto práctico de principio a fin: detectar y seguir personas y objetos en video de un restaurante y convertirlo en métricas útiles.
 
-  - [OpenCV: suavizado y filtros](https://docs.opencv.org/4.x/d4/d13/tutorial_py_filtering.html) `Sitio` - `Inglés`
+- [Foundations of Computer Vision — Antonio Torralba, Phillip Isola y William T. Freeman](https://visionbook.mit.edu/) `Libro` - `Inglés` <!-- imagen: https://visionbook.mit.edu/figures/logo.jpg -->
 
-    Compara promedio, gaussiano, mediana y bilateral con imágenes y código reproducible.
+  Libro abierto de fundamentos de visión. Desarrolla la formación, la representación y el procesamiento de imágenes en capítulos con figuras y ejercicios.
 
-- [Python y OpenCV — Universidad Miguel Hernández](https://umh1782.umh.es/python/) `Curso` - `Español`
+  - [Representación del color en imágenes](https://visionbook.mit.edu/color.html) `Libro` - `Inglés`
 
-  Introductorio e intermedio. Apuntes, código y prácticas universitarias de captura y procesamiento de imágenes.
+    Explica modelos de color, representación con canales y transformaciones según la tarea de visión.
 
-[Ver más material](material-adicional/vision-por-computador.md)
+  - [Filtrado lineal de imágenes](https://visionbook.mit.edu/linear_image_filtering.html) `Libro` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+    Deriva convolución y diferencias entre filtros espaciales, con ejemplos que muestran cómo cambia una imagen.
+
+---
+
+## Evaluación, despliegue y operación de modelos
+
+- [Curso de DOCKER desde CERO (Completo) — Soy Dalto](https://www.youtube.com/watch?v=aYwcDTJdczQ) `Video` - `Español`
+
+  Curso completo para empaquetar aplicaciones en contenedores: imágenes, contenedores, Dockerfile, volúmenes, redes y Docker Compose.
+
+- [Curso COMPLETO de PYTHON desde CERO para BACKEND — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
+
+  Construye una API con FastAPI paso a paso: rutas, peticiones, validación, autenticación, base de datos y despliegue del servicio.
+
+- [Learn MLOps with MLflow and Databricks — freeCodeCamp](https://www.youtube.com/watch?v=tVskbekONlw) `Video` - `Inglés`
+
+  Curso completo de MLOps: seguimiento de experimentos, registro y versionado de modelos, despliegue y monitoreo con MLflow en Databricks.
+
+---
+
+## Nube
+
+- [Curso de AWS Desde Cero | Amazon Web Services — midulive](https://www.youtube.com/watch?v=zQyrhjEAqLs) `Video` - `Español`
+
+  Curso en directo para empezar con AWS: cuenta y facturación, usuarios y permisos, servidores, almacenamiento y despliegue de aplicaciones.
+
+- [Curso Completo de Introducción a AWS y Cloud Computing (Jornadas Cloud 2026) — BettaTech](https://www.youtube.com/watch?v=aU_g_cOia1E) `Video` - `Español`
+
+  Introducción a la computación en la nube y a los servicios principales de AWS: cómputo, almacenamiento, redes, bases de datos y buenas prácticas de seguridad y costos.
+
+- [Desplegar un clasificador de pingüinos con FastAPI, Docker y AWS — Esteban López](https://github.com/eslopezag/penguin_classification_deployment) `Repo` - `Inglés`
+
+  Proyecto educativo que sirve un modelo random forest como API con FastAPI, lo empaqueta con Docker y lo despliega en AWS con ECS o Lambda, paso a paso.
 
 ---
 
 ## Procesamiento de lenguaje natural
 
-- [Curso de spaCy (español)](https://course.spacy.io/es/) `Curso` - `Español`
+- [Stanford CS224N: Natural Language Processing with Deep Learning, 2024 — Christopher Manning](https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D) `Video` - `Inglés`
 
-  Curso en español con ejercicios interactivos de tokenización, reglas, entidades y pipelines.
+  Clases grabadas del curso de Stanford: vectores de palabras, redes neuronales para texto, atención, transformers, preentrenamiento y modelos de lenguaje.
 
-- [Características lingüísticas — spaCy](https://spacy.io/usage/linguistic-features) `Sitio` - `Inglés`
+- [Natural Language Processing Specialization — DeepLearning.AI](https://www.deeplearning.ai/specializations/natural-language-processing) `Curso` - `Inglés` <!-- imagen: https://home-wordpress.deeplearning.ai/wp-content/uploads/2020/12/YouTube-Thumbnails-2026-02-13T104543.492.png -->
 
-  Documentación abierta con ejemplos de tokenización, dependencias y entidades nombradas.
-
-- [Natural Language Processing with Python — NLTK](https://www.nltk.org/book/) `Libro` - `Inglés`
-
-  Libro gratuito para trabajar con corpus y sentar las bases del procesamiento de texto en Python.
-
-[Ver más material](material-adicional/procesamiento-de-lenguaje-natural.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Sistemas de recomendación
-
-- [Curso de sistemas de recomendación — Google for Developers](https://developers.google.com/machine-learning/recommendation?hl=es-419) `Curso` - `Español` - `Inglés`
-
-  Curso de filtrado, factorización y arquitectura en etapas. Incluye [portada en inglés](https://developers.google.com/machine-learning/recommendation) y lecciones específicas de cada método.
-
-  - [Tipos de sistemas de recomendación](https://developers.google.com/machine-learning/recommendation/overview/types) `Curso` - `Inglés`
-
-    Describe señales de interacción, tipos de filtrado y el papel de las representaciones de usuario e ítem.
-
-  - [Google — Content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics) `Curso` - `Inglés`
-
-    Ejemplo de similitud basada en rasgos mediante producto punto.
-
-  - [Recuperación de candidatos](https://developers.google.com/machine-learning/recommendation/dnn/retrieval) `Curso` - `Inglés`
-
-    Explica cómo seleccionar candidatos de un catálogo grande para reducir el trabajo de ranking.
-
-  - [Scoring de candidatos](https://developers.google.com/machine-learning/recommendation/dnn/scoring) `Curso` - `Inglés`
-
-    Distingue el objetivo de ranking y cómo combinar señales para ordenar los resultados.
-
-  - [Reordenación, diversidad y frescura](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking) `Curso` - `Inglés`
-
-    Explica restricciones, diversidad y frescura en la etapa final y sus compromisos con la relevancia.
-
-- [Volver a evaluar la referencia de popularidad — Yitong Ji, Aixin Sun, Jie Zhang y Chenliang Li](https://arxiv.org/abs/2005.13829) `Paper` - `Inglés`
-
-  Analiza cuándo un ranking por frecuencia es una referencia fuerte y cómo afectan los cambios temporales a la comparación.
-
-[Ver más material](material-adicional/sistemas-de-recomendacion.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Evaluación y despliegue de modelos
-
-- [scikit-learn — guía de usuario y ejemplos](https://scikit-learn.org/stable/user_guide.html) `Sitio` - `Inglés`
-
-  Documentación oficial con una guía temática y ejemplos ejecutables de preparación, evaluación, calibración y selección de modelos.
-
-  - [Construir variables con un ColumnTransformer y un pipeline — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/compose/plot_column_transformer_mixed_types.html) `Sitio` - `Inglés`
-
-    Ejemplo ejecutable con Titanic. Imputa y escala variables numéricas, codifica variables categóricas y ajusta el flujo completo sin mezclar entrenamiento y prueba.
-
-  - [Visualizar las particiones de validación cruzada — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cv_indices.html) `Sitio` - `Inglés`
-
-    Ejemplo reproducible que visualiza qué observaciones entran en cada partición al separar muestras por grupos, clases o tiempo.
-
-  - [Comparar validación cruzada anidada y no anidada — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_nested_cross_validation_iris.html) `Sitio` - `Inglés`
-
-    Ejecuta y compara validación cruzada anidada y no anidada para observar el sesgo al utilizar los mismos datos para seleccionar y evaluar.
-
-  - [Graficar y evaluar calibración de probabilidades — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/calibration/plot_calibration_curve.html) `Sitio` - `Inglés`
-
-    Ejemplo reproducible que compara curvas de calibración antes y después de ajustar probabilidades y estudia el efecto sobre Brier y log loss.
-
-  - [Ajustar el umbral de clasificación según costos — Proyecto scikit-learn](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html) `Sitio` - `Inglés`
-
-    Ejemplo de ajuste del umbral con costos de error y validación. Contrasta el umbral por defecto con un umbral que cambia la decisión de negocio.
-
-  - [scikit-learn: conteos y TF-IDF para texto](https://scikit-learn.org/stable/modules/feature_extraction.html#text-feature-extraction) `Sitio` - `Inglés`
-
-    Desarrolla la vectorización de documentos, n-gramas, pesos TF-IDF y normalización con código.
-
-  - [scikit-learn: clasificación de texto con rasgos dispersos](https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html) `Sitio` - `Inglés`
-
-    Vectoriza documentos, entrena clasificadores con rasgos dispersos y compara calidad y costo.
-
-  - [scikit-learn: curvas de precisión y exhaustividad por etiqueta](https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html) `Sitio` - `Inglés`
-
-    Construye curvas precisión-exhaustividad a partir de puntuaciones y compara agregación micro con resultados por etiqueta. Traslada el procedimiento a un conjunto de validación para elegir un umbral por etiqueta.
-
-  - [scikit-learn: Variables rezagadas y predicción cronológica](https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html) `Sitio` - `Inglés`
-
-    Ejemplo ejecutable que muestra la diferencia entre partición aleatoria y cronológica.
-
-- [Optimum ONNX: cuantización de modelos de texto — Hugging Face](https://huggingface.co/docs/optimum-onnx/onnxruntime/usage_guides/quantization) `Sitio` - `Inglés`
-
-  Recorre cuantización estática y dinámica de un modelo Transformer con ONNX Runtime. Compara la calidad y latencia en el entorno objetivo.
-
-[Ver más material](material-adicional/evaluacion-y-despliegue-de-modelos.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Competencias
-
-- [Kaggle Competitions](https://www.kaggle.com/competitions) `Sitio` - `Inglés`
-
-  La más grande: retos con datos reales y notebooks públicos.
-
-  - [Titanic: Machine Learning from Disaster — Kaggle](https://www.kaggle.com/competitions/titanic) `Sitio` - `Inglés`
-
-    Proyecto de clasificación tabular. Descarga y registra los datos y reserva una validación antes de enviar resultados. Los archivos y la participación requieren cuenta gratuita y aceptar las reglas del reto.
-
-- [DrivenData Competitions](https://www.drivendata.org/competitions/) `Sitio` - `Inglés`
-
-  Retos de ciencia de datos con impacto social.
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Cuatro cursos para crear aplicaciones de NLP: análisis de sentimiento, traducción, respuesta a preguntas y resúmenes, desde modelos clásicos hasta transformers.
 
 ---
 
 ## Modelos de lenguaje
 
-- [LLMs Done Right](https://ml-eafit.github.io/llms-done-right/) `Curso` - `Español`
+- [Neural networks: GPT, atención y transformers — 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) `Video` - `Inglés` <!-- imagen: https://i.ytimg.com/vi/wjZofJX0v4M/maxresdefault.jpg -->
 
-  Seis clases en español, cada dato con su paper. *Hecho por Jerónimo Hoyos.*
+  Serie animada que construye la intuición desde redes neuronales y retropropagación hasta cómo funcionan GPT, la atención y las capas de un transformer.
 
-- [Neural Networks: Zero to Hero — Andrej Karpathy](https://youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
+- [CME 295: Transformers & Large Language Models — Stanford](https://cme295.stanford.edu/syllabus/) `Curso` - `Inglés` <!-- imagen: https://cme295.stanford.edu/thumbnails/lecture-26-1.jpg -->
 
-  Karpathy construye desde cero micrograd, un GPT y el tokenizador.
+  Clases grabadas con diapositivas y lecturas: tokenización, embeddings, atención, arquitectura transformer, preentrenamiento, ajuste fino y alineación de LLM.
 
-  - [Zero to Hero: cuadernos y código de las lecciones](https://github.com/karpathy/nn-zero-to-hero) `Repo` - `Inglés`
+- [CS 312: Deep Learning Alchemy — Stanford](https://deep-learning-alchemy.github.io/) `Curso` - `Inglés` <!-- imagen: https://deep-learning-alchemy.github.io/assets/images/alchemy_mock.png -->
 
-    Repositorio que acompaña la serie con cuadernos y ejercicios sobre retropropagación, modelos de caracteres y Transformers.
-
-  - [Zero to Hero: motor de gradientes micrograd](https://github.com/karpathy/micrograd) `Repo` - `Inglés`
-
-    Implementación pequeña de diferenciación automática inversa y una red básica. Permite inspeccionar el grafo y cotejar gradientes.
-
-- [CS336: Language Modeling from Scratch (Stanford)](https://cs336.stanford.edu/) `Curso` - `Inglés`
-
-  Curso avanzado con clases y prácticas públicas sobre tokenización, arquitectura, sistemas, datos, escalamiento y alineación. Parte de las tareas puede comprobarse en CPU, mientras que los entrenamientos completos requieren GPU.
-
-  - [CS336: preparación de datos para preentrenamiento](https://github.com/stanford-cs336/assignment4-data) `Curso` - `Inglés`
-
-    Implementa filtrado y deduplicación para preparar un corpus y examinar su efecto sobre un modelo pequeño.
-
-  - [CS336: ajuste supervisado y alineación de modelos](https://github.com/stanford-cs336/assignment5-alignment) `Curso` - `Inglés`
-
-    Implementa y compara métodos de ajuste y alineación usando evaluaciones del curso. Las corridas completas pueden requerir GPU.
-
-[Ver más material](material-adicional/modelos-de-lenguaje.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Curso sobre los fenómenos empíricos del deep learning y las habilidades experimentales para entrenar y estudiar redes profundas a escala.
 
 ---
 
-## Aplicaciones de IA
+## Agentes
 
-- [RAG en Azure AI Search — Microsoft Learn](https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview) `Sitio` - `Español`
+- [Curso de OPENCLAW desde CERO (completo) — Soy Dalto](https://www.youtube.com/watch?v=1aEl-KIeFGE) `Video` - `Español`
 
-  Documentación de Azure AI Search sobre RAG con filtros de seguridad, recuperación híbrida y citación de fuentes. Los ejemplos de servicios alojados requieren una suscripción.
+  Curso desde cero para instalar, configurar y usar OpenClaw, un asistente agéntico que ejecuta tareas conectado a tus herramientas.
 
-- [Evaluación de aplicaciones de IA generativa — Microsoft Learn](https://learn.microsoft.com/es-es/training/modules/evaluate-generative-ai-apps/) `Curso` - `Español`
+- [LangChain Certified Agent Engineer — LangChain Academy](https://academy.langchain.com/pages/certifications-lcae) `Curso` - `Inglés` <!-- imagen: https://import.cdn.thinkific.com/967498/uBOtvDCTk6cmn3O7GzBp_Frame%202147255120.png -->
 
-  Módulo público para elegir métricas y diseñar evaluaciones de calidad. La práctica con servicios administrados tiene requisitos propios.
+  Itinerario de LangChain Academy para construir, probar, desplegar y monitorear agentes en producción. Los cursos de preparación son gratis y el examen de certificación cuesta USD 99.
 
-- [LLM Zoomcamp — DataTalks.Club](https://github.com/DataTalksClub/llm-zoomcamp) `Curso` - `Inglés`
+- [Stanford CS329Z: Engineering AI Agents, otoño 2026 — Stanford Online](https://www.youtube.com/playlist?list=PLPRcF5HR02_U) `Video` - `Inglés`
 
-  Curso abierto con código, ejercicios y un proyecto de RAG que integra ingesta, búsqueda, agentes, evaluación y seguimiento en producción. Algunas prácticas usan APIs con costo. Los materiales son de libre acceso y la certificación corresponde a las cohortes.
-
-  - [LLM Zoomcamp: ingesta, RAG y llamadas a herramientas](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/01-agentic-rag) `Curso` - `Inglés`
-
-    Construye una búsqueda por palabras, añade ingesta persistente, llama al modelo y conecta herramientas desde Python.
-
-  - [LLM Zoomcamp: embeddings e índices vectoriales](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/02-vector-search) `Curso` - `Inglés`
-
-    Genera embeddings, compara similitud y pasa de índices locales a búsqueda persistente con PostgreSQL y pgvector.
-
-  - [LLM Zoomcamp: orquestación de aplicaciones](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/03-orchestration) `Curso` - `Inglés`
-
-    Encadena pasos con Kestra y compara orquestación de flujos con agentes. Aplica la selección y el seguimiento de pasos a un flujo RAG.
-
-  - [LLM Zoomcamp: evaluación de recuperación y respuesta](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/04-evaluation) `Curso` - `Inglés`
-
-    Construye un conjunto de referencia, mide recuperación y calidad de respuesta y distingue evaluación fuera de línea y en producción.
-
-  - [LLM Zoomcamp: monitoreo, retroalimentación y costos](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/05-monitoring) `Curso` - `Inglés`
-
-    Instrumenta llamadas, estima costos, registra señales de uso y construye un tablero de Grafana con datos de PostgreSQL.
-
-  - [LLM Zoomcamp: búsqueda híbrida y reordenación](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/06-best-practices) `Curso` - `Inglés`
-
-    Combina búsqueda léxica y vectorial, aplica fusión de rankings y compara resultados con un cuaderno ejecutable en Elasticsearch.
-
-  - [LLM Zoomcamp: proyecto integral con evaluación y monitoreo](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/project.md) `Curso` - `Inglés`
-
-    Entrega una aplicación con corpus e ingesta reproducibles, recuperación, evaluación y monitoreo. Como pruebas de regresión, incluye preguntas sin evidencia y compara cada versión con una línea base.
-
-- [Open-Source AI Cookbook — Hugging Face](https://huggingface.co/learn/cookbook/index) `Sitio` - `Inglés`
-
-  Colección abierta de notebooks ejecutables. Las prácticas seleccionadas enseñan preparación de documentos y evaluación de RAG con código Python.
-
-  - [Hugging Face Cookbook: segmentación y RAG avanzado](https://huggingface.co/learn/cookbook/en/advanced_rag) `Sitio` - `Inglés`
-
-    Experimenta con longitud y solapamiento de pasajes, comprueba truncación del tokenizador y combina recuperación con reordenación.
-
-  - [Hugging Face Cookbook: evaluación de RAG](https://huggingface.co/learn/cookbook/en/rag_evaluation) `Sitio` - `Inglés`
-
-    Construye un conjunto de preguntas, compara configuraciones de recuperación y examina respuestas con criterios de evaluación explícitos. Añade preguntas sin respuesta para comprobar abstención.
-
-- [API de modelos — documentación de OpenAI](https://developers.openai.com/api/docs) `Sitio` - `Inglés`
-
-  Documentación pública sobre llamadas, herramientas y esquemas de salida. La ejecución de ejemplos requiere una cuenta y puede generar cargos de API.
-
-  - [OpenAI: buenas prácticas de evaluación](https://developers.openai.com/api/docs/guides/evaluation-best-practices) `Sitio` - `Inglés`
-
-    Distingue evaluación de flujos, selección de herramientas y calidad de argumentos. Propone casos representativos y seguimiento de regresiones. La ejecución de servicios alojados puede tener costo.
-
-  - [OpenAI: consumir respuestas progresivas en una aplicación](https://developers.openai.com/api/docs/guides/streaming-responses) `Sitio` - `Inglés`
-
-    Guía de eventos de streaming, recepción incremental y tratamiento de errores. Usa claves del lado servidor y considera el costo de la API.
-
-- [Documentación oficial de Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) `Sitio` - `Inglés`
-
-  Documentación sobre conceptos, construcción de servidores y autorización. Las prácticas de la ruta usan herramientas de alcance limitado.
-
-  - [MCP: construir y probar un servidor](https://modelcontextprotocol.io/docs/develop/build-server) `Sitio` - `Inglés`
-
-    Guía práctica para exponer funciones, declarar sus parámetros y probar la integración con un cliente.
-
-  - [MCP: autorización de clientes y servidores](https://modelcontextprotocol.io/docs/tutorials/security/authorization) `Sitio` - `Inglés`
-
-    Explica cómo validar el acceso a un servidor remoto con tokens de alcance limitado y comprobaciones de autorización.
-
-- [Curso de Model Context Protocol — Hugging Face](https://huggingface.co/learn/mcp-course) `Curso` - `Inglés`
-
-  Curso práctico sobre arquitectura, SDK y uso de MCP con clientes y herramientas. Algunas prácticas de integración dependen de servicios alojados.
-
-  - [Hugging Face: fundamentos y SDK de MCP](https://huggingface.co/learn/mcp-course/unit1/introduction) `Curso` - `Inglés`
-
-    Introduce componentes, transporte, detección de capacidades y opciones de SDK antes de los proyectos.
-
-[Ver más material](material-adicional/aplicaciones-de-ia.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Clases grabadas sobre cómo diseñar, construir y evaluar agentes de IA: planificación, uso de herramientas, memoria, coordinación y fiabilidad.
 
 ---
 
-## Investigación
+## RAG
 
-- [How to Read a Paper — S. Keshav](https://svr-sk818-web.cl.cam.ac.uk/keshav/papers/07/paper-reading.pdf) `Paper` - `Inglés`
+- [Learn RAG From Scratch — freeCodeCamp](https://www.youtube.com/watch?v=sVcwVQRHIc8) `Video` - `Inglés`
 
-  Guía universitaria en abierto para identificar la pregunta, examinar metodología y resultados y reconstruir el razonamiento del artículo.
+  Curso de un ingeniero de LangChain que construye RAG paso a paso en Python: indexación, recuperación, reescritura de consultas, enrutamiento y reordenación.
 
-- [Machine Learning Interviews — Chip Huyen](https://huyenchip.com/ml-interviews-book/) `Libro` - `Inglés`
+- [Taller: asistente de compras con RAG agéntico — Esteban López](https://github.com/eslopezag/demo-rag-agentico) `Repo` - `Español`
 
-  Libro abierto con preguntas y ejercicios sobre modelado, entrenamiento y selección de métodos para entrevistas técnicas.
+  Taller para completar un asistente de compras con LangChain, Qdrant, PostgreSQL, Docker, Chainlit y OpenRouter.
 
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) `Paper` - `Inglés`
-
-  Trabajo original del Transformer. Presenta atención multicabeza, codificación posicional y resultados de traducción. La ruta ofrece también una implementación anotada.
-
-[Ver más material](material-adicional/investigacion.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Versiones: [Sin solución](https://github.com/eslopezag/demo-rag-agentico) y [Con solución](https://github.com/eslopezag/demo-rag-agentico-solucion). Consultar el código es gratuito. La ejecución de la demostración puede requerir saldo en OpenRouter.
 
 ---
 
 ## Ingeniería de datos
 
-- [Apache Kafka 101 — Confluent Developer](https://developer.confluent.io/courses/apache-kafka/events/) `Curso` - `Inglés`
+- [Data Engineering Professional Certificate — DeepLearning.AI](https://www.deeplearning.ai/specializations/data-engineering) `Curso` - `Inglés` <!-- imagen: https://assets.deeplearning.ai/landing-pages/data-engineering/dataengineering-course-card.png -->
 
-  Curso abierto sobre eventos, productores, consumidores, particiones y replicación. El arranque oficial de Kafka permite ensayar estos conceptos en local.
+  Programa de Joe Reis con AWS en cuatro cursos: ciclo de vida de los datos, ingesta, almacenamiento, transformación, orquestación y servicio, con laboratorios en la nube.
 
-- [Snowflake in 20 minutes — Snowflake](https://docs.snowflake.com/en/user-guide/tutorials/snowflake-in-20minutes) `Curso` - `Inglés`
+- [Data with Baraa](https://www.youtube.com/@DataWithBaraa) `Video` - `Inglés`
 
-  Tutorial público con datos de muestra para crear un warehouse, cargar archivos y consultar tablas. Ejecutarlo requiere cuenta o prueba. Comprueba el consumo y elimina los recursos de prueba al terminar.
+  Canal con cursos completos de SQL, almacenes de datos y proyectos de ingeniería de datos de principio a fin, explicados con diagramas.
 
-[Ver más material](material-adicional/ingenieria-de-datos.md)
+- [Learn Databricks in Under 2 Hours — Alex The Analyst](https://www.youtube.com/watch?v=CoqZTt528ew) `Video` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Introducción práctica a Databricks: cuadernos, clústeres, Spark, tablas Delta y flujos de trabajo en un lakehouse.
 
----
+- [Modelado de datos en PostgreSQL: esquema estrella y ETL — Esteban López](https://github.com/eslopezag/data-engineering--data-modeling--postgres) `Repo` - `Inglés`
 
-## Operaciones de aprendizaje automático
-
-- [MLflow: documentación y prácticas del ciclo de vida](https://mlflow.org/docs/latest/ml/tracking/) `Sitio` - `Inglés`
-
-  Documentación de seguimiento y operación de modelos. Las partes seleccionadas cubren experimentos, artefactos, registro, contratos y servicio local.
-
-  - [MLflow: registrar experimentos, parámetros y artefactos](https://mlflow.org/docs/latest/ml/tracking/quickstart/) `Sitio` - `Inglés`
-
-    Práctica oficial de entrenamiento de un modelo pequeño, registro de parámetros y métricas y recuperación del artefacto en local.
-
-  - [MLflow: versiones, alias y promoción controlada](https://mlflow.org/docs/latest/ml/model-registry/workflow/) `Sitio` - `Inglés`
-
-    Vincula cada modelo a su ejecución y recupéralo mediante un alias. Para ensayar reversión en SQLite, registra dos versiones y reasigna el alias a la primera.
-
-- [Conceptos básicos de Kubernetes](https://kubernetes.io/es/docs/tutorials/kubernetes-basics/) `Sitio` - `Español`
-
-  Documentación traducida para desplegar, explorar, escalar y actualizar aplicaciones en un clúster de práctica.
-
-  - [Kubernetes: desplegar una aplicación con kubectl](https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/) `Sitio` - `Inglés`
-
-    Crea un Deployment y comprueba el estado y acceso al contenedor con Minikube y un runtime compatible. Repite el recorrido con la imagen de tu servicio de inferencia y verifica su contrato de entrada.
-
-  - [Kubernetes: configurar identidades de Pods](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) `Sitio` - `Inglés`
-
-    Práctica en un clúster de prueba. Crea una ServiceAccount específica y comprueba su asociación al Pod y el montaje de credenciales.
-
-[Ver más material](material-adicional/operaciones-de-aprendizaje-automatico.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Desarrollo web
-
-Aprende HTML y CSS desde la estructura semántica hasta el diseño adaptable y la accesibilidad.
-
-- [Diseño web adaptable — freeCodeCamp](https://www.freecodecamp.org/espanol/learn/2022/responsive-web-design/) `Curso` - `Español`
-
-  Curso interactivo de HTML semántico, CSS, accesibilidad y diseño adaptable, con proyectos gratuitos.
-
-- [HTML and CSS — CS50 Web, Harvard](https://cs50.harvard.edu/web/weeks/0/) `Curso` - `Inglés`
-
-  Clase y notas públicas sobre selectores, diseño adaptable, Flexbox y Grid. Forma parte del curso de aplicaciones web con Python y JavaScript.
-
-[Ver más material](material-adicional/desarrollo-web.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## JavaScript
-
-- [El Tutorial de JavaScript Moderno](https://es.javascript.info/) `Libro` - `Español`
-
-  Guía gratuita con ejercicios sobre el lenguaje, el DOM, eventos, promesas y peticiones HTTP.
-
-  - [JavaScript.info: árbol DOM y nodos](https://es.javascript.info/dom-nodes) `Sitio` - `Español`
-
-    Explica cómo el navegador representa el HTML y cómo recorrer los nodos del documento con ejemplos.
-
-- [Eloquent JavaScript — Marijn Haverbeke](https://eloquentjavascript.net/) `Libro` - `Inglés`
-
-  Libro abierto con ejercicios y proyectos sobre JavaScript moderno, el navegador y Node.js.
-
-[Ver más material](material-adicional/javascript.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## TypeScript
-
-- [TypeScript Handbook — Proyecto TypeScript](https://www.typescriptlang.org/docs/handbook/intro.html) `Sitio` - `Inglés`
-
-  Guía oficial con ejemplos compilables sobre tipos, interfaces, funciones y reducción de uniones. Complementa la práctica de React en TypeScript.
-
-  - [TypeScript Handbook: fundamentos y comprobación estática](https://www.typescriptlang.org/docs/handbook/2/basic-types.html) `Sitio` - `Inglés`
-
-    Introduce la comprobación estática, la inferencia y el papel del compilador mediante ejemplos.
-
-- [TypeScript desde cero — midudev](https://www.youtube.com/watch?v=xtp_DuPxo9Q) `Video` - `Español`
-
-  Tutorial en español sobre inferencia, interfaces, tipos literales, narrowing y tipado en aplicaciones reales.
-
-[Ver más material](material-adicional/typescript.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## React
-
-- [Aprende React — React Docs](https://es.react.dev/learn) `Sitio` - `Español`
-
-  Tutoriales abiertos de componentes, estado y manejo de eventos.
-
-  - [React Learn: compartir y estructurar estado](https://es.react.dev/learn/managing-state) `Curso` - `Español`
-
-    Diseña estado mínimo y comparte información entre componentes. Introduce reducers y contexto para pantallas que crecen.
-
-- [React — The Odin Project](https://www.theodinproject.com/paths/full-stack-javascript/courses/react) `Curso` - `Inglés`
-
-  Curso abierto con proyectos para practicar componentes, estado, formularios y navegación.
-
-- [Curso de React desde cero — midudev](https://www.youtube.com/playlist?list=PLUofhDIg_38q4D0xNWp7FEHOTcZhjWJ29) `Video` - `Español`
-
-  Serie en español con proyectos prácticos de componentes, hooks, estado, efectos y pruebas en React.
-
-[Ver más material](material-adicional/react.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Servicios web
-
-Aprende FastAPI con documentación, un curso en vídeo, una API asíncrona y una aplicación completa.
-
-- [Tutorial de FastAPI](https://fastapi.tiangolo.com/es/tutorial/) `Sitio` - `Español`
-
-  Documentación abierta para definir operaciones, validar datos y generar OpenAPI. Algunos capítulos conservan pasajes en inglés.
-
-  - [FastAPI: cuerpo de solicitudes y validación](https://fastapi.tiangolo.com/tutorial/body/) `Sitio` - `Inglés`
-
-    Crea endpoints con modelos de Pydantic, esquemas de entrada y validación automática.
-
-  - [FastAPI: contratos y modelos de respuesta](https://fastapi.tiangolo.com/tutorial/response-model/) `Sitio` - `Inglés`
-
-    Declara la forma de las respuestas en OpenAPI y filtra los campos devueltos al cliente mediante modelos.
-
-  - [FastAPI: manejo de errores y respuestas HTTP](https://fastapi.tiangolo.com/tutorial/handling-errors/) `Sitio` - `Inglés`
-
-    Define errores con estados y excepciones. Practica mensajes de validación consistentes para que el frontend pueda gestionarlos.
-
-  - [FastAPI: dividir la aplicación en módulos y routers](https://fastapi.tiangolo.com/tutorial/bigger-applications/) `Sitio` - `Inglés`
-
-    Construye una aplicación con módulos, routers y dependencias compartidas para separar responsabilidades y facilitar pruebas.
-
-  - [FastAPI: persistencia en una base SQL con SQLModel](https://fastapi.tiangolo.com/tutorial/sql-databases/) `Sitio` - `Inglés`
-
-    Construye operaciones CRUD con sesiones y modelos, partiendo de SQLite. Para PostgreSQL, usa un controlador y una cadena de conexión adecuados, y gestiona el esquema con migraciones.
-
-  - [FastAPI: variables de entorno y configuración comprobable](https://fastapi.tiangolo.com/advanced/settings/) `Sitio` - `Inglés`
-
-    Lee configuración mediante Pydantic Settings y permite sustituirla en pruebas. Define credenciales en el entorno del servidor.
-
-  - [FastAPI: pruebas de API con TestClient y pytest](https://fastapi.tiangolo.com/tutorial/testing/) `Sitio` - `Inglés`
-
-    Prueba rutas y estados de respuesta con un cliente HTTP local de prueba. Para las pruebas de integración, conecta una base de datos aislada.
-
-  - [FastAPI: hashing de contraseñas y validación de JWT](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/) `Sitio` - `Inglés`
-
-    Ejemplo didáctico de Argon2 y comprobación de JWT. Para autenticación delegada aplica las prácticas actuales de OAuth con un proveedor OpenID Connect, según RFC 9700.
-
-  - [FastAPI: construir una imagen y desplegar una API](https://fastapi.tiangolo.com/deployment/docker/) `Sitio` - `Inglés`
-
-    Construye una imagen ASGI, configura el proceso y distingue el uso de contenedores del modo de desarrollo local.
-
-- [Curso de Python para backend con FastAPI — MoureDev](https://www.youtube.com/watch?v=_y9qQZXE24A) `Video` - `Español`
-
-  Curso público con una API en Python que permite practicar rutas, validación y persistencia.
-
-- [Full Stack FastAPI Template](https://github.com/fastapi/full-stack-fastapi-template) `Repo` - `Inglés`
-
-  Proyecto de referencia con React, TypeScript, FastAPI, SQLModel, Alembic y PostgreSQL. Permite recorrer autenticación, persistencia y pruebas una vez dominados los fundamentos. [Práctica de integración local](material-adicional/laboratorios/full-stack-local.md).
-
-  - [Full Stack FastAPI Template: integrar frontend, API y PostgreSQL](https://github.com/fastapi/full-stack-fastapi-template/blob/master/development.md) `Repo` - `Inglés`
-
-    Guía de desarrollo que relaciona migraciones, configuración por entorno, llamadas de React y API. Sigue los tutoriales de FastAPI y React antes de recorrer el proyecto de plantilla.
-
-  - [Full Stack FastAPI Template: backend, migraciones y pruebas](https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/README.md) `Repo` - `Inglés`
-
-    Guía para preparar PostgreSQL, aplicar migraciones con Alembic y ejecutar las pruebas de la API en una base de datos descartable.
-
-  - [Full Stack FastAPI Template: pruebas de navegador de un CRUD](https://github.com/fastapi/full-stack-fastapi-template/blob/master/frontend/tests/items.spec.ts) `Repo` - `Inglés`
-
-    Pruebas Playwright para crear, validar, editar y borrar elementos con una cuenta de prueba. Ejecuta el recorrido solo con datos locales de prueba.
-
-  - [Full Stack FastAPI Template: despliegue con Docker Compose](https://github.com/fastapi/full-stack-fastapi-template/blob/master/deployment-docker-compose.md) `Repo` - `Inglés`
-
-    Despliega frontend y API mediante contenedores, proxy HTTPS y PostgreSQL con configuración propia. Registra el artefacto previo y comprueba salud antes y después de revertir.
-
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## APIs REST
-
-- [Introducción a HTTP — MDN](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview) `Sitio` - `Español`
-
-  Guía pública sobre peticiones, respuestas, cabeceras y el papel de los intermediarios.
-
-- [Métodos HTTP — MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) `Sitio` - `Inglés`
-
-  Referencia pública de métodos y semántica HTTP para clientes y servicios REST.
-
-[Ver más material](material-adicional/apis-rest.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Autenticación y seguridad
-
-- [Cookies HTTP — MDN](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Cookies) `Sitio` - `Español`
-
-  Guía abierta para sesiones y atributos de protección de cookies en aplicaciones propias.
-
-[Ver más material](material-adicional/autenticacion-y-seguridad.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Pruebas de software
-
-- [Primeros pasos con pytest](https://docs.pytest.org/en/stable/getting-started.html) `Sitio` - `Inglés`
-
-  Documentación oficial de instalación, casos de prueba y ejecución local.
-
-  - [pytest: parametrización de casos de prueba](https://docs.pytest.org/en/stable/how-to/parametrize.html) `Sitio` - `Inglés`
-
-    Ejecuta los mismos invariantes con entradas normales y casos límite.
-
-[Ver más material](material-adicional/pruebas-de-software.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
----
-
-## Entrega de software
-
-Practica Docker, integración continua y publicación de imágenes antes de elegir una plataforma de despliegue.
-
-- [Contenedores con Docker — Docker Learn](https://docs.docker.com/learn/paths/get-started-with-docker-containers/) `Curso` - `Inglés`
-
-  Guía oficial para ejecutar contenedores, crear imágenes y trabajar con Docker Compose.
-
-- [Docker de novato a pro — Pelado Nerd](https://www.youtube.com/watch?v=CV_Uf3Dq-EU) `Video` - `Español`
-
-  Curso público con ejemplos de imágenes, contenedores, redes y Compose.
-
-- [Terraform: práctica de infraestructura como código con Docker](https://developer.hashicorp.com/terraform/tutorials/docker-get-started) `Curso` - `Inglés`
-
-  Laboratorio de estado y cambios declarativos con un contenedor local. Requiere CLI y Docker en ejecución.
-
-  - [Terraform: desplegar un contenedor con configuración declarativa](https://developer.hashicorp.com/terraform/tutorials/docker-get-started/docker-build) `Sitio` - `Inglés`
-
-    Declara el recurso, revisa el plan, aprovisiona un contenedor y comprueba qué conserva el estado.
-
-- [Construir y probar Python con GitHub Actions](https://docs.github.com/es/actions/tutorials/build-and-test-code/python) `Sitio` - `Español`
-
-  Documentación para ejecutar pruebas y automatizar verificaciones de proyectos Python en CI.
-
-[Ver más material](material-adicional/entrega-de-software.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Proyecto educativo que diseña una base de datos en esquema estrella para una app de música ficticia y la carga con un ETL en Python desde archivos JSON.
 
 ---
 
 ## Matemáticas financieras y procesos estocásticos
-
-- [Introduction to Numerical Analysis — MIT OpenCourseWare](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/) `Curso` - `Inglés`
-
-  Curso abierto sobre aproximación, solución numérica y análisis de error. Incluye materiales y problemas.
-
-  - [MIT 18.330: apuntes de métodos numéricos](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/) `Sitio` - `Inglés`
-
-    Cubre error, interpolación, raíces y estabilidad de algoritmos.
-
-- [Procesos Estocásticos II — Instituto de Matemáticas, UNAM](https://www.matem.unam.mx/~geronimo/20201.html) `Curso` - `Español`
-
-  Material universitario de Gerónimo Uribe Bravo con ejercicios sobre martingalas, movimiento browniano y procesos de Lévy.
 
 - [Topics in Mathematics with Applications in Finance — MIT 18.642](https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/) `Curso` - `Inglés`
 
@@ -992,18 +400,11 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Aplica cálculo estocástico a procesos continuos.
 
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
 ---
 
 ## Econometría y series temporales
 
-- [Series temporales para Econometría Aplicada — UCM](https://mbujosab.github.io/Econometria-Aplicada/) `Curso` - `Español`
-
-  Lecciones abiertas con ejemplos de estacionariedad, ARIMA, diagnóstico y cointegración. Las prácticas originales usan Gretl.
-
-- [Forecasting: Principles and Practice, the Pythonic Way — Hyndman y colaboradores](https://otexts.com/fpppy/) `Libro` - `Inglés`
+- [Forecasting: Principles and Practice, the Pythonic Way — Hyndman y colaboradores](https://otexts.com/fpppy/) `Libro` - `Inglés` <!-- imagen: https://otexts.com/fpppy/figs/fpppy_front_cover.jpg -->
 
   Libro abierto con ejemplos en Python sobre exploración, modelos de referencia, predicción y evaluación temporal.
 
@@ -1019,23 +420,11 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Trabaja diferenciación, diagnóstico y modelos ARIMA.
 
-- [TensorFlow: pronóstico con series temporales](https://www.tensorflow.org/tutorials/structured_data/time_series) `Sitio` - `Inglés`
-
-  Notebook con particiones temporales, referencias simples y redes secuenciales evaluadas con el mismo esquema.
-
-[Ver más material](material-adicional/econometria-y-series-temporales.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
 ---
 
 ## Derivados financieros
 
-- [Opciones y futuros — CNMV](https://internet.cnmv.es/DocPortal/Publicaciones/Guias/G02_OOFF.pdf) `Libro` - `Español`
-
-  Guía pública sobre contratos, coberturas, garantías y riesgos de futuros y opciones.
-
-- [Introducción a los contratos de futuros — CME Group](https://www.cmegroup.com/content/cmegroup/es/education/courses/introduction-to-futures.html) `Curso` - `Español`
+- [Introducción a los contratos de futuros — CME Group](https://www.cmegroup.com/content/cmegroup/es/education/courses/introduction-to-futures.html) `Curso` - `Español` <!-- imagen: https://www.cmegroup.com/content/dam/cmegroup/education/courses/images/intro-to-futures.jpg -->
 
   Curso con mecánica de futuros. Las lecciones seleccionadas cubren garantías y cálculo de pérdidas y ganancias con unidades consistentes.
 
@@ -1071,34 +460,39 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Problemas sobre descuento, curvas, duración y sensibilidad de renta fija.
 
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
-
 ---
 
 ## Microestructura de mercados
 
-- [Modelo de mercado de BME MTF Equity — BME](https://www.bolsasymercados.es/dam/descargas/mtf-equity/modelo-mercado-bme-mtf-equity-es.pdf) `Sitio` - `Español`
+- [Market Microstructure and Algorithmic Trading — Fayçal Drissi, University of Oxford](https://www.faycaldrissi.com/teaching/2023_hft) `Curso` - `Inglés` <!-- imagen: https://opengraph.githubassets.com/1/FDR0903/fdr0903.github.io -->
 
-  Modelo oficial del centro de negociación BME MTF Equity en España. Consulta fases de la sesión, tipología de órdenes y reglas de prioridad.
+  Material docente abierto con apuntes y diapositivas. Empieza por el libro de órdenes. Las lecciones de ejecución e inventario requieren optimización y probabilidad.
 
-- [FX Execution Algorithms and Market Functioning — BIS](https://www.bis.org/publications/fx-execution-algorithms-and-market-functioning) `Sitio` - `Inglés`
+  - [Oxford: libro de órdenes y formación de precios](https://www.faycaldrissi.com/files/HFT_slides/course1.pdf) `Sitio` - `Inglés`
 
-  Informe público del Comité de Mercados sobre ejecución electrónica, fragmentación y efectos sobre la liquidez.
+    Describe órdenes de mercado y limitadas, prioridad, profundidad, diferencial de compra y venta y precio medio.
 
-- [Limit Order Books — Gould y colaboradores](https://arxiv.org/abs/1012.0349) `Paper` - `Inglés`
+  - [Oxford: impacto de mercado y deslizamiento](https://www.faycaldrissi.com/files/HFT_2024___Oxford___lecture_notes_2024.pdf#page=8) `Sitio` - `Inglés`
 
-  Revisión académica sobre prioridad de órdenes, dinámica del libro, spread, colas y modelos de formación de precios.
+    La sección 1.2 presenta el impacto temporal y persistente con ejemplos de costos al ejecutar distintos tamaños de órdenes.
 
-[Ver más material](material-adicional/microestructura-de-mercados.md)
+  - [Oxford: costo de ejecución y referencias temporales](https://www.faycaldrissi.com/files/HFT_slides/course2.pdf) `Sitio` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+    Explica cómo medir costos contra el precio de llegada y compara el criterio con TWAP y VWAP. Requiere optimización elemental.
+
+  - [Oxford: probabilidad de ejecución de órdenes limitadas](https://www.faycaldrissi.com/files/HFT_slides/course7.pdf) `Sitio` - `Inglés`
+
+    Relaciona profundidad y posición con probabilidad de ejecución. El ejemplo simulado permite discutir esos supuestos.
+
+  - [Oxford: creación de mercado y riesgo de inventario](https://www.faycaldrissi.com/files/HFT_slides/course8.pdf) `Sitio` - `Inglés`
+
+    Compara modelos de creación de mercado con penalización de inventario y evalúa sus supuestos mediante simulación.
 
 ---
 
 ## Finanzas cuantitativas y backtesting
 
-- [Manual de Backtesting.py — proyecto Backtesting.py](https://kernc.github.io/backtesting.py/doc/backtesting/) `Sitio` - `Inglés`
+- [Manual de Backtesting.py — proyecto Backtesting.py](https://kernc.github.io/backtesting.py/doc/backtesting/) `Sitio` - `Inglés` <!-- imagen: https://opengraph.githubassets.com/1/kernc/backtesting.py -->
 
   Manual técnico del motor de simulación en Python y sus supuestos. Incluye una práctica de inicio y la referencia de ejecución.
 
@@ -1110,55 +504,99 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Consulta cómo se modelan spread, comisión y momento de ejecución. Revisa qué supuestos de liquidez quedan fuera.
 
-- [Clase 3: Seminario Finanzas — Asset pricing y estrategias factoriales](https://youtu.be/-1iFNJwT7z0) `Charla` - `Español`
+- [Clase 3: Seminario Finanzas — Asset pricing y estrategias factoriales](https://youtu.be/-1iFNJwT7z0) `Video` - `Español`
 
-  Introducción a la valoración de activos financieros y a las estrategias de inversión basadas en factores, según el temario del semillero. 1:28:01. Exposición de Julian Alexander Muñoz Lozada. Publicación del canal aperture.systems.
+  Introducción a la valoración de activos financieros y a las estrategias de inversión basadas en factores. 1:28:01. Exposición de Julian Alexander Muñoz Lozada.
 
-[Ver más material](material-adicional/finanzas-cuantitativas-y-backtesting.md)
+- [Analytics of Finance — MIT OpenCourseWare](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/) `Curso` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Curso abierto de métodos analíticos para finanzas con materiales sobre modelos estadísticos, riesgo y evaluación de decisiones.
+
+  - [MIT 15.450: Simulación Monte Carlo](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec03/) `Sitio` - `Inglés`
+
+    Estudia simulación, precisión y técnicas de reducción de varianza.
+
+  - [MIT 15.450: Estimación paramétrica](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/) `Sitio` - `Inglés`
+
+    Estudia estimación paramétrica en modelos de valoración.
+
+  - [MIT 15.450: Inferencia estadística](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec08/) `Sitio` - `Inglés`
+
+    Trabaja con contrastes e inferencia para modelos financieros.
+
+  - [MIT 15.450: Bootstrap](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec09/) `Sitio` - `Inglés`
+
+    Discute incertidumbre y estimación por remuestreo.
+
+  - [MIT 15.450: Valoración sin arbitraje y sonrisas de volatilidad](https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf#page=30) `Sitio` - `Inglés`
+
+    Relaciona la volatilidad implícita por vencimiento y ejercicio con supuestos de valoración.
+
+- [Clase 4: Seminario Finanzas — Diseño empírico, validación y robustez](https://youtu.be/t3W9MQxB3Wc) `Video` - `Español`
+
+  Sesión sobre diseño empírico, validación y robustez de estudios cuantitativos. 1:24:12. Exposición de Julian Alexander Muñoz Lozada.
 
 ---
 
 ## Riesgo financiero
 
-- [Pruebas de resistencia — Banco de España](https://www.bde.es/wbe/es/areas-actuacion/supervision-entidades-financieras/funcion-supervisora-banco-espana/modelo-supervision-espana/pruebas-de-resistencia/) `Sitio` - `Español`
+- [Financial Risk Forecasting — Jon Danielsson](https://www.financialriskforecasting.com/) `Libro` - `Inglés` <!-- imagen: https://www.financialriskforecasting.com/images/BookCover.jpg -->
 
-  Consulta los ejercicios de supervisión bancaria del Banco de España y su contexto institucional.
+  Libro comercial de riesgo financiero con cuaderno, código y ejercicios abiertos. El material abierto cubre volatilidad, VaR, ES y validación de pronósticos.
 
-- [General Credit Risk Management — Comité de Basilea](https://www.bis.org/committees/bcbs/basel-consolidated-guidelines/module/cri/10) `Sitio` - `Inglés`
+  - [Financial Risk Forecasting: VaR y Expected Shortfall](https://www.financialriskforecasting.com/notebook/Risk/VaR.html) `Sitio` - `Inglés`
 
-  Directrices consolidadas internacionales sobre concesión, control y seguimiento del riesgo de crédito. Consulta su versión y aplicación local.
+    Compara estimación de cuantiles y Expected Shortfall con cálculos en Python.
 
-[Ver más material](material-adicional/riesgo-financiero.md)
+  - [Financial Risk Forecasting: Pruebas retrospectivas de riesgo](https://www.financialriskforecasting.com/notebook/Risk/TestBacktesting.html) `Sitio` - `Inglés`
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+    Analiza cobertura y dependencia de excedencias con un cuaderno abierto.
+
+  - [Financial Risk Forecasting: Evaluación de pronósticos de volatilidad](https://financialriskforecasting.com/notebook/Volatility/vol.evaluation.html) `Sitio` - `Inglés`
+
+    Compara errores y pérdidas de pronósticos con ejemplos numéricos.
+
+  - [Financial Risk Forecasting: Simulación de pérdidas](https://www.financialriskforecasting.com/notebook/Risk/Simulated_VaR.html) `Sitio` - `Inglés`
+
+    Compara simulación paramétrica y modelos para la distribución de pérdidas.
+
+  - [Financial Risk Forecasting: Riesgo de modelo y monitoreo](https://www.financialriskforecasting.com/notebook/Risk/ModelRisk.html) `Sitio` - `Inglés`
+
+    Examina limitaciones y seguimiento de pronósticos de riesgo.
+
+  - [Financial Risk Forecasting: Código Python para métricas de riesgo](https://www.financialriskforecasting.com/code/PythonJulia4/) `Sitio` - `Inglés`
+
+    Implementa medidas de pérdidas y contrasta resultados numéricos.
+
+- [Mathematical Finance — He Wang](https://wanghemath.github.io/Book-MathFinance/) `Libro` - `Inglés` <!-- imagen: https://opengraph.githubassets.com/1/wanghemath/Book-MathFinance -->
+
+  Libro abierto de matemática financiera con capítulos de valoración bajo no arbitraje, cálculo estocástico y modelos de riesgo de crédito.
+
+  - [Mathematical Finance: riesgo de crédito](https://wanghemath.github.io/Book-MathFinance/chapters/chapter-29-credit-risk.html) `Sitio` - `Inglés`
+
+    Deriva modelos de incumplimiento, diferenciales de crédito y valoración con riesgo de contraparte.
+
+- [Prueba de resistencia europea de 2027: nota metodológica](https://eba.europa.eu/sites/default/files/2026-11/2a077772-ee1f-4aac-8184-e12e70e438d3/2027%20EU-wide%20stress%20test%20-%20Methodological%20Note.pdf#page=13) `Sitio` - `Inglés` <!-- imagen: https://www.eba.europa.eu/themes/eba_theme/templates/components/site-logo/images/EBA-logo.svg -->
+
+  Metodología final publicada el 9 de noviembre de 2026 para el ejercicio de 2027. Describe escenarios y proyección de pérdidas por tipo de riesgo.
 
 ---
 
 ## Portafolios y optimización
 
-- [Optimización de carteras: el modelo de Markowitz — Universidade da Coruña](https://oikonomicon.udc.es/html/optimizacion-de-carteras-el-modelo-de-markowitz.html) `Sitio` - `Español`
+- [Clase 2: Seminario Finanzas — Portafolios, riesgo y factores](https://youtu.be/nRyf6z6qyVU) `Video` - `Español`
 
-  Capítulo abierto con formulación de media-varianza, restricciones y frontera eficiente.
+  Introducción a portafolios y tipos de riesgo. La sesión abarca correlaciones, análisis de componentes principales, coberturas, alfa y beta. 1:46:38. Exposición de Julian Alexander Muñoz Lozada.
 
-- [Clase 2: Seminario Finanzas — Portafolios, riesgo y factores](https://youtu.be/nRyf6z6qyVU) `Charla` - `Español`
+- [Convex Optimization — Stephen Boyd y Lieven Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) `Libro` - `Inglés` <!-- imagen: https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook_cover.jpg -->
 
-  Introducción a portafolios y tipos de riesgo. La sesión abarca correlaciones, análisis de componentes principales, coberturas, alfa y beta. 1:46:38. Exposición de Julian Alexander Muñoz Lozada. Publicación del canal aperture.systems.
-
-- [Kenneth R. French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) `Sitio` - `Inglés`
-
-  Series públicas de factores y carteras ordenadas. Registra archivo y fecha de descarga, porque las series pueden revisarse.
-
-[Ver más material](material-adicional/portafolios-y-optimizacion.md)
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Libro disponible gratuitamente para formular objetivos convexos, restricciones y métodos numéricos de optimización.
 
 ---
 
 ## C++ y sistemas de alto rendimiento
 
-- [Learn C++ — LearnCpp.com](https://www.learncpp.com/) `Curso` - `Inglés`
+- [Learn C++ — LearnCpp.com](https://www.learncpp.com/) `Curso` - `Inglés` <!-- imagen: https://www.learncpp.com/blog/wp-content/uploads/learncpp.png -->
 
   Curso web abierto con ejercicios sobre tipos, memoria, objetos, contenedores y C++ moderno.
 
@@ -1166,19 +604,47 @@ Practica Docker, integración continua y publicación de imágenes antes de eleg
 
     Transfiere propiedad y evita copias o liberaciones dobles.
 
-- [Guía de referencia de Debian — Proyecto Debian](https://www.debian.org/doc/manuals/debian-reference/index.es.html) `Libro` - `Español`
+- [Introduction to Algorithms — Cormen, Leiserson, Rivest y Stein](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/) `Libro` - `Inglés` <!-- imagen: https://covers.openlibrary.org/b/isbn/9780262046305-L.jpg -->
 
-  Manual comunitario en español para practicar procesos, archivos, administración y redes en GNU/Linux.
+  El libro clásico de algoritmos: análisis asintótico, ordenamiento, estructuras de datos, grafos y programación dinámica.
 
-[Ver más material](material-adicional/cpp-y-sistemas-de-alto-rendimiento.md)
+- [Operating Systems: Three Easy Pieces — Remzi y Andrea Arpaci-Dusseau](https://pages.cs.wisc.edu/~remzi/OSTEP/) `Libro` - `Inglés` <!-- imagen: https://pages.cs.wisc.edu/~remzi/OSTEP/book-cover-two.jpg -->
 
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+  Libro abierto con un recorrido por virtualización, concurrencia y persistencia, acompañado de simuladores y ejercicios.
+
+  - [OSTEP: Planificación de CPU](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) `Sitio` - `Inglés`
+
+    Compara mecanismos de planificación y métricas de latencia.
+
+  - [OSTEP: Paginación y memoria virtual](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) `Sitio` - `Inglés`
+
+    Explica cómo se traducen direcciones y qué costos introduce la paginación.
+
+  - [OSTEP: Condiciones y concurrencia](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf) `Sitio` - `Inglés`
+
+    Construye sincronización de productor y consumidor con variables de condición.
+
+- [perf Examples — Brendan Gregg](https://www.brendangregg.com/perf.html) `Sitio` - `Inglés` <!-- imagen: https://www.brendangregg.com/perf_events/perf_events_map.png -->
+
+  Ejemplos de perfilado en Linux. Compara ciclos y fallos de caché entre dos versiones del mismo programa, con carga fija y permisos para consultar contadores.
+
+---
+
+## Repositorios de datos
+
+- [Kaggle Datasets](https://www.kaggle.com/datasets) `Sitio` - `Inglés` <!-- imagen: https://www.kaggle.com/static/images/kaggle-wordmark-gradient.png -->
+
+  Miles de conjuntos de datos gratuitos para practicar y armar proyectos.
+
+- [Datos Abiertos Colombia](https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20) `Sitio` - `Español` <!-- imagen: https://herramientas.datos.gov.co/sites/default/files/logo_pda.png -->
+
+  Datos públicos del Estado colombiano sobre salud, educación, contratación y más.
 
 ---
 
 ## Cómo contribuir
 
-Reutiliza la temática que corresponda. Conserva el título, el enlace, el tipo, el idioma y la atribución en Markdown. Este recurso de la sección Programación es un ejemplo real.
+Agrega el recurso en la sección que corresponda con este formato:
 
 ```markdown
 - [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
@@ -1186,55 +652,8 @@ Reutiliza la temática que corresponda. Conserva el título, el enlace, el tipo,
   El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
 ```
 
-Usa uno de los tipos `Libro`, `Curso`, `Video`, `Repo`, `Paper`, `Sitio` o `Charla`. El prefijo `Charla:` identifica las grabaciones existentes y respeta su tipo de soporte original. La procedencia del semillero se registra por separado.
+- **Tipo:** `Curso`, `Video`, `Libro`, `Repo`, `Paper` o `Sitio`.
+- **Idioma:** por ejemplo `Español` o `Inglés`.
+- **Imagen (opcional):** agrega `<!-- imagen: https://... -->` al final de la línea.
 
-Registra el nivel, el acceso y la prioridad de la URL en [`assets/recursos.json`](assets/recursos.json). El registro de Python for Everybody es el siguiente.
-
-```json
-{
-  "https://py4e.com/": {"nivel": "principiante", "acceso": "gratuito", "prioridad": "esencial"}
-}
-```
-
-- **Nivel.** Usa `principiante` para fundamentos, `intermedio` cuando se requieren bases y `avanzado` para especialización o investigación.
-- **Acceso.** Usa `gratuito` si el material principal está disponible sin pagar, incluso si requiere una cuenta o cobra por un certificado opcional. Usa `parcial` si solo una parte educativa está abierta o el acceso depende de una prueba. Usa `pago` si el recurso principal del enlace requiere compra o suscripción. Comprueba los términos antes de etiquetar.
-- **Prioridad.** Usa `esencial` para el recorrido principal y `complementario` para práctica, refuerzo o profundización.
-- **Uso.** Registra `formacion` para cursos o libros con una progresión, `practica` para ejercicios y proyectos, `consulta` para referencias y `datos` para datasets o catálogos. La procedencia del semillero se indica por separado.
-
-Cuando una ruta cite la misma URL, la ficha se reutiliza automáticamente. Si el mismo recurso ya está registrado con una variante de URL, añade esa variante como clave y usa la URL de la ficha como valor. El alias apunta directamente a una ficha y conserva el enlace original del Markdown.
-
-### Agrupar capítulos, módulos y laboratorios
-
-Reserva una ficha principal para el curso, libro o unidad formativa. Escribe cada parte debajo de esa ficha con dos espacios antes del guion y, si tiene descripción, cuatro espacios antes del texto. Este ejemplo muestra la semana de consultas del curso CS50 SQL.
-
-```markdown
-- [CS50 SQL — Harvard](https://cs50.harvard.edu/sql/) `Curso` - `Inglés`
-
-  Curso abierto con clases, ejercicios y proyecto final.
-
-  - [Semana 0: consultas](https://cs50.harvard.edu/sql/weeks/0/) `Curso` - `Inglés`
-
-    Practica filtros y agregaciones en SQLite.
-```
-
-En la ficha de `assets/recursos.json`, agrega un objeto `partes` indexado por las URLs de esas lecciones. Cada entrada conserva sus atributos de nivel, acceso, prioridad, uso y autor cuando corresponda. Los roadmaps pueden usar `ref:` con la URL exacta de la parte. El sitio muestra el contenido agrupado dentro de la ficha principal.
-
-Para una aportación interna, usa `"procedencia": "semillero"` en la ficha JSON. Si forma parte de una serie, agrega `serie`, `sesion` con el número de clase y `duracion` en formato `H:MM:SS` cuando se pueda comprobar. Si hay ejercicio y solución, usa el ejercicio como URL de la ficha, registra `solucion` con la segunda URL e incluye ambos enlaces en la descripción Markdown.
-
-### Crear una temática
-
-Si ninguna temática existente cubre la necesidad, añade un título `##` en el bloque de la familia pertinente y su enlace en la tabla de contenidos. Para una temática compartida por varias familias, reúne las referencias en una sola sección.
-
-Ordena por nivel y prioridad. Coloca los tres primeros recursos en el README y los demás en un archivo de `material-adicional/` enlazado con `[Ver más material](material-adicional/nombre.md)`. Mantén los identificadores de las temáticas que ya existen. Consulta la [guía de rutas y especializaciones](roadmaps/README.md#cómo-agregar-rutas-y-categorías-al-árbol).
-
-Abre el material y comprueba la profundidad, la práctica, el acceso y el idioma real. Prioriza recursos abiertos que permitan aprender de forma autónoma. Las referencias técnicas sirven para consulta y ampliación. Asocia capítulos, lecciones o ejercicios con el conocimiento que enseñan. Conserva las aportaciones del semillero y las atribuciones de quienes recomiendan los recursos.
-
-### Validar y previsualizar
-
-Desde la raíz, ejecuta `python scripts/verificar_rutas.py` y `python scripts/verificar_recursos.py`. Para probar el sitio, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`. El workflow comprueba ambas validaciones antes de generar la versión HTML para Pages. Para probarla en local, copia `index.html` y ejecuta `python scripts/estatico.py ruta/a/la/copia/index.html README.md`.
-
-Para cambiar la imagen de un recurso, agrega `<!-- imagen: https://... -->` a su descripción. `python scripts/imagenes.py` comprueba portadas y actualiza la caché de miniaturas.
-
-Luego abre un **Pull Request**.
-
-<div align="right"><a href="#material-de-estudio-sobre-ciencia-de-datos-e-ia">Volver arriba</a></div>
+Para revisar, ejecuta `python scripts/validate.py` y prueba la web con `python -m http.server 8000`. Luego abre un **Pull Request**.

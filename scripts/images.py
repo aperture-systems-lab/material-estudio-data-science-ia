@@ -1,16 +1,3 @@
-"""Busca la imagen de portada (og:image) de cada enlace del README, de material-adicional y de roadmaps.
-
-Escribe imagenes.json con {url: imagen}. La web lo usa para poner una foto a cada recurso.
-Los videos de YouTube y los repos de GitHub no hace falta buscarlos: la web arma su imagen sola.
-Los canales y playlists de YouTube reciben la miniatura de un video (ver miniatura_youtube).
-Como desde GitHub Actions YouTube suele no responder, sus miniaturas se guardan fijas en
-assets/miniaturas-youtube.json: aquí solo se buscan las que todavía no están en ese archivo.
-Al agregar un canal o playlist nuevo, corre este script en local para que quede guardada.
-
-Uso:  python scripts/imagenes.py
-Solo usa la biblioteca estándar, así corre igual en local y en GitHub Actions.
-"""
-
 import json
 import re
 import sys
@@ -23,8 +10,8 @@ from urllib.parse import quote_plus, urljoin
 from urllib.request import Request, urlopen
 
 RAIZ = Path(__file__).resolve().parent.parent
-SALIDA = RAIZ / "imagenes.json"
-MINIATURAS = RAIZ / "assets" / "miniaturas-youtube.json"
+SALIDA = RAIZ / "data" / "images.json"
+MINIATURAS = RAIZ / "data" / "youtube-thumbnails.json"
 
 RE_ITEM = re.compile(r"^\s*- \[(.+?)\]\((https?://\S+?)\)", re.M)
 RE_META = re.compile(r"<meta\b[^>]*>", re.I)
@@ -33,7 +20,6 @@ CLAVES = ("og:image:secure_url", "og:image", "twitter:image", "twitter:image:src
 
 RE_YT_LISTA = re.compile(r"^https?://(www\.)?youtube\.com/(@[^/?#]+|channel/|c/|user/|playlist\?)")
 RE_VIDEO_ID = re.compile(r'"videoId":"([\w-]{11})"')
-# YouTube limita varias peticiones seguidas: a YouTube se le pregunta de una en una.
 TURNO_YOUTUBE = threading.Lock()
 
 SALTAR = re.compile(r"^https?://(www\.)?(youtu\.be/|youtube\.com/(watch|embed|shorts)|github\.com/[^/]+/[^/?#]+)")
@@ -46,15 +32,10 @@ CABECERAS = {
 
 
 def enlaces():
-    archivos = [
-        RAIZ / "README.md",
-        *sorted((RAIZ / "material-adicional").glob("*.md")),
-        *sorted((RAIZ / "roadmaps").glob("*.md")),
-    ]
     vistos = {}
-    for a in archivos:
-        for titulo, url in RE_ITEM.findall(a.read_text(encoding="utf-8")):
-            if url not in vistos and "." in url.split("/")[2]:  # descarta la plantilla https://enlace
+    for archivo in [RAIZ / "README.md", *sorted((RAIZ / "roadmaps").glob("*.md"))]:
+        for titulo, url in RE_ITEM.findall(archivo.read_text(encoding="utf-8")):
+            if url not in vistos and "." in url.split("/")[2]:
                 vistos[url] = titulo
     return vistos
 
@@ -65,11 +46,10 @@ def descargar(url):
 
 
 def pagina(url):
-    # Un reintento tras una pausa corta, por si el sitio limitó la velocidad.
     for _ in range(2):
         try:
             return descargar(url)
-        except Exception as e:  # noqa: BLE001 un enlace caído no debe romper la publicación
+        except Exception as e:
             error = e
             time.sleep(2)
     print(f"  ✗ {url}  ({type(error).__name__})", file=sys.stderr)
@@ -77,24 +57,13 @@ def pagina(url):
 
 
 def miniatura_youtube(url, titulo):
-    """Canales y playlists no tienen miniatura propia: se usa la de un video.
-    En una playlist, el primero. En un canal, el primer resultado de buscar en YouTube el nombre
-    del recurso (p. ej. «MoureDev — Curso de Python desde cero»), porque el último video del canal
-    suele no tener que ver con el curso."""
     if "/playlist" not in url:
         url = "https://www.youtube.com/results?search_query=" + quote_plus(titulo.replace("—", " "))
     with TURNO_YOUTUBE:
         html, _ = pagina(url)
         time.sleep(1)
     m = html and RE_VIDEO_ID.search(html)
-    if not m:
-        return None
-    # La web prueba la versión en alta y, si no existe, la normal.
-    return f"https://i.ytimg.com/vi/{m.group(1)}/maxresdefault.jpg"
-
-
-def imagen(url, titulo):
-    return miniatura_youtube(url, titulo) if RE_YT_LISTA.match(url) else og_image(url)
+    return f"https://i.ytimg.com/vi/{m.group(1)}/maxresdefault.jpg" if m else None
 
 
 def og_image(url):
@@ -113,6 +82,10 @@ def og_image(url):
     return None
 
 
+def imagen(url, titulo):
+    return miniatura_youtube(url, titulo) if RE_YT_LISTA.match(url) else og_image(url)
+
+
 def main():
     todos = enlaces()
     fijas = json.loads(MINIATURAS.read_text(encoding="utf-8")) if MINIATURAS.exists() else {}
@@ -124,7 +97,6 @@ def main():
     SALIDA.write_text(json.dumps(imagenes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"OK · {len(imagenes)} imágenes en {SALIDA.name}")
 
-    # Guarda las miniaturas de YouTube nuevas para no depender de YouTube en la próxima publicación.
     nuevas = {u: img for u, img in imagenes.items() if RE_YT_LISTA.match(u)}
     if nuevas:
         MINIATURAS.write_text(json.dumps({**fijas, **nuevas}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -1,0 +1,170 @@
+{
+  "https://www.youtube.com/playlist?list=PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D": {"autor": "Stanford Online"},
+  "https://www.deeplearning.ai/specializations/natural-language-processing": {"autor": "DeepLearning.AI"},
+  "https://www.youtube.com/watch?v=sVcwVQRHIc8": {"autor": "freeCodeCamp.org"},
+  "https://www.youtube.com/playlist?list=PLPRcF5HR02_U": {"autor": "Stanford Online"},
+  "https://academy.langchain.com/pages/certifications-lcae": {"autor": "LangChain Academy"},
+  "https://www.youtube.com/watch?v=1aEl-KIeFGE": {"autor": "Soy Dalto"},
+  "https://www.youtube.com/watch?v=aU_g_cOia1E": {"autor": "BettaTech"},
+  "https://github.com/eslopezag/data-engineering--data-modeling--postgres": {"autor": "Esteban López (@eslopezag)"},
+  "https://www.youtube.com/watch?v=aYwcDTJdczQ": {"autor": "Soy Dalto"},
+  "https://www.youtube.com/watch?v=_y9qQZXE24A": {"autor": "MoureDev by Brais Moure"},
+  "https://www.youtube.com/watch?v=tVskbekONlw": {"autor": "freeCodeCamp.org"},
+  "https://www.youtube.com/watch?v=zQyrhjEAqLs": {"autor": "midulive"},
+  "https://github.com/eslopezag/penguin_classification_deployment": {"autor": "Esteban López (@eslopezag)"},
+  "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi": {"autor": "3Blue1Brown"},
+  "https://cme295.stanford.edu/syllabus/": {"autor": "Stanford CME 295"},
+  "https://deep-learning-alchemy.github.io/": {"autor": "Stanford CS 312"},
+  "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16": {"autor": "Stanford Online"},
+  "https://www.youtube.com/watch?v=KqL5ymW3foI": {"autor": "Murtaza's Workshop - Robotics and AI"},
+  "https://www.youtube.com/playlist?list=PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X": {"autor": "Stanford Online"},
+  "https://nnfs.io/": {"autor": "Harrison Kinsley y Daniel Kukieła"},
+  "https://cienciadedatos.net/machine-learning-python": {"autor": "Joaquín Amat Rodrigo"},
+  "https://www.youtube.com/watch?v=XkkOyfo8gvI": {"autor": "DataScience ForBusiness"},
+  "https://www.deeplearning.ai/specializations/data-engineering": {"autor": "DeepLearning.AI"},
+  "https://www.youtube.com/@DataWithBaraa": {"autor": "Data with Baraa"},
+  "https://www.youtube.com/watch?v=CoqZTt528ew": {"autor": "Alex The Analyst"},
+  "https://www.youtube.com/playlist?list=PLeySRPnY35dHPj-BOGu_fPKa30L61ITHF": {"autor": "Matemáticas profe Alex"},
+  "https://www.youtube.com/watch?v=aQnMJGjG5gA": {"autor": "Comunicación Numérica"},
+  "https://www.chartosaur.com/": {"autor": "Chartosaur"},
+  "https://www.kaggle.com/learn/data-cleaning": {"autor": "Kaggle"},
+  "https://www.youtube.com/watch?v=bGnD1Ki7j-g": {"autor": "Codificando Bits"},
+  "https://www.youtube.com/watch?v=Y_s3hndYbB0": {"autor": "Karina Data Scientist"},
+  "https://www.youtube.com/playlist?list=PLMrJAkhIeNNT14qn1c5qdL29A1UaHamjx": {"autor": "Steve Brunton", "partes": {
+      "https://www.youtube.com/playlist?list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V": {"autor": "Steve Brunton"},
+      "https://www.youtube.com/playlist?list=PLMrJAkhIeNNS3UT10txhV70ZwIeIjkMQp": {"autor": "Steve Brunton"},
+      "https://www.youtube.com/playlist?list=PLMrJAkhIeNNSVjnsviglFoY2nXildDCcv": {"autor": "Steve Brunton"}
+    }
+  },
+  "https://www.deeplearning.ai/specializations/mathematics-for-machine-learning-and-data-science": {"autor": "DeepLearning.AI", "partes": {
+      "https://www.coursera.org/learn/machine-learning-linear-algebra": {"autor": "DeepLearning.AI"},
+      "https://www.coursera.org/learn/machine-learning-calculus": {"autor": "DeepLearning.AI"},
+      "https://www.coursera.org/learn/machine-learning-probability-and-statistics": {"autor": "DeepLearning.AI"}
+    }
+  },
+  "https://www.youtube.com/@3blue1brown": {"autor": "3Blue1Brown", "partes": {
+      "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab": {"autor": "3Blue1Brown"},
+      "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr": {"autor": "3Blue1Brown"}
+    }
+  },
+  "https://www.youtube.com/watch?v=3GymExBkKjE": {"autor": "MoureDev by Brais Moure"},
+  "https://www.youtube.com/watch?v=ZCiKsdoPfhY": {"autor": "Píldoras de programación"},
+  "https://www.youtube.com/watch?v=nKPbfIU442g": {"autor": "Soy Dalto"},
+  "https://www.youtube.com/watch?v=gmuTjeQUbTM": {"autor": "Harvard University"},
+  "https://www.youtube.com/watch?v=Kp4Mvapo5kc": {"autor": "MoureDev by Brais Moure"},
+  "https://www.janestreet.com/probability-markets/": {"autor": "Jane Street"},
+  "https://www.janestreet.com/trading-interviews/": {"autor": "Jane Street"},
+  "https://github.com/alirezadir/AIMLInterviews": {"autor": "Alireza Dirafzoon"},
+  "https://github.com/datadriven-io/data-engineering-interview-handbook": {"autor": "DataDriven"},
+  "https://github.com/donnemartin/system-design-primer": {"autor": "Donne Martin"},
+  "https://www.janestreet.com/join-jane-street/interviewing/": {"autor": "Jane Street"},
+  "https://www.kaggle.com/datasets": {"autor": "Kaggle"},
+  "https://www.datos.gov.co/browse?sortBy=newest&page=1&pageSize=20": {"autor": "Gobierno de Colombia"},
+  "https://www.aprendesql.dev/": {"autor": "Aprende SQL"},
+  "https://www.youtube.com/watch?v=DFg1V-rO6Pg": {"autor": "Soy Dalto"},
+  "https://www.youtube.com/watch?v=WXk7yDqsKxs": {"autor": "freeCodeCamp.org"},
+  "https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo": {"autor": "Joe Blitzstein, Harvard"},
+  "https://www.statlearning.com": {"autor": "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani y Jonathan Taylor", "partes": {
+      "https://islp.readthedocs.io/en/latest/labs/Ch03-linreg-lab.html": {"autor": "James, Witten, Hastie, Tibshirani y Taylor, ISLP"},
+      "https://islp.readthedocs.io/en/latest/labs/Ch04-classification-lab.html": {"autor": "James, Witten, Hastie, Tibshirani y Taylor, ISLP"},
+      "https://islp.readthedocs.io/en/latest/labs/Ch05-resample-lab.html": {"autor": "James, Witten, Hastie, Tibshirani y Taylor, ISLP"},
+      "https://islp.readthedocs.io/en/latest/labs/Ch08-baggboost-lab.html": {"autor": "James, Witten, Hastie, Tibshirani y Taylor, ISLP"},
+      "https://islp.readthedocs.io/en/latest/labs/Ch12-unsup-lab.html": {"autor": "James, Witten, Hastie, Tibshirani y Taylor, ISLP"}
+    }
+  },
+  "https://otexts.com/fpppy/": {"partes": {
+      "https://otexts.com/fpppy/02-graphics.html": {"autor": "Rob J. Hyndman y colaboradores"},
+      "https://otexts.com/fpppy/05-toolbox.html": {"autor": "Rob J. Hyndman y colaboradores"},
+      "https://otexts.com/fpppy/09-arima.html": {"autor": "Rob J. Hyndman, George Athanasopoulos y colaboradores"}
+    }
+  },
+  "https://www.cmegroup.com/content/cmegroup/es/education/courses/introduction-to-futures.html": {"autor": "CME Group", "partes": {
+      "https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html": {"autor": "CME Group"}
+    }
+  },
+  "https://kernc.github.io/backtesting.py/doc/backtesting/": {"autor": "Proyecto Backtesting.py", "partes": {
+      "https://kernc.github.io/backtesting.py/doc/examples/Quick%20Start%20User%20Guide.html": {"autor": "Proyecto Backtesting.py"},
+      "https://kernc.github.io/backtesting.py/doc/backtesting/backtesting.html#backtesting.backtesting.Backtest": {"autor": "Proyecto Backtesting.py"}
+    }
+  },
+  "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/": {"autor": "MIT OpenCourseWare", "partes": {
+      "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec03/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec08/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec09/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/219406be97b96bc540e0be6aa778c0b7_MIT15_450F10_lec01.pdf#page=30": {"autor": "MIT OpenCourseWare"}
+    }
+  },
+  "https://web.stanford.edu/~boyd/cvxbook/": {"autor": "Stephen Boyd y Lieven Vandenberghe"},
+  "https://www.learncpp.com/": {"partes": {
+      "https://www.learncpp.com/cpp-tutorial/stdunique_ptr/": {"autor": "LearnCpp.com"}
+    }
+  },
+  "https://www.brendangregg.com/perf.html": {"autor": "Brendan Gregg"},
+  "https://youtu.be/nRyf6z6qyVU": {"autor": "Julian Alexander Muñoz Lozada", "serie": "Seminario de Finanzas", "sesion": 2, "duracion": "1:46:38"},
+  "https://youtu.be/-1iFNJwT7z0": {"autor": "Julian Alexander Muñoz Lozada", "serie": "Seminario de Finanzas", "sesion": 3, "duracion": "1:28:01"},
+  "https://youtu.be/t3W9MQxB3Wc": {"autor": "Julian Alexander Muñoz Lozada", "serie": "Seminario de Finanzas", "sesion": 4, "duracion": "1:24:12"},
+  "https://visionbook.mit.edu/": {"autor": "Antonio Torralba, Phillip Isola y William T. Freeman", "partes": {
+      "https://visionbook.mit.edu/color.html": {"autor": "Antonio Torralba, Phillip Isola y William T. Freeman"},
+      "https://visionbook.mit.edu/linear_image_filtering.html": {"autor": "Antonio Torralba, Phillip Isola y William T. Freeman"}
+    }
+  },
+  "https://cs229.stanford.edu/": {"autor": "Stanford CS229", "partes": {
+      "https://cs229.stanford.edu/main_notes.pdf": {"autor": "Stanford CS229"},
+      "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU": {"autor": "Andrew Ng, Stanford"}
+    }
+  },
+  "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/": {"autor": "MIT OpenCourseWare", "partes": {
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec02_1_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec04_1_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec05_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec08_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec09_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec11-12_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec13_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec14_1_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec17_1_pdf/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec19_1_pdf/": {"autor": "MIT OpenCourseWare"}
+    }
+  },
+  "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/": {"autor": "Andrew W. Lo y Jiang Wang, MIT", "partes": {
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/forward-and-futures-contracts/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/risk-and-return/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/portfolio-theory/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/the-capm-and-apt/": {"autor": "MIT OpenCourseWare"},
+      "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_rec02/": {"autor": "MIT OpenCourseWare"}
+    }
+  },
+  "https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/": {"autor": "Cormen, Leiserson, Rivest y Stein"},
+  "https://pages.cs.wisc.edu/~remzi/OSTEP/": {"autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau", "partes": {
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf": {"autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau"},
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf": {"autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau"},
+      "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf": {"autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau"}
+    }
+  },
+  "https://www.financialriskforecasting.com/": {"autor": "Jon Danielsson, London School of Economics", "partes": {
+      "https://www.financialriskforecasting.com/notebook/Risk/VaR.html": {"autor": "Jon Danielsson, London School of Economics"},
+      "https://www.financialriskforecasting.com/notebook/Risk/TestBacktesting.html": {"autor": "Jon Danielsson, London School of Economics"},
+      "https://financialriskforecasting.com/notebook/Volatility/vol.evaluation.html": {"autor": "Jon Danielsson, London School of Economics"},
+      "https://www.financialriskforecasting.com/notebook/Risk/Simulated_VaR.html": {"autor": "Jon Danielsson, London School of Economics"},
+      "https://www.financialriskforecasting.com/notebook/Risk/ModelRisk.html": {"autor": "Jon Danielsson, London School of Economics"},
+      "https://www.financialriskforecasting.com/code/PythonJulia4/": {"autor": "Jon Danielsson, London School of Economics"}
+    }
+  },
+  "https://wanghemath.github.io/Book-MathFinance/": {"autor": "He Wang", "partes": {
+      "https://wanghemath.github.io/Book-MathFinance/chapters/chapter-29-credit-risk.html": {"autor": "He Wang"}
+    }
+  },
+  "https://eba.europa.eu/sites/default/files/2026-11/2a077772-ee1f-4aac-8184-e12e70e438d3/2027%20EU-wide%20stress%20test%20-%20Methodological%20Note.pdf#page=13": {"autor": "Autoridad Bancaria Europea"},
+  "https://www.faycaldrissi.com/teaching/2023_hft": {"autor": "Fayçal Drissi, University of Oxford", "partes": {
+      "https://www.faycaldrissi.com/files/HFT_slides/course1.pdf": {"autor": "Fayçal Drissi, University of Oxford"},
+      "https://www.faycaldrissi.com/files/HFT_2024___Oxford___lecture_notes_2024.pdf#page=8": {"autor": "Fayçal Drissi, University of Oxford"},
+      "https://www.faycaldrissi.com/files/HFT_slides/course2.pdf": {"autor": "Fayçal Drissi, University of Oxford"},
+      "https://www.faycaldrissi.com/files/HFT_slides/course7.pdf": {"autor": "Fayçal Drissi, University of Oxford"},
+      "https://www.faycaldrissi.com/files/HFT_slides/course8.pdf": {"autor": "Fayçal Drissi, University of Oxford"}
+    }
+  },
+  "https://github.com/eslopezag/estud-ia-labs": {"autor": "Esteban López (@eslopezag)"},
+  "https://github.com/eslopezag/demo-rag-agentico": {"autor": "Esteban López (@eslopezag)", "solucion": "https://github.com/eslopezag/demo-rag-agentico-solucion"}
+}

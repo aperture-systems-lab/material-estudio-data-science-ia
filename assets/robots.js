@@ -1,7 +1,3 @@
-// Robots en 3D hechos de cajas, los mismos de la charla agéntica (presentation/comun/tres_d.py):
-// cada caja se proyecta y se pintan sus caras visibles de atrás hacia adelante, con más o menos
-// luz según hacia dónde miran. Aquí salen como SVG, sin imágenes.
-
 const Robots = (() => {
   const FONDO = '#0c1f2a';
   const BLANCO = '#f4f8fa';
@@ -16,6 +12,7 @@ const Robots = (() => {
   const LILA = '#ab95f2';
   const VERDE = '#4ad1a6';
   const ORO = '#cca755';
+  const TRAJE = '#1f2d4a';
 
   const INCLINACION = (26 * Math.PI) / 180;
   const nl = Math.hypot(-0.5, 0.5, 0.7);
@@ -39,7 +36,6 @@ const Robots = (() => {
     const c = Math.cos(giro), s = Math.sin(giro);
     return [x * c + z * s, y, -x * s + z * c];
   };
-  // Sube el brazo derecho hacia adelante, girando en el hombro.
   const levantar = (angulo) => ([x, y, z]) => {
     const h = [0.58, 1.0, 0.0];
     const c = Math.cos(angulo), s = Math.sin(angulo);
@@ -69,7 +65,6 @@ const Robots = (() => {
     return salida;
   }
 
-  // partes: [centro, medio tamaño, color, mover (función o ángulo del brazo), capa]
   function caras(partes, mundo) {
     let lista = [];
     for (const [centro, medio, color, brazo, capa = 0] of partes) {
@@ -84,8 +79,6 @@ const Robots = (() => {
 
   const mover = (partes, dx = 0, dz = 0, escala = 1) => partes.map(([c, m, ...resto]) =>
     [[c[0] * escala + dx, c[1] * escala, c[2] * escala + dz], m.map((x) => x * escala), ...resto]);
-
-  // ---------- Oficios: lo que cada robot lleva puesto o en la mano ----------
 
   const OFICIOS = {
     casco: [
@@ -131,6 +124,28 @@ const Robots = (() => {
       [[0.62, 0.5, 0.2], [0.03, 0.2, 0.03], GRIS_LINEA, null],
       [[0.62, 0.74, 0.2], [0.08, 0.05, 0.035], GRIS_LINEA, null],
     ],
+    quant: [
+      [[0, 0.68, 0.314], [0.45, 0.38, 0.006], TRAJE, null, 1.5],
+      [[-0.455, 0.68, 0], [0.006, 0.38, 0.3], TRAJE, null, 0.05],
+      [[0.455, 0.68, 0], [0.006, 0.38, 0.3], TRAJE, null, 0.05],
+      [[-0.58, 0.73, 0], [0.106, 0.306, 0.126], TRAJE, null, 0.05],
+      [[0.58, 0.73, 0], [0.106, 0.306, 0.126], TRAJE, null, 0.05],
+      [[0, 0.95, 0.319], [0.11, 0.11, 0.004], BLANCO, null, 2],
+      [[0, 0.86, 0.319], [0.06, 0.06, 0.004], BLANCO, null, 2],
+      [[-0.14, 0.86, 0.322], [0.035, 0.2, 0.004], mezcla(TRAJE, FONDO, 0.35), null, 2.2],
+      [[0.14, 0.86, 0.322], [0.035, 0.2, 0.004], mezcla(TRAJE, FONDO, 0.35), null, 2.2],
+      [[0, 1.0, 0.325], [0.045, 0.03, 0.004], mezcla(ROJO, FONDO, 0.25), null, 3],
+      [[0, 0.87, 0.325], [0.035, 0.11, 0.004], ROJO, null, 3],
+      [[-0.31, 0.9, 0.322], [0.055, 0.03, 0.004], BLANCO, null, 2.5],
+      [[0, 0.6, 0.322], [0.022, 0.022, 0.004], ORO, null, 2.5],
+      [[0, 0.47, 0.322], [0.022, 0.022, 0.004], ORO, null, 2.5],
+    ],
+    ml: [
+      ...[[-0.17, 0.67], [-0.17, 0.77], [0, 0.63], [0, 0.72], [0, 0.81], [0.17, 0.72]]
+        .map(([x, y]) => [[x, y, 0.322], [0.026, 0.026, 0.006], x < 0 ? CIAN : x > 0 ? VERDE : BLANCO, null, 2]),
+      [[-0.085, 0.72, 0.32], [0.085, 0.006, 0.004], GRIS_MEDIO, null, 1.5],
+      [[0.085, 0.72, 0.32], [0.085, 0.006, 0.004], GRIS_MEDIO, null, 1.5],
+    ],
     birrete: [
       [[0, 2.0, 0], [0.34, 0.08, 0.3], PANTALLA, null],
       [[0, 2.1, 0], [0.62, 0.025, 0.62], PANTALLA, null],
@@ -138,15 +153,11 @@ const Robots = (() => {
     ],
   };
 
-  // ---------- Objetos que van al lado del robot ----------
-
   const tarima = (ancho, fondo) => [[0, 0.03, 0], [ancho, 0.03, fondo], GRIS_MEDIO, null];
 
   const OBJETOS = {
-    // Gráfica de barras que sube.
     barras: () => [tarima(0.5, 0.28), ...[[-0.3, 0.45, 0.35], [0, 0.78, 0.18], [0.3, 1.15, 0]]
       .map(([x, h, t]) => [[x, 0.06 + h / 2, 0], [0.11, h / 2, 0.11], mezcla(ORO, FONDO, t), null])],
-    // Histograma con forma de campana.
     campana: () => {
       const p = [tarima(0.6, 0.2)];
       for (let i = 0; i < 7; i++) {
@@ -156,7 +167,6 @@ const Robots = (() => {
       }
       return p;
     },
-    // Tubería con su llave de paso y los datos que salen.
     tuberia: () => [
       [[0, 0.62, 0], [0.1, 0.5, 0.1], GRIS_LINEA, null],
       [[0, 0.14, 0], [0.14, 0.14, 0.14], GRIS_MEDIO, null],
@@ -167,7 +177,6 @@ const Robots = (() => {
       [[0.82, 0.98, 0], [0.06, 0.06, 0.06], VERDE, null],
       [[0.86, 0.72, 0], [0.06, 0.06, 0.06], mezcla(VERDE, FONDO, 0.2), null],
     ],
-    // Portátil abierto con las celdas de un notebook.
     computador: () => [
       [[0, 0.04, 0.4], [1.0, 0.04, 0.62], GRIS_LINEA, null],
       [[0, 0.082, 0.34], [0.84, 0.004, 0.4], GRIS_MEDIO, null, 1],
@@ -176,7 +185,6 @@ const Robots = (() => {
       ...[[-0.2, 1.08, 0.58, CIAN], [-0.36, 0.86, 0.42, GRIS_LINEA], [-0.1, 0.64, 0.68, LILA], [-0.3, 0.42, 0.48, VERDE]]
         .map(([x, y, a, c]) => [[x, y, -0.205], [a, 0.065, 0.003], c, null, 2]),
     ],
-    // Contenedores apilados, como los de Docker.
     contenedores: () => [
       [[-0.3, 0.22, 0], [0.28, 0.2, 0.22], CIAN, null],
       [[0.3, 0.22, 0], [0.28, 0.2, 0.22], mezcla(CIAN, FONDO, 0.25), null],
@@ -185,7 +193,6 @@ const Robots = (() => {
       ...[0.18, 0.3, 0.42].map((x) => [[x, 0.22, 0.225], [0.025, 0.15, 0.004], mezcla(CIAN, FONDO, 0.6), null, 1]),
       ...[-0.12, 0, 0.12].map((x) => [[x, 0.64, 0.225], [0.025, 0.15, 0.004], mezcla(VERDE, FONDO, 0.45), null, 1]),
     ],
-    // Una pila de papers.
     papers: () => [
       [[0, 0.06, 0], [0.34, 0.06, 0.26], BLANCO, null],
       [[0.03, 0.17, 0.02], [0.34, 0.05, 0.26], mezcla(BLANCO, FONDO, 0.12), null],
@@ -193,7 +200,6 @@ const Robots = (() => {
       [[0.01, 0.37, 0.01], [0.34, 0.05, 0.26], mezcla(BLANCO, FONDO, 0.08), null],
       ...[0.1, 0.02, -0.06].map((z) => [[0, 0.425, z], [0.24, 0.004, 0.015], GRIS_MEDIO, null, 1]),
     ],
-    // Estante con productos: uno brilla, el recomendado.
     estante: () => [
       [[0, 0.03, 0], [0.62, 0.03, 0.22], GRIS_MEDIO, null],
       [[0, 0.62, 0], [0.62, 0.03, 0.22], GRIS_MEDIO, null],
@@ -206,7 +212,6 @@ const Robots = (() => {
       [[0.2, 0.8, 0], [0.13, 0.15, 0.13], GRIS_LINEA, null],
       [[0, 0.3, 0.135], [0.05, 0.05, 0.004], BLANCO, null, 1],
     ],
-    // Cámara en su trípode, con la luz roja de grabación.
     camara: () => [
       tarima(0.3, 0.25),
       [[0, 0.42, 0], [0.035, 0.38, 0.035], GRIS_MEDIO, null],
@@ -216,7 +221,32 @@ const Robots = (() => {
       [[0, 0.95, 0.385], [0.085, 0.085, 0.004], VIDRIO, null, 1],
       [[0.22, 1.08, 0.225], [0.03, 0.03, 0.004], ROJO, null, 1],
     ],
-    // Un robot pequeño, el modelo que construye el AI Engineer.
+    red: () => {
+      const p = [
+        tarima(0.32, 0.22),
+        [[0, 0.33, 0], [0.03, 0.3, 0.03], GRIS_MEDIO, null],
+        [[0, 0.95, 0], [0.5, 0.36, 0.035], GRIS_LINEA, null],
+        [[0, 0.95, 0.037], [0.45, 0.31, 0.004], PANTALLA, null, 1],
+        [[-0.36, 0.95, 0.042], [0.008, 0.24, 0.003], GRIS_MEDIO, null, 2],
+        [[0, 0.71, 0.042], [0.36, 0.008, 0.003], GRIS_MEDIO, null, 2],
+      ];
+      for (let i = 0; i < 9; i++) {
+        const x = -0.3 + i * 0.075;
+        const y = 0.76 + 0.42 * Math.exp(-i / 1.8);
+        p.push([[x, y, 0.045], [0.032, 0.032, 0.004], mezcla(VERDE, CIAN, i / 8), null, 3]);
+      }
+      return p;
+    },
+    grafica: () => {
+      const p = [tarima(0.62, 0.18), [[0, 0.075, 0.16], [0.6, 0.012, 0.004], mezcla(VERDE, FONDO, 0.3), null, 1]];
+      const velas = [[-0.46, 0.22, 0.42, VERDE], [-0.23, 0.36, 0.28, ROJO], [0, 0.32, 0.62, VERDE], [0.23, 0.56, 0.46, ROJO], [0.46, 0.5, 0.92, VERDE]];
+      for (const [x, a, b, color] of velas) {
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        p.push([[x, (0.06 + hi + 0.1) / 2, 0], [0.012, (hi + 0.1 - 0.06) / 2, 0.012], GRIS_LINEA, null]);
+        p.push([[x, (lo + hi) / 2, 0], [0.075, (hi - lo) / 2, 0.075], color, null]);
+      }
+      return p;
+    },
     robotito: () => partesRobot(VERDE),
   };
 
@@ -256,8 +286,6 @@ const Robots = (() => {
     return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
   }
 
-  // Un encuadre igual para todos (el robot con todos los oficios y cualquier objeto al lado),
-  // para que cada robot salga del mismo tamaño y en el mismo sitio.
   const marcos = {};
   function marcoComun(giro) {
     if (marcos[giro]) return marcos[giro];
@@ -272,8 +300,6 @@ const Robots = (() => {
     return (marcos[giro] = { x0, y0, x1, y1, centro: (rx0 + rx1) / 2 });
   }
 
-  // Un SVG con el robot de `color`, sus `oficios` y, a su lado, un `objeto`. Con `marco`, todos
-  // comparten el mismo encuadre; si no lleva objeto, el robot queda centrado en él.
   function svg({ color = CIAN, oficios = [], objeto = '', giro = 0.35, titulo = '', marco = false } = {}) {
     const lista = caras(conObjeto(partesRobot(color, oficios), objeto), girar(giro));
     let [x0, y0, x1, y1] = limites(lista);
@@ -294,9 +320,6 @@ const Robots = (() => {
   const dibujar = (clase, [x0, y0, x1, y1], m, titulo, dentro) =>
     `<svg class="${clase}" viewBox="${f(x0 - m)} ${f(y0 - m)} ${f(x1 - x0 + 2 * m)} ${f(y1 - y0 + 2 * m)}" role="img" aria-label="${titulo}">${dentro}</svg>`;
 
-  // ---------- Escenas: varios robots y objetos juntos ----------
-
-  // Gira (sobre su propio eje), escala y lleva a su sitio cada pieza, sin perder cómo se movía.
   function colocar(partes, { x = 0, y = 0, z = 0, escala = 1, giro = 0 } = {}) {
     const c = Math.cos(giro), s = Math.sin(giro);
     const ubicar = ([a, b, d]) => [(a * c + d * s) * escala + x, b * escala + y, (-a * s + d * c) * escala + z];
@@ -306,8 +329,6 @@ const Robots = (() => {
     });
   }
 
-  // Un robot que saluda: el brazo derecho (y lo que tenga en la mano) sube hacia el lado,
-  // girando en el hombro; saluda es el ángulo en radianes.
   function robotActor({ color = CIAN, oficios = [], saluda = 0 }) {
     const partes = partesRobot(color, oficios);
     if (!saluda) return partes;
@@ -319,8 +340,6 @@ const Robots = (() => {
     return partes.map((p) => (p[0][0] > 0.5 && p[0][1] < 1.2 ? [p[0], p[1], p[2], alzar, p[4]] : p));
   }
 
-  // actores: [{ robot: color, oficios, saluda } o { objeto }, con x, y, z, escala, giro].
-  // Cada actor va en su propio <g class="actor"> para poder animarlo; se dibujan en el orden dado.
   function escena(actores, { giro = 0.3, titulo = '' } = {}) {
     const mundo = girar(giro);
     const grupos = actores.map((a) => {
