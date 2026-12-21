@@ -11,7 +11,6 @@ const slug = (t) => t.trim().toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').rep
 
 const RE_ITEM = /^( {2})?- \[(.+?)\]\((\S+?)\)(.*)$/;
 const RE_IMAGEN = /<!--\s*imagen:\s*(\S+?)\s*-->/i;
-const RE_RECOMIENDA = /\s*\*Recomendado por ([^*]+?)\.?\*\s*/i;
 
 function leerItems(lineas) {
   const items = [];
@@ -52,12 +51,8 @@ function leerItems(lineas) {
 
   for (const it of items.flatMap((ficha) => [...ficha.partes, ficha])) {
     Comun.clasificar(it);
-    let d = it.desc.join(' ');
-    const r = d.match(RE_RECOMIENDA);
-    it.recomienda = r ? r[1].trim() : '';
-    if (r) d = d.replace(RE_RECOMIENDA, ' ').trim();
-    it.desc = d;
-    it.busqueda = plano([it.titulo, d, it.tipo, ...it.idiomas, it.autor, it.recomienda, Comun.serieRecurso(it)].join(' '));
+    it.desc = it.desc.join(' ');
+    it.busqueda = plano([it.titulo, it.desc, it.tipo, ...it.idiomas, it.autor, Comun.serieRecurso(it)].join(' '));
   }
   return { items, notas };
 }
@@ -163,7 +158,12 @@ function portada(it) {
 function foto(it) {
   const src = imagenDe(it);
   if (!src || (!it.imagen && esGenerica(src))) return portada(it);
-  return Comun.foto(src, RE_LOGO.test(src) ? 'foto foto-logo' : 'foto', () => portada(it));
+  const div = Comun.foto(src, RE_LOGO.test(src) ? 'foto foto-logo' : 'foto', () => portada(it));
+  const img = div.querySelector('img');
+  img.addEventListener('load', () => {
+    if (img.naturalHeight > img.naturalWidth) div.classList.add('foto-vertical');
+  });
+  return div;
 }
 
 function tarjeta(it) {
@@ -177,7 +177,6 @@ function tarjeta(it) {
     `<h3><a href="${escapar(it.url)}" target="_blank" rel="noopener">${enLinea(it.titulo)}</a></h3>` +
     (serie ? `<p class="serie-recurso">${escapar(serie)}</p>` : '') +
     (it.desc ? `<p class="desc">${enLinea(it.desc)}</p>` : '') +
-    (it.recomienda ? `<p class="recomienda">Recomendado por <b>${escapar(it.recomienda)}</b></p>` : '') +
     '</div>');
   return (it.el = art);
 }

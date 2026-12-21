@@ -139,6 +139,9 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 .foto-logo { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #1d3442, var(--panel-2)); }
 .foto-logo img { width: 70%; height: auto; max-height: 60%; object-fit: contain; }
 .foto-logo::after { display: none; }
+.foto-vertical { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #1d3442, var(--panel-2)); }
+.foto-vertical img { width: auto; height: 86%; object-fit: contain; box-shadow: 4px 6px 0 rgba(0,0,0,0.4); }
+.foto-vertical::after { display: none; }
 .tarjeta:hover .foto img { transform: scale(1.03); }
 .foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 60%, rgba(8,18,26,0.55)); pointer-events: none; }
 
@@ -199,8 +202,6 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 .desc a { position: relative; z-index: 2; }
 .desc strong { color: var(--texto); font-weight: 600; }
 .desc code { font-size: 11.5px; color: var(--texto); }
-.recomienda { margin-top: auto; padding-top: 4px; font-size: 11px; color: #4f7e88; }
-.recomienda b { color: var(--acento); font-weight: 600; }
 
 .ver-mas {
   margin-top: 18px; font: inherit; font-size: 12.5px; cursor: pointer;

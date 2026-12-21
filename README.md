@@ -144,9 +144,9 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Artículos, ejemplos y marcos prácticos para diseñar gráficos claros y contar historias con datos.
 
-- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés`
+- [Fundamentals of Data Visualization — Claus Wilke](https://clauswilke.com/dataviz/) `Libro` - `Inglés` <!-- imagen: https://clauswilke.com/dataviz/cover.png -->
 
-  Libro gratuito online sobre principios de visualización, sin código. *Recomendado por Datogami.*
+  Libro gratuito online sobre principios de visualización, sin código.
 
 ---
 
@@ -649,7 +649,7 @@ Agrega el recurso en la sección que corresponda con este formato:
 ```markdown
 - [Python for Everybody — Dr. Chuck](https://py4e.com/) `Curso` - `Inglés`
 
-  El curso clásico y gratuito de la Universidad de Michigan. *Recomendado por Datogami.*
+  El curso clásico y gratuito de la Universidad de Michigan.
 ```
 
 - **Tipo:** `Curso`, `Video`, `Libro`, `Repo`, `Paper` o `Sitio`.

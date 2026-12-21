@@ -71,8 +71,9 @@ const Comun = (() => {
   }
 
   const IMAGENES = {};
-  const imagenes = Promise.all([json('data/images.json'), json('data/youtube-thumbnails.json')])
-    .then((partes) => Object.assign(IMAGENES, ...partes));
+  const LOCALES = {};
+  const imagenes = Promise.all([json('data/images.json'), json('data/youtube-thumbnails.json'), json('data/images-local.json')])
+    .then(([og, youtube, locales]) => { Object.assign(IMAGENES, og, youtube); Object.assign(LOCALES, locales); });
 
   const idYoutube = (url) =>
     (url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] || '';
@@ -88,9 +89,13 @@ const Comun = (() => {
   function foto(src, clase, reemplazo) {
     const div = document.createElement('div');
     div.className = clase;
-    const img = Object.assign(document.createElement('img'), { src, alt: '', loading: 'lazy', referrerPolicy: 'no-referrer' });
+    const local = LOCALES[src];
+    const img = Object.assign(document.createElement('img'), {
+      src: local || src, alt: '', loading: 'lazy', decoding: 'async', referrerPolicy: 'no-referrer',
+    });
     const fallo = () => {
-      if (img.src.includes('/maxresdefault.')) img.src = img.src.replace('/maxresdefault.', '/hqdefault.');
+      if (local && img.getAttribute('src') === local) img.src = src;
+      else if (img.src.includes('/maxresdefault.')) img.src = img.src.replace('/maxresdefault.', '/hqdefault.');
       else div.replaceWith(reemplazo());
     };
     img.onerror = fallo;
