@@ -279,8 +279,7 @@ function pintarFamilias(nodos, rutas) {
 
   for (const f of familias) {
     const fila = document.createElement('li');
-    const b = document.createElement('a');
-    b.href = enlaceRuta(f.rm);
+    const b = document.createElement('div');
     b.className = 'tarjeta-ruta';
     b.dataset.ruta = f.rm.id;
     b.style.setProperty('--acento', f.color);
@@ -288,13 +287,14 @@ function pintarFamilias(nodos, rutas) {
       `<span class="escenario" aria-hidden="true">${robotDe({ ...f.rm, color: f.color }, 0.35)}</span>` +
       `<span class="nombre-ruta">${escapar(f.nodo.titulo)}</span>` +
       `<span class="pct">${htmlAvanceTarjeta(f.rm)}</span>` +
-      '<span class="ver-ruta">Ver ruta</span>';
+      `<a class="ver-ruta" href="${enlaceRuta(f.rm)}">Ver ruta</a>`;
     b.classList.toggle('con-avance', cuentaAvance(f.rm).hechos > 0);
     f.boton = b;
     f.rm.enlaceArbol = b;
     f.rm.mostrarFamilia = () => mostrar(f);
     b.addEventListener('mouseenter', () => mostrar(f));
-    b.addEventListener('focus', () => mostrar(f));
+    b.addEventListener('focusin', () => mostrar(f));
+    b.addEventListener('click', () => mostrar(f));
     fila.appendChild(b);
     lista.appendChild(fila);
   }
