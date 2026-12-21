@@ -344,7 +344,7 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   display: grid; grid-template-columns: minmax(140px, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 8px 16px;
   padding: 10px 20px 10px 8px;
   border: 1px solid color-mix(in srgb, var(--acento) 28%, var(--lienzo-borde)); border-radius: 12px;
-  background: radial-gradient(ellipse at 25% 50%, color-mix(in srgb, var(--acento) 9%, transparent), transparent 60%), transparent;
+  background: transparent;
   transition: border-color .25s ease;
 }
 .familia-escena { display: grid; place-items: center; min-height: 0; animation: familia-entra .35s ease; }
@@ -415,7 +415,7 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .roadmap-cabeza { display: flex; align-items: center; justify-content: flex-start; gap: 48px; margin-bottom: 22px; }
 .cabeza-texto { min-width: 0; flex: 0 1 620px; }
 .cabeza-robot { flex: none; display: flex; align-items: center; }
-.cabeza-robot .robot { height: clamp(110px, 13vw, 150px); width: auto; filter: drop-shadow(0 18px 30px color-mix(in srgb, var(--acento) 25%, transparent)); }
+.cabeza-robot .robot { height: clamp(110px, 13vw, 150px); width: auto; }
 .volver {
   display: inline-flex; align-items: center; margin-bottom: 18px; padding: 7px 14px; border-radius: 999px;
   font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 500; text-decoration: none;
