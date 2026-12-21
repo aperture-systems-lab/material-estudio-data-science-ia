@@ -38,13 +38,6 @@ jobs:
           mkdir _site
           cp -r index.html README.md assets data roadmaps _site/
 
-      - name: Optimizar imágenes (WebP pequeñas)
-        run: |
-          pip install pillow
-          python scripts/optimize_images.py _site
-          # Versión en los enlaces para que los celulares no usen CSS/JS viejos
-          sed -i -E "s#(assets/[A-Za-z0-9_-]+\.(css|js))\"#\1?v=${GITHUB_SHA::7}\"#g" _site/index.html
-
       - name: Material sin JavaScript
         run: python scripts/static_html.py _site/index.html README.md
 
