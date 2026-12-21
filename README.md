@@ -628,10 +628,6 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
     Construye sincronización de productor y consumidor con variables de condición.
 
-- [perf Examples — Brendan Gregg](https://www.brendangregg.com/perf.html) `Sitio` - `Inglés` <!-- imagen: https://www.brendangregg.com/perf_events/perf_events_map.png -->
-
-  Ejemplos de perfilado en Linux. Compara ciclos y fallos de caché entre dos versiones del mismo programa, con carga fija y permisos para consultar contadores.
-
 ---
 
 ## Repositorios de datos
