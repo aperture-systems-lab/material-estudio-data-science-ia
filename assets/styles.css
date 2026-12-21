@@ -1,5 +1,5 @@
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --fondo: #050a0e;
   --panel: #08121a;
   --panel-2: #0b1822;
@@ -252,17 +252,7 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
   .indice { top: 118px; }
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --fondo: #f2f8fa; --panel: #fff; --panel-2: #e3f0f4;
-    --linea: #a6c1ca; --linea-suave: #cadfe6; --texto: #16343d; --tenue: #405f68;
-    --cian: #086779; --barra-fondo: rgb(242 248 250 / 94%);
-  }
-  .etiqueta { color: color-mix(in srgb, var(--c), var(--texto) 64%); }
-  .seccion h2, .recomienda b, .ver-mas { color: color-mix(in srgb, var(--acento), var(--texto) 68%); }
-  .pie { background: var(--panel-2); }
-  .tarjeta { box-shadow: 3px 3px 0 rgb(31 80 94 / 10%); }
-}
+
 
 @media (max-width: 520px) {
   .envoltura { padding: 0 16px; }
@@ -828,18 +818,7 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 }
 .test-cargo:hover .ver { background: var(--acento); color: var(--oscuro); }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --lienzo: #f9fcfd; --lienzo-borde: #a6c1ca; --tinta: #16343d; --caja: #e3f0f4;
-    --gris: #405f68; --gris-linea: #74939e; --lila: #593f90;
-    --nodo-fondo: #dbeaf0;
-  }
-  .familia-texto h3 { color: color-mix(in srgb, var(--acento), var(--tinta) 68%); }
-  .tarjeta-ruta .nombre-ruta, .roadmap-cabeza h2, .cajon-panel h2, .ir-material,
-  .test-info h3, .test-cargo .ver { color: color-mix(in srgb, var(--acento), var(--tinta) 68%); }
-  .abrir-test { color: #fff; }
-  .ruta { --linea: #74939e; }
-}
+
 
 @media (max-width: 760px) {
   .rutas-cabeza { grid-template-columns: minmax(0, 1fr); }
