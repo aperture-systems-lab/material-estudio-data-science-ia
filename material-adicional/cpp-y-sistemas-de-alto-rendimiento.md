@@ -8,10 +8,6 @@
 
     Compara operaciones, representaciones y costos asintóticos.
 
-  - [MIT 6.006: Tablas hash](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf) `Sitio` - `Inglés`
-
-    Analiza diccionarios y colisiones con casos de complejidad.
-
   - [MIT 6.006: Heaps binarios](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf) `Sitio` - `Inglés`
 
     Desarrolla colas de prioridad para ordenar eventos eficientemente.
@@ -28,17 +24,9 @@
 
     Explica cómo se traducen direcciones y qué costos introduce la paginación.
 
-  - [OSTEP: Dispositivos de entrada y salida](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) `Sitio` - `Inglés`
-
-    Explica interrupciones y costos del acceso a dispositivos.
-
   - [OSTEP: Condiciones y concurrencia](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf) `Sitio` - `Inglés`
 
     Construye sincronización de productor y consumidor con variables de condición.
-
-  - [OSTEP: simuladores y ejercicios](https://github.com/remzi-arpacidusseau/ostep-homework) `Repo` - `Inglés`
-
-    Practica planificación, memoria y concurrencia con cargas locales.
 
 - [pybind11: fundamentos de interoperabilidad](https://pybind11.readthedocs.io/en/stable/basics.html) `Sitio` - `Inglés`
 
@@ -51,15 +39,3 @@
 - [perf Examples — Brendan Gregg](https://www.brendangregg.com/perf.html) `Sitio` - `Inglés`
 
   Ejemplos de perfilado en Linux. Compara ciclos y fallos de caché entre dos versiones del mismo programa, con carga fija y permisos para consultar contadores.
-
-- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) `Sitio` - `Inglés`
-
-  Referencia para propiedad de memoria, RAII, concurrencia y control de costos de ejecución.
-
-- [Google Benchmark: guía de uso](https://google.github.io/benchmark/user_guide.html) `Sitio` - `Inglés`
-
-  Referencia para repeticiones, agregados, contadores y exportación de resultados para comparar microbenchmarks locales.
-
-- [Linux man-pages: relojes y timestamping](https://man7.org/linux/man-pages/man3/clock_gettime.3.html) `Sitio` - `Inglés`
-
-  Distingue relojes monotónicos y de tiempo civil para medir intervalos y registrar tiempos de eventos.

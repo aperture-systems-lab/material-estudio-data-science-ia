@@ -28,10 +28,6 @@
 
     Implementa medidas de pérdidas y contrasta resultados numéricos.
 
-  - [Financial Risk Forecasting: ejecutar backtests de pronósticos](https://www.financialriskforecasting.com/notebook/Risk/Backtesting.html) `Sitio` - `Inglés`
-
-    Cuaderno abierto que documenta datos, orden temporal y generación de pronósticos para evaluar cobertura y resultados fuera de muestra.
-
 - [Mathematical Finance — He Wang](https://wanghemath.github.io/Book-MathFinance/) `Libro` - `Inglés`
 
   Libro abierto de matemática financiera con capítulos de valoración bajo no arbitraje, cálculo estocástico y modelos de riesgo de crédito.
@@ -43,10 +39,6 @@
 - [Basel Framework — Comité de Basilea](https://www.bis.org/committees/bcbs/basel-framework) `Sitio` - `Inglés`
 
   Marco prudencial internacional consolidado. La aplicación de los estándares depende de la jurisdicción y de la fecha de transposición.
-
-  - [Basel Framework: riesgo de crédito y método IRB](https://www.bis.org/committees/bcbs/basel-framework/standard/cre) `Sitio` - `Inglés`
-
-    Consulta el estándar consolidado de crédito y las reglas para los componentes de riesgo en el método IRB.
 
 - [EBA/GL/2017/16: estimación de PD y LGD](https://www.bde.es/f/webbde/INF/MenuHorizontal/Normativa/guias/EBA-GL-2017-16-ES.pdf#page=1) `Sitio` - `Español`
 
@@ -63,11 +55,3 @@
 - [Directrices sobre pruebas de resistencia — Autoridad Bancaria Europea](https://www.bde.es/f/webbde/INF/MenuHorizontal/Normativa/guias/EBA-GL-2018-04-ES.pdf) `Sitio` - `Español`
 
   Directrices EBA/GL/2018/04 de julio de 2018 para entidades de la UE, en español. Incluyen diseño de escenarios y pruebas inversas.
-
-- [BCBS 239: agregación y comunicación de datos de riesgo](https://www.bis.org/publications/201301-guidelines-principles-effective-risk-data-aggregation-and-risk-reporting) `Sitio` - `Inglés`
-
-  Principios publicados en enero de 2013 para gobierno de datos, exactitud, oportunidad y comunicación de riesgos en bancos.
-
-- [Correlation and Dependency in Risk Management — Embrechts, McNeil y Straumann](https://people.math.ethz.ch/~embrecht/ftp/pitfalls.pdf#page=18) `Paper` - `Inglés`
-
-  La sección 4.4 deriva la dependencia de cola y compara las cópulas gaussiana y t.

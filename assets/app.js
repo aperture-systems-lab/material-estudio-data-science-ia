@@ -266,6 +266,11 @@ function filtrar() {
     }
   }
   filtrosMaterial.mostrar(total, palabras.length > 0);
+  const toggleFiltros = document.getElementById('toggleFiltros');
+  if (toggleFiltros) {
+    const nFiltros = [...document.querySelectorAll('#filtrosMaterial select')].filter((s) => s.value).length;
+    toggleFiltros.textContent = nFiltros ? `Filtros (${nFiltros})` : 'Filtros';
+  }
   document.getElementById('sinResultados').hidden = total > 0;
 }
 
@@ -334,6 +339,12 @@ async function iniciar() {
     });
     filtrar();
     seguirIndice();
+    const barra = document.querySelector('.barra');
+    const toggleFiltros = document.getElementById('toggleFiltros');
+    toggleFiltros?.addEventListener('click', () => {
+      const abierto = barra.classList.toggle('filtros-abiertos');
+      toggleFiltros.setAttribute('aria-expanded', String(abierto));
+    });
     busca.addEventListener('input', () => { consulta = busca.value.trim(); filtrar(); });
 
     // Las rutas (roadmaps.js) se enteran de que el material ya está para enlazarse con él.

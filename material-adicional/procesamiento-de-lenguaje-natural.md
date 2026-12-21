@@ -16,10 +16,6 @@
 
   Manuscrito abierto de NLP con modelos clásicos, redes secuenciales y Transformer. Los capítulos incluyen derivaciones, ejemplos y ejercicios.
 
-  - [Palabras y tokens](https://web.stanford.edu/~jurafsky/slp3/2.pdf) `Libro` - `Inglés`
-
-    Explica normalización, segmentación y tokenización en diferentes lenguas, con ejercicios.
-
   - [Regresión logística y clasificación de textos](https://web.stanford.edu/~jurafsky/slp3/4.pdf) `Libro` - `Inglés`
 
     Formula clasificación supervisada, rasgos y pérdida. Incluye ejemplos y ejercicios.
@@ -31,14 +27,6 @@
   - [Transformers y preentrenamiento](https://web.stanford.edu/~jurafsky/slp3/7.pdf) `Libro` - `Inglés`
 
     Explica atención, posiciones y arquitectura con ecuaciones, figuras y problemas en el manuscrito abierto.
-
-  - [Modelos de lenguaje enmascarados](https://web.stanford.edu/~jurafsky/slp3/9.pdf) `Libro` - `Inglés`
-
-    Explica encoders de contexto bidireccional y el objetivo de preentrenamiento enmascarado.
-
-  - [Redes recurrentes y LSTM](https://web.stanford.edu/~jurafsky/slp3/14.pdf) `Libro` - `Inglés`
-
-    Deriva recurrencia y puertas LSTM y examina dependencias largas y propagación temporal.
 
   - [Etiquetado secuencial y entidades nombradas](https://web.stanford.edu/~jurafsky/slp3/18.pdf) `Libro` - `Inglés`
 
@@ -80,26 +68,6 @@
 
     Laboratorio de alineación BIO, inferencia y medición de entidades con seqeval.
 
-  - [Hugging Face: traducción y BLEU](https://huggingface.co/learn/llm-course/chapter7/4) `Curso` - `Inglés`
-
-    Prepara ejemplos de traducción, ajusta un modelo secuencial y usa BLEU para comparar predicciones.
-
-  - [Hugging Face: resumen y ROUGE](https://huggingface.co/learn/llm-course/chapter7/5) `Curso` - `Inglés`
-
-    Recorre tokenización, entrenamiento y evaluación de resúmenes con ROUGE.
-
-  - [Hugging Face: tokenización Byte-Pair Encoding en español](https://huggingface.co/learn/llm-course/es/chapter6/5) `Curso` - `Español`
-
-    Construye el vocabulario mediante fusiones frecuentes y muestra cómo el tokenizador segmenta el texto antes de que lo procese el modelo.
-
-- [Similitud semántica con Sentence Transformers](https://sbert.net/docs/sentence_transformer/usage/semantic_textual_similarity.html) `Sitio` - `Inglés`
-
-  Ejemplo en Python que codifica oraciones, calcula similitud entre pares y compara funciones de distancia. Permite observar cómo cambia la cercanía de los vectores según el significado.
-
-- [Clasificación multietiqueta de textos — Keras](https://keras.io/examples/nlp/multi_label_classification/) `Sitio` - `Inglés`
-
-  Notebook guiado que asigna varias áreas temáticas a cada resumen de arXiv mediante etiquetas binarias por categoría. Como extensión, ajusta un umbral por etiqueta con la partición de validación y evalúalo en la de prueba.
-
 - [The Illustrated Word2vec — Jay Alammar](https://jalammar.github.io/illustrated-word2vec/) `Sitio` - `Inglés`
 
   Explicación visual de embeddings y predicción de contexto. Complementa la teoría y la implementación de word2vec.
@@ -107,14 +75,6 @@
 - [CS224N: Natural Language Processing with Deep Learning — Stanford](https://web.stanford.edu/class/cs224n/) `Curso` - `Inglés`
 
   Curso universitario con apuntes, tareas y prácticas de NLP profundo. Se reúne la serie grabada con materiales de estudio autónomo.
-
-  - [Stanford CS224N: NLP with Deep Learning (2023)](https://www.youtube.com/playlist?list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4) `Video` - `Inglés`
-
-    Grabaciones públicas y ordenadas de la edición 2023 de CS224N.
-
-  - [CS224N, práctica de word2vec y análisis sintáctico](https://web.stanford.edu/class/cs224n/assignments/a2.pdf) `Curso` - `Inglés`
-
-    Trabajo de vectores y NLP con problemas y una implementación guiada. Las entregas requieren afiliación al curso.
 
 - [The Annotated Transformer — Harvard NLP y colaboradores](https://nlp.seas.harvard.edu/annotated-transformer/) `Sitio` - `Inglés`
 

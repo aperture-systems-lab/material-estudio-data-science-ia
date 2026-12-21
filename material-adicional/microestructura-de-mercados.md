@@ -35,15 +35,3 @@
   - [Financial Markets Microstructure: selección adversa y modelo de Glosten–Milgrom](https://www.youtube.com/watch?v=W58yBI7owRs) `Video` - `Inglés`
 
     Deriva el diferencial a partir del valor esperado condicionado por las órdenes y lo calcula en un ejemplo con dos estados.
-
-- [The Price Impact of Order Book Events — Cont, Kukanov y Stoikov](https://arxiv.org/abs/1011.6402) `Paper` - `Inglés`
-
-  Estudio empírico que relaciona desequilibrio de flujos de órdenes, profundidad e impacto de precio a corto plazo.
-
-- [Dealing with the Inventory Risk — Guéant, Lehalle y Fernandez Tapia](https://arxiv.org/abs/1105.3115) `Paper` - `Inglés`
-
-  Deriva un modelo de inventario con órdenes limitadas y discute sus supuestos de llegadas y riesgo de precio.
-
-- [SEC: controles de riesgo de acceso al mercado](https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions/divisionsmarketregfaq-0) `Sitio` - `Inglés`
-
-  Preguntas frecuentes sobre la regla estadounidense 15c3-5. Identifica controles previos a órdenes que pueden traducirse en pruebas locales.

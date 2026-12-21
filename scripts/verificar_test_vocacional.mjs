@@ -5,27 +5,27 @@ import { crearPuntuador } from '../assets/test-vocacional.mjs';
 const json = (ruta) => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf8'));
 const config = json('../assets/test-vocacional.json');
 const arbol = json('../roadmaps/jerarquia.json');
-const hojas = (nodo) => nodo.ruta ? [nodo.ruta] : nodo.hijos.flatMap(hojas);
+const hojas = (nodo) => nodo.hijos ? nodo.hijos.flatMap(hojas) : [nodo.ruta];
 const familias = new Map(arbol.flatMap((familia) => hojas(familia).map((id) => [id, familia.titulo])));
 
 // Las elecciones siguen el orden de las preguntas. null representa la opción neutral.
 const personas = {
-  'data-analyst': ['entender', 'tablas', 'resumen', null, 'evidencia', null, 'conversar', null, null, 'decision'],
-  'data-scientist': ['anticipar', 'tablas', 'muestra', 'experimento', 'evidencia', 'metricas', 'indagar', null, null, 'generalizar'],
-  'analytics-engineer': ['organizar', 'tablas', 'definiciones', 'reglas', 'evidencia', 'metricas', 'conversar', null, null, 'coherencia'],
-  'ml-engineer-vision': ['anticipar', 'imagenes', 'cambio', 'experimento', 'metodo', null, 'indagar', null, 'fotos', 'generalizar'],
-  'ml-engineer-nlp': ['anticipar', 'textos', 'cambio', 'experimento', 'metodo', null, 'indagar', null, 'mensajes', 'generalizar'],
-  'ml-engineer-recsys': ['anticipar', 'preferencias', 'cambio', 'experimento', 'piloto', 'errores', 'entregar', null, 'lecturas', 'generalizar'],
-  'ai-engineer': ['construir', 'guias', 'cambio', 'pantalla', 'piloto', 'errores', 'entregar', null, 'asistente', 'uso'],
-  'ai-researcher': ['probar', null, 'cambio', 'experimento', 'metodo', null, 'indagar', null, null, 'hallazgo'],
-  'data-engineer': ['organizar', 'eventos', 'definiciones', 'flujo', 'repetible', 'ingreso', 'mantener', null, null, 'coherencia'],
-  mlops: ['organizar', 'eventos', 'cambio', 'actualizacion', 'repetible', 'alertas', 'mantener', null, null, 'estabilidad'],
-  'full-stack': ['construir', null, null, 'pantalla', 'piloto', 'errores', 'entregar', null, null, 'uso'],
-  'quant-researcher': ['probar', 'mercados', 'muestra', 'experimento', 'evidencia', null, 'indagar', 'hipotesis', null, 'hallazgo'],
-  'quant-developer': ['construir', 'mercados', null, 'velocidad', 'repetible', 'saturacion', 'mantener', 'motor', null, 'estabilidad'],
-  'quant-trader': ['decidir', 'mercados', 'extremos', null, 'perdidas', null, 'reaccionar', 'ejecucion', null, 'decision'],
-  'risk-quant': ['decidir', 'mercados', 'extremos', null, 'perdidas', null, 'anticipar', 'estres', null, 'control'],
-  'quant-ml-researcher': ['anticipar', 'mercados', 'cambio', 'experimento', 'metodo', null, 'indagar', 'prediccion', null, 'generalizar'],
+  'data-analyst': ['entender', null, 'resumen', null, 'evidencia', 'metricas', 'conversar', null, null, 'decision'],
+  'data-scientist': ['probar', null, 'muestra', 'experimento', 'evidencia', 'metricas', 'conversar', null, null, 'hallazgo'],
+  'analytics-engineer': ['organizar', null, 'definiciones', 'flujo', 'evidencia', 'metricas', 'conversar', null, null, 'coherencia'],
+  'ml-engineer-vision': [null, 'imagenes', null, 'experimento', 'metodo', null, null, null, 'fotos', 'hallazgo'],
+  'ml-engineer-nlp': [null, 'textos', null, 'experimento', 'metodo', null, null, null, 'mensajes', 'hallazgo'],
+  'ml-engineer-recsys': [null, 'preferencias', null, 'experimento', null, 'errores', 'entregar', null, 'lecturas', 'hallazgo'],
+  'ai-engineer': ['construir', null, null, 'pantalla', null, 'errores', 'entregar', null, 'asistente', 'uso'],
+  'ai-researcher': ['probar', null, 'muestra', 'experimento', 'metodo', null, null, null, null, 'hallazgo'],
+  'data-engineer': ['organizar', null, 'definiciones', 'flujo', 'repetible', 'saturacion', 'mantener', null, null, 'coherencia'],
+  mlops: ['organizar', null, null, 'flujo', 'repetible', 'alertas', 'mantener', null, null, 'coherencia'],
+  'full-stack': ['construir', null, null, 'pantalla', null, 'errores', 'entregar', null, null, 'uso'],
+  'quant-researcher': ['probar', 'mercados', 'muestra', 'experimento', 'evidencia', null, null, null, null, 'hallazgo'],
+  'quant-developer': ['construir', 'mercados', null, 'velocidad', 'repetible', 'saturacion', 'mantener', 'motor', null, null],
+  'quant-trader': [null, 'mercados', 'extremos', null, 'perdidas', null, 'reaccionar', 'ejecucion', null, 'decision'],
+  'risk-quant': [null, 'mercados', 'extremos', null, 'perdidas', null, 'reaccionar', 'estres', null, null],
+  'quant-ml-researcher': [null, 'mercados', null, 'experimento', 'metodo', null, null, 'prediccion', null, 'hallazgo'],
 };
 
 function verificarPesos(pesos, maximo) {
@@ -99,12 +99,12 @@ for (const [a, b] of vecinas) {
   }
 }
 
-const proyectoMixto = ['anticipar', 'imagenes', 'cambio', 'experimento', 'metodo', null, 'indagar', null, 'mensajes', 'generalizar'];
+const proyectoMixto = [null, 'imagenes', null, 'experimento', 'metodo', null, null, null, 'mensajes', 'hallazgo'];
 const mezcla = puntuar(proyectoMixto);
 assert.ok(mezcla.mixto, 'Las tres primeras afinidades deberían quedar cerca');
 assert.ok(afinidad(mezcla, 'ml-engineer-vision') < afinidad(puntuar(personas['ml-engineer-vision']), 'ml-engineer-vision'));
 assert.ok(afinidad(mezcla, 'ml-engineer-nlp') < afinidad(puntuar(personas['ml-engineer-nlp']), 'ml-engineer-nlp'));
-const contradictorio = ['construir', 'mercados', 'extremos', 'pantalla', 'perdidas', 'errores', 'anticipar', 'estres', null, 'uso'];
+const contradictorio = ['construir', 'mercados', 'extremos', 'pantalla', 'perdidas', 'errores', 'reaccionar', 'estres', null, 'uso'];
 const tension = puntuar(contradictorio);
 for (const id of ['risk-quant', 'full-stack']) {
   assert.ok(afinidad(tension, id) > 50);

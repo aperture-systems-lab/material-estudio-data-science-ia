@@ -12,9 +12,15 @@
     "titulo": "Machine Learning",
     "color": "#c79bff",
     "hijos": [
-      { "ruta": "ml-engineer-vision", "titulo": "ML Engineer (Computer Vision)" },
-      { "ruta": "ml-engineer-nlp" },
-      { "ruta": "ml-engineer-recsys", "titulo": "ML Engineer (Recommender Systems)" }
+      {
+        "ruta": "ml-engineer",
+        "titulo": "ML Engineer (Base general)",
+        "hijos": [
+          { "ruta": "ml-engineer-vision", "titulo": "ML Engineer (Computer Vision)" },
+          { "ruta": "ml-engineer-nlp" },
+          { "ruta": "ml-engineer-recsys", "titulo": "ML Engineer (Recommender Systems)" }
+        ]
+      }
     ]
   },
   {
@@ -44,11 +50,17 @@
     "titulo": "Quantitative Finance",
     "color": "#ed86a6",
     "hijos": [
-      { "ruta": "quant-researcher" },
-      { "ruta": "quant-developer" },
-      { "ruta": "quant-trader" },
-      { "ruta": "risk-quant" },
-      { "ruta": "quant-ml-researcher" }
+      {
+        "ruta": "quant-base",
+        "titulo": "Quantitative Finance (Base general)",
+        "hijos": [
+          { "ruta": "quant-researcher" },
+          { "ruta": "quant-ml-researcher" },
+          { "ruta": "quant-developer" },
+          { "ruta": "quant-trader" },
+          { "ruta": "risk-quant" }
+        ]
+      }
     ]
   }
 ]
