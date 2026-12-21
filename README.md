@@ -204,6 +204,10 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
   Clases grabadas del curso de Andrew Ng: redes neuronales, optimización, regularización, redes convolucionales, secuencias y consejos para proyectos reales.
 
+- [Neural Networks: Zero to Hero — Andrej Karpathy](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) `Video` - `Inglés`
+
+  Programa redes neuronales desde cero en código: retropropagación con micrograd, modelos de lenguaje con makemore, BatchNorm, un GPT completo, su tokenizador y la reproducción de GPT-2.
+
 - [Neural Networks from Scratch in Python — Harrison Kinsley y Daniel Kukieła](https://nnfs.io/) `Libro` - `Inglés` <!-- imagen: https://nnfs.io/static/images/neural-networks-from-scratch-main-dark.png -->
 
   Construye una red neuronal desde cero en Python puro: neuronas, activaciones, pérdida, retropropagación y optimizadores como SGD y Adam.
