@@ -600,7 +600,7 @@ Material elegido por el semillero para aprender datos, IA, ingeniería de softwa
 
 ## C++ y sistemas de alto rendimiento
 
-- [Learn C++ — LearnCpp.com](https://www.learncpp.com/) `Curso` - `Inglés` <!-- imagen: https://www.learncpp.com/blog/wp-content/uploads/learncpp.png -->
+- [Learn C++ — LearnCpp.com](https://www.learncpp.com/) `Curso` - `Inglés` <!-- imagen: https://www.learncpp.com/images/CppTutorial/Chapter0/LinkingObjects-min.png -->
 
   Curso web abierto con ejercicios sobre tipos, memoria, objetos, contenedores y C++ moderno.
 
