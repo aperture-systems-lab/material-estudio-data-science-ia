@@ -5,7 +5,7 @@ import { crearPuntuador } from '../assets/test-vocacional.mjs';
 const json = (ruta) => JSON.parse(readFileSync(new URL(ruta, import.meta.url), 'utf8'));
 const config = json('../assets/test-vocacional.json');
 const arbol = json('../roadmaps/jerarquia.json');
-const hojas = (nodo) => nodo.ruta ? [nodo.ruta] : nodo.hijos.flatMap(hojas);
+const hojas = (nodo) => nodo.hijos ? nodo.hijos.flatMap(hojas) : [nodo.ruta];
 const familias = new Map(arbol.flatMap((familia) => hojas(familia).map((id) => [id, familia.titulo])));
 
 // Las elecciones siguen el orden de las preguntas. null representa la opción neutral.

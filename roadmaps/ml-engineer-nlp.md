@@ -7,49 +7,6 @@ Entrena y despliega modelos que entienden texto
 
 > basado en vacantes de Machine Learning Engineer (NLP) remotas para LATAM
 
-## Programación
-
-- Python `clave` `#programación`
-  Escribir y probar código Python reutilizable para procesar texto.
-  - ref: https://www.youtube.com/watch?v=Kp4Mvapo5kc
-  - ref: https://cs50.harvard.edu/python/
-  - ejercicio: hackerrank-re-split
-  - ejercicio: hackerrank-collections-counter
-  - ejercicio: hackerrank-list-comprehensions
-  - ejercicio: cs50p-back-to-the-bank
-  - ejercicio: hackerrank-write-a-function
-  - ejercicio: cs50p-fuel-gauge
-  - ejercicio: cs50p-pizza-py
-
-- Git `clave` `id:notebooks-git-y-entornos` `#control-de-versiones`
-  Registra versiones y ejecuta el mismo pipeline de texto con entradas reproducibles.
-  - ref: https://www.youtube.com/watch?v=Ovxdwatt9bo
-  - ref: https://missing.csail.mit.edu/2026/version-control/
-  - ejercicio: github-skills-introduction-to-github
-  - ejercicio: github-skills-review-pull-requests
-
-## Matemáticas y estadística
-
-- Álgebra lineal `clave` `id:algebra-lineal-y-similitud` `#matemáticas-y-estadística`
-  Representar texto con vectores y comparar producto punto y coseno entre representaciones normalizadas.
-  - ref: https://d2l.ai/chapter_preliminaries/linear-algebra.html
-  - ejercicio: deep-ml-1
-  - ejercicio: deep-ml-9
-  - ejercicio: deep-ml-2159
-
-- Probabilidad `clave` `id:probabilidad-y-entropia` `#matemáticas-y-estadística`
-  Interpretar probabilidades condicionales y entropía cruzada para comparar predicciones de clases o tokens.
-  - ref: https://d2l.ai/chapter_preliminaries/probability.html
-  - ejercicio: deep-ml-336
-  - ejercicio: deep-ml-23
-
-- Cálculo y optimización `clave` `#matemáticas-y-estadística`
-  Aplicar derivadas y regla de la cadena para ajustar parámetros mediante descenso de gradiente.
-  - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
-  - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
-  - ejercicio: deep-ml-15
-  - ejercicio: deep-ml-25
-
 ## Procesamiento de texto
 
 - Normalización y segmentación `clave` `#procesamiento-de-lenguaje-natural`
@@ -89,14 +46,6 @@ Entrena y despliega modelos que entienden texto
   - ejercicio: deep-ml-2159
   - ejercicio: deep-ml-775
   - ejercicio: deep-ml-1583
-
-- PyTorch `clave` `#redes-neuronales`
-  Entrenar redes para texto con tensores, minilotes y retropropagación en PyTorch.
-  - ref: https://www.youtube.com/watch?v=HJOEDy0c3vI
-  - ref: https://www.learnpytorch.io/01_pytorch_workflow/
-  - ejercicio: deep-ml-1220
-  - ejercicio: deep-ml-25
-  - ejercicio: deep-ml-26
 
 ## Modelos de lenguaje
 

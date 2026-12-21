@@ -7,64 +7,6 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
 
 > ruta contrastada con programas de finanzas computacionales y perfiles de investigación cuantitativa
 
-## Programación científica
-
-- Python `clave` `id:python-reproducible` `#programación`
-  Organiza funciones, entornos y semillas para repetir un estudio de principio a fin.
-  - ref: https://www.youtube.com/watch?v=Kp4Mvapo5kc
-  - ref: https://cs50.harvard.edu/python/
-  - ejercicio: hackerrank-list-comprehensions
-  - ejercicio: hackerrank-write-a-function
-- Datos financieros tabulares `clave` `#programación-científica`
-  Alinea precios, retornos y eventos por calendario sin usar revisiones futuras.
-  - ref: https://otexts.com/fpppy/02-graphics.html
-  - ejercicio: kaggle-indexing-selecting-assigning
-  - ejercicio: kaggle-renaming-and-combining
-- SQL `clave` `id:sql-y-control-de-versiones` `#bases-de-datos`
-  Extrae paneles auditables y versiona consultas, fuentes y supuestos.
-  - ref: https://www.youtube.com/watch?v=OuJerKzV5T0
-  - ref: https://cs50.harvard.edu/sql/weeks/0/
-  - ejercicio: datalemur-sql-histogram-tweets
-  - ejercicio: leetcode-combine-two-tables
-  - ejercicio: github-skills-introduction-to-github
-  - ejercicio: datalemur-rolling-average-tweets
-
-## Matemáticas y optimización
-
-- Álgebra lineal `clave` `#matemáticas-y-estadística`
-  Usa proyecciones, covarianzas y descomposiciones para analizar exposiciones.
-  - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec02_1_pdf/
-  - ejercicio: deep-ml-1
-  - ejercicio: deep-ml-10
-  - ejercicio: deep-ml-9
-  - ejercicio: deep-ml-6
-  - ejercicio: deep-ml-28
-  - ejercicio: deep-ml-4
-  - ejercicio: deep-ml-19
-- Cálculo y optimización `clave` `id:calculo-y-optimizacion-restringida` `#portafolios-y-optimización`
-  Interpreta gradientes, restricciones y sensibilidad de una solución.
-  - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
-  - ref: https://web.stanford.edu/~boyd/cvxbook/
-  - ejercicio: deep-ml-15
-  - ejercicio: mit-series-carteras
-- Estabilidad numérica `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  Detecta mal condicionamiento y comprueba errores de discretización y redondeo.
-  - ref: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/
-
-## Probabilidad e inferencia
-
-- Probabilidad `clave` `id:probabilidad-condicional-y-simulacion` `#matemáticas-y-estadística`
-  Modela incertidumbre con distribuciones conjuntas y evalúa resultados bajo supuestos alternativos.
-  - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
-  - ejercicio: deep-ml-336
-  - ejercicio: euler-205
-- Estimación y dependencia `clave` `#econometría-y-series-temporales`
-  Estima efectos e intervalos respetando autocorrelación, heterocedasticidad y dependencia entre activos.
-  - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec07/
-- Pruebas múltiples `clave` `#investigación`
-  Declara hipótesis y controla falsas alarmas al comparar señales y variantes.
-  - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec08/
-
 ## Procesos estocásticos
 
 - Cadenas de Markov y martingalas `clave` `#matemáticas-financieras-y-procesos-estocásticos`
@@ -80,19 +22,6 @@ Formula hipótesis sobre mercados y las contrasta con datos históricos, modelos
   Separa error numérico de incertidumbre de simulación con experimentos controlados.
   - ref: https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec19_1_pdf/
   - ejercicio: tubinga-black-scholes
-
-## Mercados financieros
-
-- Instrumentos y retornos `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  Distingue acciones, bonos y derivados y calcula retornos comparables.
-  - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/risk-and-return/
-  - ejercicio: datalemur-sql-bloomberg-stock-min-max-1
-- Microestructura y costos `clave` `#microestructura-de-mercados`
-  Reconoce spreads, profundidad y restricciones de liquidez relevantes para las hipótesis.
-  - ref: https://www.faycaldrissi.com/files/HFT_slides/course1.pdf
-- Datos disponibles en el momento `clave` `#finanzas-cuantitativas-y-backtesting`
-  Distingue fechas de observación, publicación y revisión y conserva el universo histórico de activos.
-  - ref: https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html
 
 ## Econometría y series temporales
 

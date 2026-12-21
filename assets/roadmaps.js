@@ -111,7 +111,23 @@ function leerRoadmap(md, id) {
   return rm;
 }
 
-const idsDeRutas = (nodos) => nodos.flatMap((nodo) => nodo.hijos ? idsDeRutas(nodo.hijos) : [nodo.ruta]);
+const idsDeRutas = (nodos) => nodos.flatMap((nodo) => [
+  ...(nodo.ruta ? [nodo.ruta] : []),
+  ...(nodo.hijos ? idsDeRutas(nodo.hijos) : []),
+]);
+const hojasDeRutas = (nodos) => nodos.flatMap((nodo) =>
+  nodo.hijos ? hojasDeRutas(nodo.hijos) : (nodo.ruta ? [nodo.ruta] : []));
+
+function vincularJerarquia(nodos, rutas, padre = null) {
+  for (const nodo of nodos) {
+    const rm = nodo.ruta ? rutas.get(nodo.ruta) : null;
+    if (rm) {
+      rm.padre = padre;
+      rm.ramas = nodo.hijos ? nodo.hijos.map((h) => rutas.get(h.ruta)).filter(Boolean) : [];
+    }
+    if (nodo.hijos) vincularJerarquia(nodo.hijos, rutas, rm || padre);
+  }
+}
 
 
 // ---------- Imágenes de recursos ----------
@@ -276,7 +292,7 @@ function pintarNodos(nodos, rutas) {
   lista.setAttribute('role', 'list');
   for (const nodo of nodos) {
     const fila = document.createElement('li');
-    if (nodo.hijos) {
+    if (nodo.hijos && !nodo.ruta) {
       const hijos = pintarNodos(nodo.hijos, rutas);
       if (!hijos.childElementCount) continue;
       const rama = document.createElement('details');
@@ -310,10 +326,11 @@ function pintarNodos(nodos, rutas) {
 }
 
 function seleccionarRuta(rm) {
-  actual?.enlaceArbol.removeAttribute('aria-current');
+  (actual?.enlaceArbol || actual?.padre?.enlaceArbol)?.removeAttribute('aria-current');
   actual = rm;
   if (!rm) return;
-  const enlace = rm.enlaceArbol;
+  const enlace = rm.enlaceArbol || rm.padre?.enlaceArbol;
+  if (!enlace) return;
   enlace.setAttribute('aria-current', 'page');
   for (let rama = enlace.closest('details'); rama; rama = rama.parentElement.closest('details')) {
     rama.open = true;
@@ -354,11 +371,20 @@ function pintarRoadmap(rm) {
   app.innerHTML = '';
   app.style.setProperty('--acento', rm.color);
 
+  const baseBanner = rm.padre ? (() => {
+    const { hechos, total } = cuentaAvance(rm.padre);
+    return `<a class="ruta-base-banner" href="${enlaceRuta(rm.padre)}" style="--acento:${rm.padre.color}">` +
+      `<span class="base-etiqueta">Base recomendada</span>` +
+      `<span class="base-nombre">${escapar(rm.padre.titulo)}</span>` +
+      `<span class="base-avance">${hechos} de ${total}</span></a>`;
+  })() : '';
+
   const cabeza = document.createElement('div');
   cabeza.className = 'roadmap-cabeza';
   cabeza.innerHTML =
     '<div class="cabeza-texto">' +
       '<a class="volver" href="#rutas">Volver a las categorías</a>' +
+      baseBanner +
       `<h2 tabindex="-1">${escapar(rm.titulo)}</h2>` +
       rm.intro.map((p) => `<p class="desc-roadmap">${enLinea(p)}</p>`).join('') +
       rm.referencia.map((p) => `<p class="referencia">${enLinea(p)}</p>`).join('') +
@@ -395,21 +421,37 @@ function pintarRoadmap(rm) {
     ruta.appendChild(fila);
   });
 
-  const fin = document.createElement('div');
-  fin.className = 'fin-ruta';
-  if (rm.postular?.temas.length) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'fin-boton';
-    b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>' +
-      `<span class="fin-sub">${rm.postular.temas.length > 1 ? 'prepara la postulación' : 'prepara la entrevista'}</span>`;
-    b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
-    rm.postular.temas.forEach((t) => { t.el = b; });
-    fin.appendChild(b);
+  if (rm.ramas?.length) {
+    const ramas = document.createElement('section');
+    ramas.className = 'ramas-especializacion';
+    ramas.setAttribute('aria-label', 'Especializaciones');
+    ramas.innerHTML =
+      '<div class="ramas-cabeza"><span class="fin-titulo">ELIGE TU ESPECIALIZACIÓN</span>' +
+      '<p class="ramas-sub">Continúa desde esta base hacia el enfoque que quieras profundizar:</p></div>' +
+      '<div class="ramas-lista">' + rm.ramas.map((hijo) =>
+        `<a class="rama-tarjeta" href="${enlaceRuta(hijo)}" style="--acento:${hijo.color}">` +
+        `<span class="escenario" aria-hidden="true">${robotDe(hijo, 0.35)}</span>` +
+        `<span class="rama-texto"><strong>${escapar(hijo.titulo)}</strong>` +
+        `<small>${hijo.etapas.length} etapas · ${htmlAvanceTarjeta(hijo)}</small></span></a>`
+      ).join('') + '</div>';
+    ruta.appendChild(ramas);
   } else {
-    fin.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>';
+    const fin = document.createElement('div');
+    fin.className = 'fin-ruta';
+    if (rm.postular?.temas.length) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fin-boton';
+      b.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>' +
+        `<span class="fin-sub">${rm.postular.temas.length > 1 ? 'prepara la postulación' : 'prepara la entrevista'}</span>`;
+      b.addEventListener('click', () => abrirTema(rm.postular.temas[0]));
+      rm.postular.temas.forEach((t) => { t.el = b; });
+      fin.appendChild(b);
+    } else {
+      fin.innerHTML = '<span class="fin-titulo">¡A POSTULARSE!</span>';
+    }
+    ruta.appendChild(fin);
   }
-  ruta.appendChild(fin);
 
   // Todo va en un lienzo como los diagramas de la charla.
   const lienzo = document.createElement('div');
@@ -969,8 +1011,10 @@ async function iniciar() {
     }));
     ROADMAPS = leidos.filter(Boolean);
     const rutas = new Map(ROADMAPS.map((rm) => [rm.id, rm]));
+    vincularJerarquia(jerarquia, rutas);
+    const hojas = new Map(hojasDeRutas(jerarquia).map((id) => [id, rutas.get(id)]).filter(([, rm]) => rm));
     document.getElementById('arbolRutas').appendChild(pintarNodos(jerarquia, rutas));
-    prepararTest(rutas);
+    prepararTest(hojas);
     await Comun.imagenes;
     anotarMaterial();
     if (location.hash.startsWith('#ruta/')) navegar();

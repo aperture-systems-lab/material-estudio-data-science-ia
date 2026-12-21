@@ -11,21 +11,30 @@ ETAPA = re.compile(r'^## (.+?)\s*$', re.M)
 TEMA = re.compile(r'^- \S', re.M)
 
 
-def verificar_etapas(archivo):
+def verificar_etapas(archivo, tipo='independiente'):
     md = archivo.read_text(encoding='utf-8')
     encabezados = list(ETAPA.finditer(md))
     nombres = [encabezado[1].strip().casefold() for encabezado in encabezados]
-    if nombres and nombres[-1] == 'a postularse':
-        nombres.pop()
-    if not nombres or nombres[-1] not in {'proyecto', 'proyectos'}:
-        raise ValueError(f'{archivo.name}: falta la sección final de proyectos')
-    etapas = nombres[:-1]
-    if any(nombre in {'proyecto', 'proyectos', 'a postularse'} for nombre in etapas):
-        raise ValueError(f'{archivo.name}: proyectos y preparación profesional van al final')
-    if not 8 <= len(etapas) <= 12:
-        raise ValueError(f'{archivo.name}: {len(etapas)} etapas de aprendizaje, se requieren entre 8 y 12')
+    if tipo == 'tronco':
+        if any(nombre in {'proyecto', 'proyectos', 'a postularse'} for nombre in nombres):
+            raise ValueError(f'{archivo.name}: la ruta base general no debe incluir proyectos ni a postularse')
+        if not 5 <= len(nombres) <= 8:
+            raise ValueError(f'{archivo.name}: {len(nombres)} etapas de aprendizaje, se requieren entre 5 y 8 en tronco')
+        etapas_a_revisar = nombres
+    else:
+        if nombres and nombres[-1] == 'a postularse':
+            nombres.pop()
+        if not nombres or nombres[-1] not in {'proyecto', 'proyectos'}:
+            raise ValueError(f'{archivo.name}: falta la sección final de proyectos')
+        etapas = nombres[:-1]
+        if any(nombre in {'proyecto', 'proyectos', 'a postularse'} for nombre in etapas):
+            raise ValueError(f'{archivo.name}: proyectos y preparación profesional van al final')
+        min_etapas, max_etapas = (4, 8) if tipo == 'especializacion' else (8, 12)
+        if not min_etapas <= len(etapas) <= max_etapas:
+            raise ValueError(f'{archivo.name}: {len(etapas)} etapas de aprendizaje, se requieren entre {min_etapas} y {max_etapas}')
+        etapas_a_revisar = nombres
     cortes = [encabezado.start() for encabezado in encabezados] + [len(md)]
-    for indice, nombre in enumerate(nombres):
+    for indice, nombre in enumerate(etapas_a_revisar):
         temas = TEMA.findall(md[encabezados[indice].end():cortes[indice + 1]])
         if not temas:
             raise ValueError(f'{archivo.name}: la sección {nombre} está vacía')
@@ -35,9 +44,16 @@ def verificar_etapas(archivo):
 
 def verificar(carpeta):
     jerarquia = json.loads((carpeta / 'jerarquia.json').read_text(encoding='utf-8'))
-    rutas = set()
+    rutas = {}
 
-    def revisar(nodos, contexto, nivel=0):
+    def registrar_ruta(ubicacion, ruta, tipo):
+        if not isinstance(ruta, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ruta):
+            raise ValueError(f'{ubicacion}: se esperaba una ruta válida')
+        if ruta in rutas:
+            raise ValueError(f'{ubicacion}: ruta duplicada ({ruta})')
+        rutas[ruta] = tipo
+
+    def revisar(nodos, contexto, nivel=0, bajo_tronco=False):
         if not isinstance(nodos, list) or not nodos:
             raise ValueError(f'{contexto}: se esperaba una lista de nodos con al menos un elemento')
         for i, nodo in enumerate(nodos, 1):
@@ -50,34 +66,39 @@ def verificar(carpeta):
                 raise ValueError(f'{ubicacion}: el título debe ser un texto no vacío')
 
             if 'hijos' in nodo:
-                if not titulo or 'ruta' in nodo:
-                    raise ValueError(f'{ubicacion}: una categoría necesita título y no lleva ruta')
+                if 'ruta' in nodo:
+                    if nivel == 0 or not titulo:
+                        raise ValueError(f'{ubicacion}: un tronco debe estar dentro de una categoría y llevar título')
+                    if 'color' in nodo and (not isinstance(nodo['color'], str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', nodo['color'])):
+                        raise ValueError(f'{ubicacion}: se esperaba un color hexadecimal de seis dígitos')
+                    registrar_ruta(ubicacion, nodo['ruta'], 'tronco')
+                    revisar(nodo['hijos'], f'{contexto} / {titulo}', nivel + 1, bajo_tronco=True)
+                    continue
+                if not titulo:
+                    raise ValueError(f'{ubicacion}: una categoría necesita título')
                 color = nodo.get('color', '')
                 if (nivel == 0 or 'color' in nodo) and (
                     not isinstance(color, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', color)
                 ):
                     raise ValueError(f'{ubicacion}: se esperaba un color hexadecimal de seis dígitos')
-                revisar(nodo['hijos'], f'{contexto} / {titulo}', nivel + 1)
+                revisar(nodo['hijos'], f'{contexto} / {titulo}', nivel + 1, bajo_tronco=bajo_tronco)
                 continue
 
-            ruta = nodo.get('ruta')
-            if nivel == 0 or not isinstance(ruta, str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', ruta):
+            if nivel == 0 or 'ruta' not in nodo:
                 raise ValueError(f'{ubicacion}: se esperaba una ruta dentro de una categoría')
-            if ruta in rutas:
-                raise ValueError(f'{ubicacion}: ruta duplicada ({ruta})')
-            rutas.add(ruta)
+            registrar_ruta(ubicacion, nodo['ruta'], 'especializacion' if bajo_tronco else 'independiente')
 
     revisar(jerarquia, 'jerarquia.json')
     archivos = {archivo.stem for archivo in carpeta.glob('*.md') if archivo.name != 'README.md'}
     errores = []
-    if faltantes := archivos - rutas:
+    if faltantes := archivos - set(rutas):
         errores.append(f'Markdown sin categoría: {", ".join(sorted(faltantes))}')
-    if sobrantes := rutas - archivos:
+    if sobrantes := set(rutas) - archivos:
         errores.append(f'Rutas sin Markdown: {", ".join(sorted(sobrantes))}')
     if errores:
         raise ValueError('\n'.join(errores))
-    for ruta in sorted(rutas):
-        verificar_etapas(carpeta / f'{ruta}.md')
+    for ruta, tipo in sorted(rutas.items()):
+        verificar_etapas(carpeta / f'{ruta}.md', tipo)
     return len(jerarquia), len(rutas)
 
 

@@ -7,15 +7,8 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
 
 > ruta contrastada con programas de finanzas computacionales y perfiles de ingeniería cuantitativa
 
-## Programación
+## C++ y sistemas
 
-- Python `clave` `id:python-para-investigacion` `#programación`
-  Crea herramientas reproducibles de ingesta, análisis y automatización.
-  - ref: https://www.youtube.com/watch?v=Kp4Mvapo5kc
-  - ref: https://cs50.harvard.edu/python/
-  - ejercicio: hackerrank-list-comprehensions
-  - ejercicio: hackerrank-write-a-function
-  - ejercicio: cs50p-pizza-py
 - C++ moderno `clave` `#c-y-sistemas-de-alto-rendimiento`
   Usa tipos, plantillas y RAII para implementar componentes con contratos claros.
   - ref: https://www.learncpp.com/
@@ -61,21 +54,6 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
   Automatiza compilación y ejecución y registra versiones, configuración y errores.
   - ref: https://missing.csail.mit.edu/
 
-## Matemáticas financieras
-
-- Precisión y redondeo `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  Elige punto fijo o flotante según la precisión exigida por precios y cantidades.
-  - ref: https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/resources/lecture-notes/
-
-- Precios y flujos `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  Implementa descuentos, retornos y conversiones de unidad y moneda con casos de referencia.
-  - ref: https://www.cmegroup.com/es/education/courses/introduction-to-futures/calculating-futures-contract-profit-or-loss.html
-  - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/risk-and-return/
-- Derivados y griegas `clave` `id:derivados-y-sensibilidades` `#derivados-financieros`
-  Representa contratos y valida pagos, vencimientos y griegas con cálculos conocidos.
-  - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/forward-and-futures-contracts/
-  - ejercicio: tubinga-black-scholes
-  - ejercicio: mit-finance-pset2
 ## Mercados y microestructura
 
 - Convenciones de mercado `clave` `#microestructura-de-mercados`
@@ -92,23 +70,6 @@ Construye infraestructura reproducible para datos financieros, simulación y pro
 - Mensajería y secuencias `clave` `#microestructura-de-mercados`
   Interpreta mensajes públicos de mercado y detecta saltos de secuencia en una reproducción local.
   - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/09-offsets-earliest-vs-latest.md
-
-## Bases de datos financieras
-
-- SQL `clave` `id:series-de-eventos-en-sql` `#bases-de-datos`
-  Define claves, índices y particiones temporales para consultar operaciones y cotizaciones.
-  - ref: https://use-the-index-luke.com/es
-  - ref: https://www.postgresql.org/docs/current/tutorial-sql.html
-  - ejercicio: datalemur-sql-histogram-tweets
-  - ejercicio: datalemur-sql-bloomberg-stock-min-max-1
-  - ejercicio: datalemur-rolling-average-tweets
-- Almacenamiento histórico `clave` `#ingeniería-de-datos`
-  Separa datos crudos y normalizados y versiona calendarios y acciones corporativas.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/09-offsets-earliest-vs-latest.md
-  - ejercicio: leetcode-rising-temperature
-- Trazabilidad temporal `clave` `#econometría-y-series-temporales`
-  Distingue hora del evento, recepción y actualización para reconstruir el estado de un estudio.
-  - ref: https://github.com/DataTalksClub/data-engineering-zoomcamp/blob/main/07-streaming/11-late-events-and-upserts.md
 
 ## Concurrencia, redes y memoria
 

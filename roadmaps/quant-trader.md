@@ -25,6 +25,7 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ref: https://stat110.hsites.harvard.edu/strategic-practice-problems
   - ejercicio: deep-ml-336
   - ejercicio: euler-205
+
 ## Estadística aplicada
 
 - Estimación e incertidumbre `clave` `#matemáticas-y-estadística`
@@ -42,20 +43,6 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
   - ref: https://youtu.be/t3W9MQxB3Wc
   - ref: https://ocw.mit.edu/courses/15-450-analytics-of-finance-fall-2010/resources/mit15_450f10_lec08/
   - ejercicio: mit-1805-intervalos-confianza
-
-## Mercados financieros
-
-- Instrumentos, sesiones y participantes `clave` `#matemáticas-financieras-y-procesos-estocásticos`
-  Distingue mercados, calendarios, instrumentos y convenciones de precios.
-  - ref: https://www.bolsasymercados.es/dam/descargas/mtf-equity/modelo-mercado-bme-mtf-equity-es.pdf
-  - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/resources/mit15_401f08_rec02/
-- Liquidez y formación de precios `clave` `#microestructura-de-mercados`
-  Relaciona volumen, spread y profundidad con información y disponibilidad de contrapartes.
-  - ref: https://www.faycaldrissi.com/files/HFT_slides/course1.pdf
-- Acciones corporativas y retornos `clave` `#econometría-y-series-temporales`
-  Interpreta retornos y series ajustadas sin introducir información que todavía no existía.
-  - ref: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/risk-and-return/
-  - ejercicio: datalemur-sql-bloomberg-stock-min-max-1
 
 ## Microestructura y libros de órdenes
 
@@ -103,16 +90,6 @@ Contrasta hipótesis de negociación y ejecución mediante simulaciones, medici�
 - Provisión de liquidez simulada `opcional` `#microestructura-de-mercados`
   Estudia inventario y selección adversa con órdenes sintéticas y sin acceso a un mercado real.
   - ref: https://www.faycaldrissi.com/files/HFT_slides/course8.pdf
-
-## Backtesting
-
-- Sesgos y costos `clave` `id:costos-y-capacidad` `#finanzas-cuantitativas-y-backtesting`
-  Somete resultados a comisiones, spreads, retrasos y supuestos conservadores de ejecución.
-  - ref: https://www.faycaldrissi.com/files/HFT_2024___Oxford___lecture_notes_2024.pdf#page=8
-- Resultados y estabilidad `clave` `#evaluación-y-despliegue-de-modelos`
-  Reporta rendimiento simulado, drawdown, rotación e incertidumbre por periodo.
-  - ref: https://kernc.github.io/backtesting.py/doc/examples/Quick%20Start%20User%20Guide.html
-  - ejercicio: mit-series-carteras
 
 ## Ejecución
 

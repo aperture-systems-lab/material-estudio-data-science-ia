@@ -90,6 +90,10 @@
 .mini-barra { width: 48px; max-width: 26vw; height: 4px; border-radius: 2px; background: var(--lienzo-borde); overflow: hidden; }
 .mini-barra i { display: block; height: 100%; border-radius: inherit; background: var(--acento); }
 .tarjeta-ruta.con-avance .pct { color: var(--tinta); }
+.nodo-tronco > .tarjeta-ruta {
+  border-color: color-mix(in srgb, var(--acento) 45%, var(--lienzo-borde));
+  background: color-mix(in srgb, var(--acento) 7%, var(--lienzo));
+}
 
 @media (max-width: 520px) {
   .arbol-rutas { --sangria: 12px; }
@@ -159,6 +163,21 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   color: var(--acento); border-color: var(--acento); outline: none; transform: translateY(-1px);
   background: color-mix(in srgb, var(--acento) 12%, var(--caja));
 }
+.ruta-base-banner {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 0 0 14px 10px; padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  font-family: 'Lexend', sans-serif; font-size: 12.5px; color: var(--tinta);
+  background: color-mix(in srgb, var(--acento) 12%, var(--caja));
+  border: 1px solid color-mix(in srgb, var(--acento) 48%, transparent);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.ruta-base-banner:hover, .ruta-base-banner:focus-visible {
+  border-color: var(--acento); background: color-mix(in srgb, var(--acento) 20%, var(--caja));
+  transform: translateY(-1px); outline: none;
+}
+.ruta-base-banner .base-etiqueta { font-size: 11px; color: var(--gris); }
+.ruta-base-banner .base-nombre { font-weight: 600; color: var(--acento); }
+.ruta-base-banner .base-avance { font-size: 11px; color: var(--gris); }
 .roadmap-cabeza h2 { font-size: clamp(15px, 2.6vw, 22px); color: var(--acento); margin: 0 0 16px; text-shadow: 0 0 18px color-mix(in srgb, var(--acento) 40%, transparent); }
 .desc-roadmap { font-family: 'Lexend', sans-serif; font-size: 16px; color: var(--tinta); max-width: 52ch; margin: 0 0 8px; }
 .referencia { font-family: 'Lexend', sans-serif; font-size: 13px; color: var(--gris); margin: 0 0 18px; }
@@ -299,6 +318,39 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
 .fin-boton { cursor: pointer; box-shadow: 0 10px 26px -12px var(--acento); transition: transform .15s ease, filter .15s ease; }
 .fin-boton:hover, .fin-boton:focus-visible { transform: translateY(-2px); filter: brightness(1.1); outline: none; }
 
+.ramas-especializacion {
+  position: relative; z-index: 1; padding-top: 22px; text-align: center;
+}
+.ramas-cabeza {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
+  margin-bottom: 18px; padding: 12px 18px; border-radius: 10px;
+  background: var(--lienzo); border: 1.5px solid var(--acento);
+}
+.ramas-cabeza .fin-titulo { color: var(--acento); }
+.ramas-sub { margin: 0; font-family: 'Lexend', sans-serif; font-size: 12.5px; color: var(--gris); }
+.ramas-lista {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px; max-width: 820px; margin: 0 auto; text-align: left;
+}
+.rama-tarjeta {
+  display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: center; gap: 10px;
+  padding: 8px 12px 8px 4px; border-radius: 10px; text-decoration: none; color: var(--tinta);
+  background: var(--caja); border: 1.5px solid color-mix(in srgb, var(--acento) 42%, var(--lienzo-borde));
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.rama-tarjeta:hover, .rama-tarjeta:focus-visible {
+  transform: translateY(-2px); border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 12%, var(--caja)); outline: none;
+}
+.rama-tarjeta .escenario { height: 50px; display: grid; place-items: center; }
+.rama-tarjeta .robot { height: 46px; width: 100%; }
+.rama-texto { display: grid; gap: 4px; min-width: 0; }
+.rama-texto strong {
+  font-family: 'Lexend', sans-serif; font-size: 13.5px; font-weight: 600;
+  color: var(--acento); line-height: 1.3;
+}
+.rama-texto small { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--gris); }
+
 /* Leyenda al pie, como en los diagramas de la charla. */
 .leyenda {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; margin-top: 6px; padding-top: 16px;
@@ -430,6 +482,9 @@ body.modo-ruta .barra, body.modo-ruta .cuerpo { display: none; }
   .lado.izq .tema::after, .lado.der .tema::after { left: auto; right: calc(100% + 8px); width: 36px; }
   .lado.izq .tema::before, .lado.der .tema::before { left: auto; right: calc(100% + 1.5px); clip-path: polygon(100% 50%, 0 0, 0 100%); }
   .fin-ruta { text-align: left; padding-left: 26px; }
+  .ramas-especializacion { text-align: left; padding-left: 26px; }
+  .ramas-lista { grid-template-columns: minmax(0, 1fr); }
+  .ruta-base-banner { margin-left: 0; }
   .leyenda { justify-content: flex-start; }
 }
 

@@ -7,83 +7,6 @@ Construye los sistemas que deciden qué ve cada usuario
 
 > basado en vacantes de Senior ML Engineer (Recommender Systems) remotas para LATAM
 
-## Programación
-
-- Python `clave` `#programación`
-  Implementar código Python modular y probado para procesar interacciones y entrenar recomendadores.
-  - ref: https://www.youtube.com/watch?v=Kp4Mvapo5kc
-  - ref: https://cs50.harvard.edu/python/
-  - ejercicio: hackerrank-list-comprehensions
-  - ejercicio: cs50p-back-to-the-bank
-  - ejercicio: hackerrank-write-a-function
-  - ejercicio: cs50p-fuel-gauge
-
-- SQL `clave` `#bases-de-datos`
-  Consultar y agregar interacciones entre usuarios e ítems para preparar datos de recomendación.
-  - ref: https://www.youtube.com/watch?v=OuJerKzV5T0
-  - ref: https://cs50.harvard.edu/sql/weeks/1/
-  - ejercicio: datalemur-sql-histogram-tweets
-  - ejercicio: datalemur-sql-page-with-no-likes
-  - ejercicio: leetcode-combine-two-tables
-  - ejercicio: datalemur-sql-avg-review-ratings
-
-## Matemáticas y estadística
-
-- Álgebra lineal `clave` `#matemáticas-y-estadística`
-  Usar productos punto y factorización para modelar afinidades entre usuarios e ítems.
-  - ref: https://d2l.ai/chapter_preliminaries/linear-algebra.html
-  - ejercicio: deep-ml-1
-  - ejercicio: deep-ml-2
-  - ejercicio: deep-ml-9
-  - ejercicio: deep-ml-28
-
-- Medidas de similitud `clave` `#matemáticas-y-estadística`
-  Comparar producto punto y coseno para distinguir el efecto de la magnitud al recuperar ítems.
-  - ref: https://d2l.ai/chapter_preliminaries/linear-algebra.html
-  - ejercicio: deep-ml-2159
-
-- Cálculo y optimización `clave` `id:calculo-diferencial` `#matemáticas-y-estadística`
-  Calcular derivadas parciales y aplicar la regla de la cadena para interpretar gradientes de pérdida.
-  - ref: https://d2l.ai/chapter_multilayer-perceptrons/backprop.html
-  - ejercicio: deep-ml-25
-
-- Probabilidad `clave` `id:probabilidad-y-muestreo` `#matemáticas-y-estadística`
-  Modelar clics y estimar probabilidades condicionales considerando qué interacciones entran en la muestra.
-  - ref: https://seeing-theory.brown.edu/es.html
-  - ref: https://d2l.ai/chapter_preliminaries/probability.html
-  - ejercicio: deep-ml-336
-  - ejercicio: deep-ml-79
-
-- Inferencia estadística `clave` `id:estadistica-descriptiva-e-inferencia` `#matemáticas-y-estadística`
-  Resumir tasas y dispersión por segmento y estimar su incertidumbre con intervalos de confianza.
-  - ref: https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/8-introduccion
-  - ref: https://allendowney.github.io/ThinkStats/chap01.html
-  - ejercicio: deep-ml-78
-  - ejercicio: mit-1805-intervalos-confianza
-
-## Fundamentos de aprendizaje automático
-
-- Aprendizaje automático `clave` `id:aprendizaje-supervisado` `#aprendizaje-automático`
-  Distinguir regresión y clasificación al modelar afinidad y comparar resultados con una referencia simple.
-  - ref: https://developers.google.com/machine-learning/crash-course?hl=es-419
-  - ref: https://www.youtube.com/playlist?list=PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF
-  - ejercicio: deep-ml-14
-  - ejercicio: deep-ml-104
-
-- Pérdidas y optimización `clave` `#aprendizaje-automático`
-  Ajustar parámetros con descenso de gradiente y controlar el sobreajuste mediante regularización.
-  - ref: https://phuijse.github.io/PythonBook/contents/calculus/optimization.html
-  - ref: https://d2l.ai/chapter_linear-regression/weight-decay.html
-  - ejercicio: deep-ml-15
-  - ejercicio: deep-ml-43
-
-- Particiones y fugas `clave` `id:sesgo-de-exposicion-y-particion` `#evaluación-y-despliegue-de-modelos`
-  Distinguir sesgo de exposición y separar interacciones en el tiempo.
-  - ref: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets?hl=es-419
-  - ref: https://proceedings.mlr.press/v48/schnabel16.html
-  - ejercicio: deep-ml-1058
-  - ejercicio: deep-ml-1359
-
 ## Recomendación
 
 - El problema `clave` `#sistemas-de-recomendación`
@@ -119,15 +42,7 @@ Construye los sistemas que deciden qué ve cada usuario
   Usa perfiles, atributos o reglas de respaldo para usuarios e ítems con poca historia.
   - ref: https://developers.google.com/machine-learning/recommendation/overview/types
 
-## Redes neuronales
-
-- PyTorch `clave` `#redes-neuronales`
-  Entrenar recomendadores neuronales con tensores, gradientes y regularización en PyTorch.
-  - ref: https://github.com/eslopezag/estud-ia-labs
-  - ref: https://www.learnpytorch.io/01_pytorch_workflow/
-  - ejercicio: deep-ml-1220
-  - ejercicio: deep-ml-25
-  - ejercicio: deep-ml-26
+## Modelos neuronales de recomendación
 
 - Negativos y objetivos `clave` `#sistemas-de-recomendación`
   Muestrear ejemplos negativos y distinguir objetivos de recuperación y ordenación.
@@ -177,6 +92,7 @@ Construye los sistemas que deciden qué ve cada usuario
 - Métricas offline `clave` `#sistemas-de-recomendación`
   Evaluar rankings con Precision@K, Recall@K, MAP y NDCG sobre una partición temporal.
   - ref: https://www.dc.fi.udc.es/~parapar/files/pubs/valcarce_et_al_evaluating_metrics_recsys_irj_2020.pdf
+  - ref: https://proceedings.mlr.press/v48/schnabel16.html
   - ref: https://recommenders-team.github.io/recommenders/evaluation.html
   - ejercicio: deep-ml-2191
   - ejercicio: deep-ml-1408
