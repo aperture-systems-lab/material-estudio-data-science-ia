@@ -226,15 +226,18 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 .pie .boton:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 #12525c; }
 
 @media (max-width: 860px) {
-  .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 24px; }
+  .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 18px; }
   .indice {
     position: static; max-height: none; display: flex; gap: 6px; overflow-x: auto; min-width: 0;
-    padding: 0 0 20px; margin-bottom: 30px; border-bottom: 1px solid var(--linea-suave);
+    padding: 2px 0 6px; margin: 0 0 30px;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
-            mask-image: linear-gradient(90deg, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
   }
-  .indice a { flex: none; border: 1px solid var(--linea-suave); border-radius: 999px; padding: 4px 12px; font-size: 12px; }
+  .indice a {
+    flex: none; border: 1px solid var(--linea); border-radius: 999px; padding: 5px 12px; font-size: 12px;
+    background: var(--panel);
+  }
   .indice > :last-child a:last-child { margin-right: 40px; }
   .indice .n { display: none; }
   .indice-grupo { display: contents; }
@@ -243,8 +246,14 @@ h1 .cian { text-shadow: 0 0 18px rgba(41,197,214,0.45); }
 
   .barra-interior { gap: 8px; padding-top: 9px; padding-bottom: 9px; }
   #busca { flex: 1 1 100%; min-width: 0; font-size: 16px; padding: 8px 12px; }
-  .barra .filtros-recursos { flex-wrap: nowrap; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .barra .filtros-recursos {
+    flex-wrap: nowrap; width: 100%; overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+  .barra .filtros-recursos::-webkit-scrollbar { display: none; }
   .pastilla-filtro { flex: none; }
+  .pastilla-filtro:last-child { margin-right: 36px; }
   .indice::-webkit-scrollbar { display: none; }
 }
 
